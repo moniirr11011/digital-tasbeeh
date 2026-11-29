@@ -338,7 +338,10 @@ const btns=(ok,col)=>`<div class="row" style="margin:0"><button class="ib" data-
 function numSheet(title,val,cb){sheet(`<h3>${title}</h3><input id="nv" type="number" inputmode="numeric" min="1" max="100000" value="${val}">${btns('ঠিক আছে')}`,()=>{const v=parseInt($('nv').value,10);if(!(v>0&&v<=100000)){toast('১ থেকে ১,০০,০০০ এর মধ্যে দিন');return false}cb(v);save();render()})}
 
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close();if(e.target.id==='del'){S.custom=S.custom.filter(c=>c.id!==S.cur);S.cur='subhan';if(!S.custom.length&&S.cat==='mine')S.cat='all';save();render();close()}});
-$('ring').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();inc()});
+// count only taps inside the bead circle, not the square corners around it
+function inCircle(e){const r=$('ring').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2*178/200;return Math.hypot(e.clientX-cx,e.clientY-cy)<=R}
+$('ring').addEventListener('pointerdown',e=>{if(e.button>0||!inCircle(e))return;e.preventDefault();inc()});
+$('ring').addEventListener('pointermove',e=>{$('ring').style.cursor=inCircle(e)?'pointer':'default'});
 $('ring').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();inc()}});
 document.addEventListener('keydown',e=>{if($('sheet').classList.contains('open')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='-')dec()});
 let sx=null;$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('card').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?1:-1);sx=null});
