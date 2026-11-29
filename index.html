@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06231b">
+<title>Digital Tasbeeh</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+
+<style>
+@font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hind Siliguri";src:url(fonts/hind-400.woff2) format("woff2"),url(fonts/hind-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hind Siliguri";src:url(fonts/hind-600.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Hind Siliguri";src:url(fonts/hind-700.woff2) format("woff2");font-weight:700;font-display:swap}
+</style>
+<style>
+/* VOICE: devotional and calm, but alive — a night-time mosque courtyard, lamplight on beads
+   IDEA: a gold misbaha glowing on deep emerald, with a geometric star behind it
+   PICTURE: the bead ring itself: beads light up as you count, a progress arc glows, the count sits in the centre
+   COLOUR and TYPE: deep emerald night ground, gold beads and accents, ivory text; Amiri for Arabic, Hind Siliguri for Bangla
+   LAYOUT: one phone column — streak/goal strip, category tabs, dua card, ring, controls, daily log */
+:root{color-scheme:dark;--bg:#06231b;--bg2:#0a3227;--card:rgba(255,255,255,.055);--line:rgba(233,201,122,.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#c99a2e;--em:#1f8f68;--glow:rgba(233,201,122,.55)}
+:root[data-theme=light]{color-scheme:light;--bg:#f5efe1;--bg2:#ebe2cc;--card:rgba(6,35,27,.05);--line:rgba(6,35,27,.14);--ink:#11261f;--mute:#5d6f67;--gold:#a8761c;--gold2:#8a5f12;--em:#0f6b4f;--glow:rgba(168,118,28,.35)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f5efe1;--bg2:#ebe2cc;--card:rgba(6,35,27,.05);--line:rgba(6,35,27,.14);--ink:#11261f;--mute:#5d6f67;--gold:#a8761c;--gold2:#8a5f12;--em:#0f6b4f;--glow:rgba(168,118,28,.35)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
+.app{max-width:540px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:22px;line-height:1.1;margin:0;color:var(--gold);letter-spacing:.2px}
+.sub{font-size:13px;color:var(--mute)}
+.ib{min-width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;padding:0 12px;cursor:pointer}
+.ib[aria-pressed=false]{opacity:.55}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.flame{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px;color:var(--gold);white-space:nowrap}
+.flame svg{width:22px;height:22px}
+.goal{font-size:13px;color:var(--mute)}.goal b{color:var(--ink)}
+.bar{height:8px;border-radius:8px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:8px;transition:width .3s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.tab{flex:none;min-height:42px;border-radius:21px;border:1px solid var(--line);background:transparent;padding:6px 15px;font-weight:600;font-size:15px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1404}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 16px 12px;text-align:center}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;background:transparent;font-size:26px;color:var(--gold);cursor:pointer;opacity:.8}
+.nav.p{left:-4px}.nav.n{right:-4px}
+.pos{font-size:12px;color:var(--mute);margin-bottom:4px}
+.ar{white-space:pre-line;font-family:Amiri,serif;font-weight:700;direction:rtl;line-height:1.75;color:var(--ink);padding:0 26px;font-size:30px}
+.ar.m{font-size:23px}.ar.two{font-size:22px;line-height:2.1}.ar.l{font-size:19px;line-height:1.9}
+.pr{white-space:pre-line;font-weight:600;font-size:16px;color:var(--gold);margin-top:6px;padding:0 20px}
+.mn{white-space:pre-line;color:var(--mute);font-size:14.5px;margin-top:2px;padding:0 20px}
+details{margin-top:10px;text-align:start;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold);list-style:none;min-height:32px;display:flex;align-items:center;gap:6px}
+summary::before{content:"✦"}
+.fz{font-size:14.5px;margin:6px 0 2px}.src{font-size:13px;color:var(--mute)}
+#ring{display:block;width:min(100%,380px);aspect-ratio:1;margin:8px auto 2px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:50%}
+#ring svg{width:100%;height:100%;display:block;overflow:visible}
+.b{fill:rgba(127,127,127,.28);transition:fill .15s}.b.on{fill:var(--gold2)}.b.cur{fill:var(--gold);filter:drop-shadow(0 0 6px var(--glow))}
+.cnt{font:700 86px/1 "Hind Siliguri",sans-serif;fill:var(--ink)}.of{font:600 19px "Hind Siliguri",sans-serif;fill:var(--mute)}.rd{font:600 16px "Hind Siliguri",sans-serif;fill:var(--gold)}
+.star{fill:none;stroke:var(--line);stroke-width:1.2}
+.arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .25s;filter:drop-shadow(0 0 4px var(--glow))}
+@keyframes pop{40%{transform:scale(1.05)}}#ring.done svg{animation:pop .55s}
+@keyframes rip{from{r:30;opacity:.5}to{r:150;opacity:0}}.rip{fill:none;stroke:var(--gold);stroke-width:2;animation:rip .5s ease-out forwards}
+@media(prefers-reduced-motion:reduce){#ring.done svg,.rip{animation:none}.b,.arc,.bar i{transition:none}}
+.ctl{display:flex;gap:12px;justify-content:center;margin:2px 0 8px}.cb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px;cursor:pointer}.cb svg{width:20px;height:20px}.cb.rs{border-color:var(--gold);color:var(--gold)}.danger{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border-radius:14px;border:1px solid rgba(226,115,95,.6);background:transparent;color:#e2735f;font-weight:600;font-size:15px;cursor:pointer}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.tg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.tg .ib[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);opacity:1}
+.tg .ib[aria-pressed=false]{opacity:1}
+.seq{width:100%;min-height:52px;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(90deg,rgba(233,201,122,.16),rgba(31,143,104,.16));font-weight:700;font-size:16px;cursor:pointer;margin:6px 0}
+.seq.on{background:var(--gold);color:#1b1404}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:14px 16px;margin-top:12px}
+.panel h2{font-size:17px;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:23px;color:var(--gold)}.stats span{font-size:12.5px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin-top:6px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11.5px;color:var(--mute)}
+.week i{display:block;width:70%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),var(--em));min-height:3px}
+.week em{font-style:normal;font-size:11px;color:var(--ink);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}li:first-child{border-top:0}li b{white-space:nowrap;color:var(--gold)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}.sheet>div{background:var(--bg2);border:1px solid var(--line);width:min(540px,100%);border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px;max-height:85vh;overflow:auto}
+.sheet h3{margin:0;font-size:18px}
+input{font:16px "Hind Siliguri",sans-serif;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+.pri{background:var(--gold)!important;color:#1b1404!important;border-color:var(--gold)!important}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--gold);color:#1b1404;padding:10px 18px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;z-index:10}.toast.show{opacity:1}
+.q{font-family:"Amiri Quran",Amiri,serif;font-weight:400;font-size:25px;line-height:2.25;max-height:46vh;overflow:auto;padding:0 24px;text-align:center}
+.q{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}.q::-webkit-scrollbar{width:4px}.q::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+.q .an{white-space:nowrap;color:var(--gold);font-size:.8em}
+.bis{font-family:"Amiri Quran",Amiri,serif;font-size:21px;color:var(--gold);direction:rtl;margin-bottom:2px}
+.view[hidden]{display:none}
+.app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+.bnav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(540px,100%)}
+.bnav button{min-height:56px;border:0;border-radius:14px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute)}
+.bnav button svg{width:22px;height:22px}
+.bnav button[aria-current=page]{color:var(--gold);background:var(--card)}
+.nx{border:1px solid var(--gold);border-radius:20px;padding:16px;text-align:center;background:linear-gradient(135deg,rgba(233,201,122,.14),rgba(31,143,104,.12));margin-top:12px}
+.nx .lb{font-size:14px;color:var(--mute)}.nx .nm{font-size:30px;font-weight:700;color:var(--gold);line-height:1.2}.nx .cd{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.times li{align-items:center;padding:8px 0}.times li.now{color:var(--gold);font-weight:700}
+.times .tm{font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;margin-right:10px}
+.chk{min-width:96px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.chk[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.ngrid{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.ngrid .h{color:var(--mute);text-align:center}.ngrid .d{color:var(--mute);white-space:nowrap}
+.ngrid button{height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.ngrid button[aria-pressed=true]{background:var(--em);border-color:var(--em)}
+.cmp{width:min(100%,340px);aspect-ratio:1;margin:12px auto 4px;display:block}
+.cmp svg{width:100%;height:100%;overflow:visible}
+.qbig{font-size:40px;font-weight:700;color:var(--gold);text-align:center;line-height:1.1}
+.ok{color:#4fbf8b}.warn{color:#e2a35f}
+.small{font-size:12.5px;color:var(--mute);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><h1>ডিজিটাল তাসবিহ</h1><div class="sub">সহিহ সূত্রসহ যিকির ও দোয়া</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="ib" id="snd" aria-pressed="true" aria-label="শব্দ">🔊</button>
+      <button class="ib" id="vib" aria-pressed="true" aria-label="কম্পন">📳</button>
+    </div>
+  </header>
+
+  <section class="view" id="v-tasbih">
+  <div class="strip">
+    <div class="flame" title="টানা দিন"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5-1.5 5.2-1.5 7.6 0 1.4 1 2.4 2.2 2.4 1.5 0 2.3-1.2 2.3-2.8 2.2 1.6 3.5 4 3.5 6.5A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.3C5.5 10.6 11 8 12 2z"/></svg><span id="streak">০ দিন</span></div>
+    <div class="goal"><div style="display:flex;justify-content:space-between;gap:8px"><span>আজকের লক্ষ্য <b id="gNow">০</b> / <button id="gSet" style="border:0;background:none;padding:0;font:inherit;color:var(--gold);cursor:pointer;text-decoration:underline">৩০০</button></span><span id="gPct">০%</span></div><div class="bar"><i id="gBar"></i></div></div>
+  </div>
+
+  <div class="tabs" id="tabs" role="toolbar" aria-label="বিভাগ"></div>
+
+  <div class="card" id="card">
+    <button class="nav p" id="prev" aria-label="আগের যিকির">‹</button>
+    <button class="nav n" id="next" aria-label="পরের যিকির">›</button>
+    <div class="pos" id="pos"></div>
+    <div class="bis" id="bis"></div>
+    <div class="ar" id="ar"></div>
+    <div class="pr" id="pr"></div>
+    <div class="mn" id="mn"></div>
+    <details id="det"><summary>ফজিলত ও সূত্র</summary><div class="fz" id="fz"></div><div class="src" id="src"></div></details>
+  </div>
+
+  <div id="ring" role="button" tabindex="0" aria-label="গণনা করতে চাপুন"><svg id="svg" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
+  <div class="ctl">
+    <button class="cb" id="undo" aria-label="এক কমান"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>এক কমান</span></button>
+    <button class="cb rs" id="reset" aria-label="রিসেট"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>রিসেট</span></button>
+  </div>
+  <div class="hint">বৃত্তে চাপ দিয়ে গুনুন · কার্ডে ডানে-বামে সোয়াইপ করে যিকির বদলান</div>
+
+  <button class="seq" id="seq">নামাজের পর তাসবিহ: ৩৩ সুবহানাল্লাহ → ৩৩ আলহামদুলিল্লাহ → ৩৪ আল্লাহু আকবার</button>
+
+  <div class="tg" aria-label="লক্ষ্য">
+    <span class="sub">লক্ষ্য:</span>
+    <button class="ib tgt" data-t="0">ডিফল্ট</button>
+    <button class="ib tgt" data-t="33">৩৩</button>
+    <button class="ib tgt" data-t="100">১০০</button>
+    <button class="ib tgt" data-t="1000">১০০০</button>
+    <button class="ib" id="custT">অন্য</button>
+  </div>
+  <div class="row">
+    <button class="ib" id="add">+ নিজের যিকির</button>
+  </div>
+
+  <div class="panel">
+    <h2>আজকের হিসাব</h2>
+    <div class="stats">
+      <div><b id="sNow">০</b><span>এই যিকির আজ</span></div>
+      <div><b id="sDay">০</b><span>আজ মোট</span></div>
+      <div><b id="sAll">০</b><span>সর্বমোট</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>গত ৭ দিন</h2>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="panel">
+    <h2>আজ যা পড়েছেন</h2>
+    <ul id="todayList"></ul>
+  </div>
+  <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে।</p>
+  </section>
+
+  <section class="view" id="v-namaz" hidden>
+    <div class="panel loc" style="margin-top:12px">
+      <div><b>অবস্থান:</b> <span id="locName">চট্টগ্রাম</span><div class="sub" id="locNote">শহর বেছে নিন বা আপনার অবস্থান ব্যবহার করুন</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="useLoc">📍 আমার অবস্থান</button><select id="city" aria-label="শহর"></select></div>
+    </div>
+    <div class="nx"><div class="lb" id="nxLabel">পরবর্তী ওয়াক্ত</div><div class="nm" id="nxName">—</div><div class="sub" id="nxAt"></div><div class="cd" id="nxCd">--:--:--</div></div>
+    <div class="panel"><h2 id="tdTitle">আজকের নামাজের সময়</h2><ul class="times" id="times"></ul></div>
+    <div class="panel"><h2>নামাজ ট্র্যাকার — গত ৭ দিন</h2>
+      <div class="stats" style="margin-bottom:10px"><div><b id="nToday">০/৫</b><span>আজ পড়েছেন</span></div><div><b id="nStreak">০</b><span>টানা পূর্ণ দিন</span></div><div><b id="nWeek">০</b><span>৭ দিনে মোট</span></div></div>
+      <div class="ngrid" id="ngrid"></div>
+      <p class="sub" style="margin:8px 0 0">ঘরে চাপ দিয়ে আগের দিনের নামাজও চিহ্নিত করতে পারবেন।</p>
+    </div>
+    <p class="small">সময় হিসাবের পদ্ধতি: University of Islamic Sciences, Karachi (ফজর ও এশা ১৮°), আসর হানাফি মতে (ছায়া দ্বিগুণ)। এগুলো ওয়াক্ত শুরুর সময় — মসজিদের জামাতের সময় আলাদা হতে পারে। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।</p>
+  </section>
+
+  <section class="view" id="v-qibla" hidden>
+    <div class="panel loc" style="margin-top:12px"><div><b>অবস্থান:</b> <span id="qLoc">চট্টগ্রাম</span></div><button class="ib" id="qUseLoc">📍 আমার অবস্থান</button></div>
+    <div class="cmp"><svg id="cmp" viewBox="0 0 300 300" aria-label="কিবলা কম্পাস"></svg></div>
+    <div class="qbig" id="qDeg">—</div>
+    <div class="sub" style="text-align:center" id="qInfo"></div>
+    <div class="row"><button class="seq" id="qStart" style="max-width:360px">🧭 কম্পাস চালু করুন</button></div>
+    <div class="sub" style="text-align:center" id="qStatus"></div>
+    <div class="panel"><h2>কীভাবে ব্যবহার করবেন</h2><ul>
+      <li><span>১. ফোনটি সমতলে (টেবিলের মতো) ধরুন, লোহা বা চুম্বক থেকে দূরে।</span></li>
+      <li><span>২. সবুজ কাবা চিহ্নটি উপরের সোনালি দাগে না আসা পর্যন্ত নিজে ঘুরুন — তখন আপনি কিবলামুখী।</span></li>
+      <li><span>৩. দিক ভুল মনে হলে ফোনটি বাতাসে ইংরেজি ৮-এর মতো কয়েকবার ঘুরিয়ে কম্পাস ঠিক করুন।</span></li>
+      <li><span>৪. কম্পাস না থাকলে: উত্তর দিক থেকে ঘড়ির কাঁটার দিকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span></li></ul></div>
+    <p class="small">কাবার অবস্থান ২১.৪২২৫° উ, ৩৯.৮২৬২° পূ ধরে বৃহৎ-বৃত্ত (great-circle) পদ্ধতিতে হিসাব। ফোনের কম্পাসের নির্ভুলতা ফোনভেদে আলাদা — মসজিদের কিবলার সাথে মিলিয়ে নিন।</p>
+  </section>
+</div>
+<nav class="bnav" aria-label="প্রধান মেনু"><div>
+  <button data-v="tasbih" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>তাসবিহ</button>
+  <button data-v="namaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>নামাজ</button>
+  <button data-v="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 9-2 5-4 1 2-5z" fill="currentColor"/></svg>কিবলা</button>
+</div></nav>
+
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN[d]);
+const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
+const D=[
+{id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
+{id:'hamd',n:1,c:'tasbih',t:33,ar:'الْحَمْدُ لِلَّهِ',pr:'আলহামদুলিল্লাহ',mn:'সকল প্রশংসা আল্লাহর।',fz:'নামাজের পরের তাসবিহের অংশ — ৩৩ বার।',src:'সহিহ মুসলিম ৫৯৬, ৫৯৭'},
+{id:'akbar',n:1,c:'tasbih',t:34,ar:'اللَّهُ أَكْبَرُ',pr:'আল্লাহু আকবার',mn:'আল্লাহ সর্বশ্রেষ্ঠ।',fz:'কা‘ব ইবনে উজরা (রা.)-এর বর্ণনায় নামাজের পর ৩৪ বার আল্লাহু আকবার; এগুলো পাঠকারী কখনো নিরাশ হয় না।',src:'সহিহ মুসলিম ৫৯৬'},
+{id:'tahlil',c:'tasbih',t:100,ar:'لَا إِلَٰهَ إِلَّا اللَّهُ',pr:'লা ইলাহা ইল্লাল্লাহ',mn:'আল্লাহ ছাড়া সত্য কোনো উপাস্য নেই।',fz:'সর্বোত্তম যিকির “লা ইলাহা ইল্লাল্লাহ”, আর সর্বোত্তম দোয়া “আলহামদুলিল্লাহ”।',src:'জামে তিরমিযী ৩৩৮৩ (হাসান); ইবনে মাজাহ ৩৮০০ (হাসান)'},
+{id:'tahlil100',n:1,c:'tasbih',t:100,ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',pr:'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া ‘আলা কুল্লি শাই-ইন কাদীর',mn:'আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই; রাজত্ব তাঁরই, প্রশংসা তাঁরই, তিনি সবকিছুর উপর ক্ষমতাবান।',fz:'দিনে ১০০ বার পড়লে ১০টি দাস মুক্ত করার সওয়াব, ১০০ নেকি লেখা হয়, ১০০ গুনাহ মোছা হয় এবং সেদিন সন্ধ্যা পর্যন্ত শয়তান থেকে সুরক্ষা।',src:'সহিহ বুখারি ৬৪০৩, সহিহ মুসলিম ২৬৯১ (রিয়াদুস সালিহিন ১৪১০)'},
+{id:'subhanbihamdihi',n:1,c:'tasbih',t:100,ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',pr:'সুবহানাল্লাহি ওয়া বিহামদিহী',mn:'আল্লাহ পবিত্র, এবং তাঁরই প্রশংসা।',fz:'দিনে ১০০ বার বললে গুনাহ মুছে দেওয়া হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ বুখারি ৬৪০৫, সহিহ মুসলিম ২৬৯১ (হিসনুল মুসলিম ২৫৪)'},
+{id:'twowords',c:'tasbih',t:100,ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',pr:'সুবহানাল্লাহি ওয়া বিহামদিহী, সুবহানাল্লাহিল ‘আযীম',mn:'আল্লাহ পবিত্র এবং তাঁরই প্রশংসা; মহান আল্লাহ পবিত্র।',fz:'দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী এবং দয়াময় আল্লাহর কাছে প্রিয়।',src:'সহিহ বুখারি ৬৪০৬, ৭৫৬৩'},
+{id:'four',c:'tasbih',t:100,ar:'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ',pr:'সুবহানাল্লাহ, ওয়াল হামদুলিল্লাহ, ওয়া লা ইলাহা ইল্লাল্লাহু, ওয়াল্লাহু আকবার',mn:'আল্লাহ পবিত্র, সকল প্রশংসা আল্লাহর, আল্লাহ ছাড়া কোনো উপাস্য নেই, আল্লাহ সর্বশ্রেষ্ঠ।',fz:'আল্লাহর কাছে সবচেয়ে প্রিয় বাক্য চারটি; যেটি দিয়েই শুরু করুন, কোনো অসুবিধা নেই।',src:'সহিহ মুসলিম ২১৩৭'},
+{id:'adada',n:1,c:'tasbih',t:3,ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',pr:'সুবহানাল্লাহি ওয়া বিহামদিহী, ‘আদাদা খালকিহী, ওয়া রিদা নাফসিহী, ওয়া যিনাতা ‘আরশিহী, ওয়া মিদাদা কালিমাতিহ',mn:'আল্লাহ পবিত্র ও প্রশংসিত — তাঁর সৃষ্টির সংখ্যা পরিমাণ, তাঁর সন্তুষ্টি পরিমাণ, তাঁর আরশের ওজন পরিমাণ এবং তাঁর বাণী লেখার কালি পরিমাণ।',fz:'নবী ﷺ জুওয়াইরিয়া (রা.)-কে বলেন, তিনি চারটি বাক্য তিনবার বলেছেন; সকাল থেকে তাঁর সব যিকিরের সাথে ওজন করলে এগুলোই ভারী হবে।',src:'সহিহ মুসলিম ২৭২৬'},
+{id:'hawla',c:'tasbih',t:100,ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',pr:'লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ',mn:'আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।',fz:'এটি জান্নাতের ভাণ্ডারসমূহের একটি ভাণ্ডার।',src:'সহিহ বুখারি ৬৩৮৪, ৬৪০৯; সহিহ মুসলিম ২৭০৪'},
+{id:'hasbuna',c:'tasbih',t:100,ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',pr:'হাসবুনাল্লাহু ওয়া নি‘মাল ওয়াকীল',mn:'আল্লাহই আমাদের জন্য যথেষ্ট, আর তিনিই উত্তম কার্যনির্বাহী।',fz:'ইবরাহিম (আ.)-কে আগুনে নিক্ষেপের সময় তিনি এ কথা বলেছিলেন, আর শত্রুবাহিনী জমায়েতের খবরে মুহাম্মাদ ﷺ ও সাহাবিরা এ কথা বলেছিলেন।',src:'সহিহ বুখারি ৪৫৬৩; কুরআন ৩:১৭৩'},
+{id:'istig',n:1,c:'istighfar',t:100,ar:'أَسْتَغْفِرُ اللَّهَ',pr:'আস্তাগফিরুল্লাহ',mn:'আমি আল্লাহর কাছে ক্ষমা চাই।',fz:'নবী ﷺ বলেছেন: আমি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাই।',src:'সহিহ মুসলিম ২৭০২ (হিসনুল মুসলিম ২৫৩)'},
+{id:'atubu',n:1,c:'istighfar',t:100,ar:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',pr:'আস্তাগফিরুল্লাহা ওয়া আতূবু ইলাইহি',mn:'আমি আল্লাহর কাছে ক্ষমা চাই এবং তাঁর দিকে ফিরে আসি (তওবা করি)।',fz:'নবী ﷺ বলেছেন: আল্লাহর কসম! আমি দিনে ৭০ বারের বেশি আল্লাহর কাছে ক্ষমা চাই ও তওবা করি।',src:'সহিহ বুখারি ৬৩০৭ (হিসনুল মুসলিম ২৪৮)'},
+{id:'rabbighfir',n:1,c:'istighfar',t:100,ar:'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ',pr:'রাব্বিগফির লী ওয়া তুব ‘আলাইয়া, ইন্নাকা আনতাত তাওয়াবুর রাহীম',mn:'হে আমার রব, আমাকে ক্ষমা করুন ও আমার তওবা কবুল করুন; নিশ্চয়ই আপনি তওবা কবুলকারী, পরম দয়ালু।',fz:'ইবনে উমর (রা.) বলেন, আমরা গুনে দেখতাম, নবী ﷺ এক মজলিসেই এটি ১০০ বার বলতেন।',src:'সুনান আবু দাউদ ১৫১৬; জামে তিরমিযী ৩৪৩৪ (সহিহ); ইবনে মাজাহ ৩৮১৪ (সহিহ)'},
+{id:'hayyul',c:'istighfar',t:33,ar:'أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ',pr:'আস্তাগফিরুল্লাহাল্লাযী লা ইলাহা ইল্লা হুওয়াল হাইয়ুল কাইয়ূমু ওয়া আতূবু ইলাইহি',mn:'আমি সেই আল্লাহর কাছে ক্ষমা চাই, যিনি ছাড়া কোনো উপাস্য নেই, যিনি চিরঞ্জীব, চিরস্থায়ী; এবং তাঁর দিকে তওবা করি।',fz:'যে এটি বলবে, আল্লাহ তাকে ক্ষমা করবেন, যদিও সে যুদ্ধক্ষেত্র থেকে পালিয়ে থাকে।',src:'সুনান আবু দাউদ ১৫১৭ (আলবানি: সহিহ); জামে তিরমিযী ৩৫৭৭ (হাসান) — তিরমিযীর বর্ণনায় “আল-আযীম” শব্দটি অতিরিক্ত আছে'},
+{id:'sayyid',n:1,c:'istighfar',t:1,ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',pr:'আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাকতানী ওয়া আনা ‘আবদুকা, ওয়া আনা ‘আলা ‘আহদিকা ওয়া ওয়া‘দিকা মাসতাত‘তু, আ‘ঊযু বিকা মিন শাররি মা সানা‘তু, আবূউ লাকা বিনি‘মাতিকা ‘আলাইয়া, ওয়া আবূউ লাকা বিযাম্বী, ফাগফির লী, ফাইন্নাহূ লা ইয়াগফিরুয যুনূবা ইল্লা আনতা',mn:'হে আল্লাহ, আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা; আমি সাধ্যমতো আপনার অঙ্গীকার ও প্রতিশ্রুতির উপর আছি। আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার উপর আপনার নেয়ামত স্বীকার করি, আমার গুনাহও স্বীকার করি; অতএব আমাকে ক্ষমা করুন, আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।',fz:'সাইয়িদুল ইস্তিগফার — শ্রেষ্ঠ ক্ষমা প্রার্থনা। দৃঢ় বিশ্বাসের সাথে দিনে পড়ে সন্ধ্যার আগে মারা গেলে, বা রাতে পড়ে সকালের আগে মারা গেলে, সে জান্নাতি।',src:'সহিহ বুখারি ৬৩০৬'},
+{id:'yunus',c:'istighfar',t:100,ar:'لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',pr:'লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন',mn:'আপনি ছাড়া কোনো উপাস্য নেই, আপনি পবিত্র; নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত ছিলাম।',fz:'ইউনুস (আ.) মাছের পেটে এই দোয়া করেছিলেন; কোনো মুসলিম যেকোনো প্রয়োজনে এটি দিয়ে দোয়া করলে আল্লাহ সাড়া দেন।',src:'কুরআন ২১:৮৭; জামে তিরমিযী ৩৫০৫ (সহিহ)'},
+{id:'afuw',c:'istighfar',t:100,ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',pr:'আল্লাহুম্মা ইন্নাকা ‘আফুউউন তুহিব্বুল ‘আফওয়া ফা‘ফু ‘আন্নী',mn:'হে আল্লাহ, আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন; তাই আমাকে ক্ষমা করুন।',fz:'আয়েশা (রা.) লাইলাতুল কদরে কী বলবেন জিজ্ঞেস করলে নবী ﷺ এই দোয়া শিখিয়ে দেন।',src:'জামে তিরমিযী ৩৫১৩ (হাসান সহিহ); ইবনে মাজাহ ৩৮৫০'},
+{id:'ibrahim',c:'durud',t:33,ar:'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ، وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ، وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ، وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ',pr:'আল্লাহুম্মা সাল্লি ‘আলা মুহাম্মাদিওঁ ওয়া ‘আলা আলি মুহাম্মাদ, কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ। আল্লাহুম্মা বারিক ‘আলা মুহাম্মাদিওঁ ওয়া ‘আলা আলি মুহাম্মাদ, কামা বারাকতা ‘আলা ইবরাহীমা ওয়া ‘আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ।',mn:'হে আল্লাহ, মুহাম্মাদ ﷺ ও মুহাম্মাদের পরিবারের উপর আপনার অনুগ্রহ বর্ষণ করুন, যেমন আপনি ইবরাহিম (আ.) ও ইবরাহিমের পরিবারের উপর অনুগ্রহ বর্ষণ করেছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত। হে আল্লাহ, মুহাম্মাদ ﷺ ও মুহাম্মাদের পরিবারের উপর বরকত দিন, যেমন আপনি ইবরাহিম (আ.) ও ইবরাহিমের পরিবারের উপর বরকত দিয়েছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।',fz:'দরুদে ইবরাহিম — সাহাবিরা দরুদ পাঠের পদ্ধতি জানতে চাইলে নবী ﷺ নিজে এই বাক্য শিখিয়ে দেন। যে একবার দরুদ পড়ে, আল্লাহ তার উপর দশবার রহমত বর্ষণ করেন (সহিহ মুসলিম ৪০৮)।',src:'সহিহ বুখারি ৩৩৭০'},
+{id:'salat',c:'durud',t:100,ar:'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',pr:'আল্লাহুম্মা সাল্লি ‘আলা মুহাম্মাদ',mn:'হে আল্লাহ, মুহাম্মাদ ﷺ-এর উপর রহমত বর্ষণ করুন।',fz:'যে আমার উপর একবার দরুদ পড়ে, আল্লাহ তার উপর দশবার রহমত বর্ষণ করেন।',src:'সহিহ মুসলিম ৪০৮; বাক্যটি দরুদে ইবরাহিমের প্রথম অংশ (সহিহ বুখারি ৩৩৭০)'},
+{id:'atina',c:'dua',t:33,ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',pr:'রাব্বানা আতিনা ফিদ দুনইয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাতাও ওয়া কিনা ‘আযাবান নার',mn:'হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আমাদের জাহান্নামের আযাব থেকে রক্ষা করুন।',fz:'নবী ﷺ-এর সবচেয়ে বেশি পড়া দোয়া ছিল এটি।',src:'কুরআন ২:২০১; সহিহ বুখারি ৬৩৮৯, সহিহ মুসলিম ২৬৯০'},
+{id:'muqallib',c:'dua',t:33,ar:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ',pr:'ইয়া মুকাল্লিবাল কুলূব, সাব্বিত কালবী ‘আলা দীনিক',mn:'হে অন্তরসমূহের পরিবর্তনকারী, আমার অন্তরকে আপনার দ্বীনের উপর অটল রাখুন।',fz:'উম্মে সালামা (রা.) বলেন, নবী ﷺ এই দোয়া সবচেয়ে বেশি করতেন।',src:'জামে তিরমিযী ৩৫২২ (হাসান)'},
+{id:'zidni',c:'dua',t:33,ar:'رَبِّ زِدْنِي عِلْمًا',pr:'রাব্বি যিদনী ‘ইলমা',mn:'হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন।',fz:'আল্লাহ তাঁর নবীকে ﷺ এই দোয়া করার নির্দেশ দিয়েছেন।',src:'কুরআন ২০:১১৪'}
+];
+const Q=[{"id": "q2_255", "c": "quran", "t": 1, "pr": "আয়াতুল কুরসি", "ar": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ﴿٢٥٥﴾", "mn": "", "fz": "", "src": "সূরা আল-বাকারা ২:২৫৫ · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q114", "c": "quran", "t": 1, "pr": "সূরা আন-নাস", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১১৪ (৬ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q113", "c": "quran", "t": 1, "pr": "সূরা আল-ফালাক", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১১৩ (৫ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q112", "c": "quran", "t": 1, "pr": "সূরা আল-ইখলাস", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ﴿٤﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১১২ (৪ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q111", "c": "quran", "t": 1, "pr": "সূরা আল-লাহাব", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ ﴿١﴾ مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ ﴿٢﴾ سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ ﴿٣﴾ وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ ﴿٤﴾ فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ ﴿٥﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১১১ (৫ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q110", "c": "quran", "t": 1, "pr": "সূরা আন-নাসর", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ ﴿١﴾ وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُۥ كَانَ تَوَّابًۢا ﴿٣﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১১০ (৩ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q109", "c": "quran", "t": 1, "pr": "সূরা আল-কাফিরুন", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ ﴿١﴾ لَآ أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾ وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ ﴿٣﴾ وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ ﴿٤﴾ وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ ﴿٥﴾ لَكُمْ دِينُكُمْ وَلِىَ دِينِ ﴿٦﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৯ (৬ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q108", "c": "quran", "t": 1, "pr": "সূরা আল-কাউসার", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَٱنْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ ﴿٣﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৮ (৩ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q107", "c": "quran", "t": 1, "pr": "সূরা আল-মাউন", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ ﴿١﴾ فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ ﴿٢﴾ وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ ﴿٣﴾ فَوَيْلٌ لِّلْمُصَلِّينَ ﴿٤﴾ ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ﴿٥﴾ ٱلَّذِينَ هُمْ يُرَآءُونَ ﴿٦﴾ وَيَمْنَعُونَ ٱلْمَاعُونَ ﴿٧﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৭ (৭ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q106", "c": "quran", "t": 1, "pr": "সূরা কুরাইশ", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "لِإِيلَٰفِ قُرَيْشٍ ﴿١﴾ إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ ﴿٢﴾ فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ ﴿٣﴾ ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ ﴿٤﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৬ (৪ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q105", "c": "quran", "t": 1, "pr": "সূরা আল-ফীল", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ ﴿١﴾ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ ﴿٢﴾ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ﴿٣﴾ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ ﴿٤﴾ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ ﴿٥﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৫ (৫ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q104", "c": "quran", "t": 1, "pr": "সূরা আল-হুমাযাহ", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ﴿١﴾ ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ ﴿٢﴾ يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ ﴿٣﴾ كَلَّا لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ ﴿٤﴾ وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ ﴿٥﴾ نَارُ ٱللَّهِ ٱلْمُوقَدَةُ ﴿٦﴾ ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ ﴿٧﴾ إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ ﴿٨﴾ فِى عَمَدٍ مُّمَدَّدَةٍۭ ﴿٩﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৪ (৯ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q103", "c": "quran", "t": 1, "pr": "সূরা আল-আসর", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "وَٱلْعَصْرِ ﴿١﴾ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ ﴿٢﴾ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ ﴿٣﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০৩ (৩ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q102", "c": "quran", "t": 1, "pr": "সূরা আত-তাকাসুর", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "أَلْهَىٰكُمُ ٱلتَّكَاثُرُ ﴿١﴾ حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ ﴿٢﴾ كَلَّا سَوْفَ تَعْلَمُونَ ﴿٣﴾ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ ﴿٤﴾ كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ ﴿٥﴾ لَتَرَوُنَّ ٱلْجَحِيمَ ﴿٦﴾ ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ ﴿٧﴾ ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ ﴿٨﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০২ (৮ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q101", "c": "quran", "t": 1, "pr": "সূরা আল-কারিআহ", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "ٱلْقَارِعَةُ ﴿١﴾ مَا ٱلْقَارِعَةُ ﴿٢﴾ وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ ﴿٣﴾ يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ ﴿٤﴾ وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ ﴿٥﴾ فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ ﴿٦﴾ فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ ﴿٧﴾ وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ ﴿٨﴾ فَأُمُّهُۥ هَاوِيَةٌ ﴿٩﴾ وَمَآ أَدْرَىٰكَ مَا هِيَهْ ﴿١٠﴾ نَارٌ حَامِيَةٌۢ ﴿١١﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০১ (১১ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q100", "c": "quran", "t": 1, "pr": "সূরা আল-আদিয়াত", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "وَٱلْعَٰدِيَٰتِ ضَبْحًا ﴿١﴾ فَٱلْمُورِيَٰتِ قَدْحًا ﴿٢﴾ فَٱلْمُغِيرَٰتِ صُبْحًا ﴿٣﴾ فَأَثَرْنَ بِهِۦ نَقْعًا ﴿٤﴾ فَوَسَطْنَ بِهِۦ جَمْعًا ﴿٥﴾ إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ ﴿٦﴾ وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ ﴿٧﴾ وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ ﴿٨﴾ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ ﴿٩﴾ وَحُصِّلَ مَا فِى ٱلصُّدُورِ ﴿١٠﴾ إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ ﴿١١﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ১০০ (১১ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q99", "c": "quran", "t": 1, "pr": "সূরা আয-যিলযাল", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا ﴿١﴾ وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا ﴿٢﴾ وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا ﴿٣﴾ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا ﴿٤﴾ بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا ﴿٥﴾ يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَٰلَهُمْ ﴿٦﴾ فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ ﴿٧﴾ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ ﴿٨﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৯ (৮ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q98", "c": "quran", "t": 1, "pr": "সূরা আল-বাইয়্যিনাহ", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ ﴿١﴾ رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً ﴿٢﴾ فِيهَا كُتُبٌ قَيِّمَةٌ ﴿٣﴾ وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ ﴿٤﴾ وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ ﴿٥﴾ إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآ أُو۟لَٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ ﴿٦﴾ إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ ﴿٧﴾ جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًا رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ ﴿٨﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৮ (৮ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q97", "c": "quran", "t": 1, "pr": "সূরা আল-কদর", "bis": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ ﴿١﴾ وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ ﴿٢﴾ لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ﴿٣﴾ تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ﴿٤﴾ سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ ﴿٥﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৭ (৫ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q96", "c": "quran", "t": 1, "pr": "সূরা আল-আলাক", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ ﴿١﴾ خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ ﴿٢﴾ ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ ﴿٣﴾ ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ ﴿٤﴾ عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ ﴿٥﴾ كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ ﴿٦﴾ أَن رَّءَاهُ ٱسْتَغْنَىٰٓ ﴿٧﴾ إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ ﴿٨﴾ أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ ﴿٩﴾ عَبْدًا إِذَا صَلَّىٰٓ ﴿١٠﴾ أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ ﴿١١﴾ أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ ﴿١٢﴾ أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ ﴿١٣﴾ أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ ﴿١٤﴾ كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ ﴿١٥﴾ نَاصِيَةٍ كَٰذِبَةٍ خَاطِئَةٍ ﴿١٦﴾ فَلْيَدْعُ نَادِيَهُۥ ﴿١٧﴾ سَنَدْعُ ٱلزَّبَانِيَةَ ﴿١٨﴾ كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ﴿١٩﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৬ (১৯ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q95", "c": "quran", "t": 1, "pr": "সূরা আত-তীন", "bis": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "وَٱلتِّينِ وَٱلزَّيْتُونِ ﴿١﴾ وَطُورِ سِينِينَ ﴿٢﴾ وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ ﴿٣﴾ لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ ﴿٤﴾ ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ ﴿٥﴾ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ ﴿٦﴾ فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ ﴿٧﴾ أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ ﴿٨﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৫ (৮ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q94", "c": "quran", "t": 1, "pr": "সূরা আল-ইনশিরাহ", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ﴿١﴾ وَوَضَعْنَا عَنكَ وِزْرَكَ ﴿٢﴾ ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ ﴿٣﴾ وَرَفَعْنَا لَكَ ذِكْرَكَ ﴿٤﴾ فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا ﴿٦﴾ فَإِذَا فَرَغْتَ فَٱنصَبْ ﴿٧﴾ وَإِلَىٰ رَبِّكَ فَٱرْغَب ﴿٨﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৪ (৮ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}, {"id": "q93", "c": "quran", "t": 1, "pr": "সূরা আদ-দুহা", "bis": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ar": "وَٱلضُّحَىٰ ﴿١﴾ وَٱلَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ ﴿٥﴾ أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ ﴿٦﴾ وَوَجَدَكَ ضَآلًّا فَهَدَىٰ ﴿٧﴾ وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ ﴿٨﴾ فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾ وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ ﴿١٠﴾ وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴿١١﴾", "mn": "", "fz": "", "src": "কুরআন, সূরা ৯৩ (১১ আয়াত) · আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত"}];
+D.push(...Q);
+const SEQ=[['subhan',33],['hamd',33],['akbar',34]];
+const KEY='tasbeeh-v2';
+let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'tasbih'};
+try{const o=JSON.parse(localStorage.getItem('tasbeeh-v1'));if(o){S.count=o.count||{};S.log=o.log||{};S.total=o.total||0;S.custom=(o.custom||[]).map(c=>Object.assign({c:'mine',t:33,src:'নিজের যোগ করা',fz:''},c))}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=()=>D.concat(S.custom);
+const list=()=>S.cat==='all'?all():all().filter(x=>x.c===S.cat);
+const cur=()=>all().find(x=>x.id===S.cur)||D[0];
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const dayTotal=k=>Object.values(S.log[k]||{}).reduce((a,b)=>a+b,0);
+const target=()=>S.seq?SEQ[S.seq.i][1]:(S.tmode||cur().t||33);
+let undoStack=[];
+
+const N=33,R=165,C=200,CIRC=2*Math.PI*188;
+function star(){let p='';for(let k=0;k<2;k++){let pts=[];for(let i=0;i<4;i++){const a=k*Math.PI/4+i*Math.PI/2;pts.push((C+118*Math.cos(a)).toFixed(1)+','+(C+118*Math.sin(a)).toFixed(1))}p+=`<polygon class="star" points="${pts.join(' ')}"/>`}return p+`<circle class="star" cx="${C}" cy="${C}" r="128"/>`}
+function drawRing(){
+  let h=star()+`<circle cx="${C}" cy="${C}" r="188" fill="none" stroke="var(--line)" stroke-width="3"/><circle id="arc" class="arc" cx="${C}" cy="${C}" r="188" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" transform="rotate(-90 ${C} ${C})"/>`;
+  for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;h+=`<circle class="b" id="b${i}" cx="${(C+R*Math.cos(a)).toFixed(1)}" cy="${(C+R*Math.sin(a)).toFixed(1)}" r="12.5"/>`}
+  h+=`<g id="rips"></g><text id="tr" class="rd" x="${C}" y="${C-58}" text-anchor="middle"></text><text id="tc" class="cnt" x="${C}" y="${C+22}" text-anchor="middle">০</text><text id="to" class="of" x="${C}" y="${C+58}" text-anchor="middle"></text>`;
+  $('svg').innerHTML=h;
+}
+function streak(){let n=0,d=new Date();if(!dayTotal(dk(d)))d.setDate(d.getDate()-1);while(dayTotal(dk(d))>0){n++;d.setDate(d.getDate()-1)}return n}
+function render(){
+  const d=cur(),L=list(),idx=L.findIndex(x=>x.id===d.id);
+  $('tabs').innerHTML=CATS.filter(([k])=>k!=='mine'||S.custom.length).map(([k,v])=>`<button class="tab" data-c="${k}" aria-pressed="${S.cat===k}">${v}</button>`).join('');
+  $('pos').textContent=(idx>=0?bn(idx+1)+' / '+bn(L.length):'')+(S.seq?' · নামাজ-পরবর্তী তাসবিহ ('+bn(S.seq.i+1)+'/৩)':'');
+  const ar=$('ar');if(d.c==='quran'){ar.innerHTML=esc(d.ar).replace(/ ?(﴿[٠-٩]+﴾)/g,' <span class="an">$1</span>')}else ar.textContent=d.ar||'';const lines=(d.ar||'').split('\n'),ml=Math.max(...lines.map(x=>x.length));ar.className='ar'+(d.c==='quran'?' q':lines.length>1?' two':ml>90?' l':ml>35?' m':'');ar.scrollTop=0;$('bis').textContent=d.bis||'';$('bis').style.display=d.bis?'':'none';
+  $('pr').textContent=d.pr||d.bn||'';$('mn').textContent=d.mn||'';
+  $('fz').textContent=d.fz||'';$('src').textContent=d.src?('সূত্র: '+d.src):'';$('det').style.display=(d.fz||d.src)?'':'none';
+  const t=target(),c=S.seq?S.seq.n:(S.count[d.id]||0),inR=S.seq?c:c%t,rounds=S.seq?0:Math.floor(c/t);
+  const lit=t<=N?Math.round(inR*N/t):Math.floor(inR/t*N);
+  for(let i=0;i<N;i++){const b=$('b'+i);b.classList.toggle('on',i<lit);b.classList.toggle('cur',i===lit-1)}
+  $('arc').style.strokeDashoffset=CIRC*(1-inR/t);
+  $('tc').textContent=bn(S.seq?inR:c);$('to').textContent=(S.seq?'':'এই রাউন্ড '+bn(inR)+' · ')+'লক্ষ্য '+bn(t);
+  $('tr').textContent=rounds?bn(rounds)+' বার পূর্ণ ✦':'';
+  document.querySelectorAll('.tgt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.tmode));
+  const pre=[0,33,100,1000].includes(S.tmode);$('custT').setAttribute('aria-pressed',!pre);$('custT').textContent=pre?'অন্য':'অন্য: '+bn(S.tmode);
+  document.querySelector('.tgt[data-t="0"]').textContent=(d.n?'হাদিসের সংখ্যা ':'ডিফল্ট ')+'('+bn(d.t||33)+')';
+  $('seq').classList.toggle('on',!!S.seq);$('seq').textContent=S.seq?'নামাজ-পরবর্তী তাসবিহ চলছে — বন্ধ করতে চাপুন':'নামাজের পর তাসবিহ: ৩৩ সুবহানাল্লাহ → ৩৩ আলহামদুলিল্লাহ → ৩৪ আল্লাহু আকবার';
+  const k=today(),Lg=S.log[k]||{},dt=dayTotal(k);
+  $('sNow').textContent=bn(Lg[d.id]||0);$('sDay').textContent=bn(dt);$('sAll').textContent=bn(S.total);
+  $('gNow').textContent=bn(dt);$('gSet').textContent=bn(S.goal);const pct=Math.min(100,Math.round(dt*100/S.goal));$('gPct').textContent=bn(pct)+'%';$('gBar').style.width=pct+'%';
+  const s=streak();$('streak').textContent=bn(s)+' দিন';
+  const days=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push([i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short'}),dayTotal(dk(x))])}
+  const mx=Math.max(1,...days.map(d=>d[1]));
+  $('week').innerHTML=days.map(([n,v])=>`<div><em>${bn(v)}</em><i style="height:${Math.max(3,Math.round(v/mx*70))}px"></i><span>${esc(n)}</span></div>`).join('');
+  const items=Object.entries(Lg).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  $('todayList').innerHTML=items.length?items.map(([id,v])=>{const x=all().find(y=>y.id===id);return `<li><span>${esc(x?(x.pr||x.bn):id)}</span><b>${bn(v)}</b></li>`}).join(''):'<li><span>আজ এখনো শুরু হয়নি — বৃত্তে চাপ দিয়ে শুরু করুন</span></li>';
+  $('snd').setAttribute('aria-pressed',S.snd);$('vib').setAttribute('aria-pressed',S.vib);
+  $('snd').textContent=S.snd?'🔊':'🔇';
+}
+let ac;
+function beep(f,ms){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
+function buzz(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2200)}
+function ripple(){const g=$('rips');g.innerHTML=`<circle class="rip" cx="${C}" cy="${C}" r="30"/>`}
+function celebrate(msg){buzz([120,70,120,70,260]);beep(660,180);setTimeout(()=>beep(880,320),170);const r=$('ring');r.classList.remove('done');void r.offsetWidth;r.classList.add('done');toast(msg)}
+function inc(){
+  const d=cur(),k=today(),before=dayTotal(k);
+  S.count[d.id]=(S.count[d.id]||0)+1;S.log[k]=S.log[k]||{};S.log[k][d.id]=(S.log[k][d.id]||0)+1;S.total++;
+  undoStack.push([d.id,k,S.seq?JSON.parse(JSON.stringify(S.seq)):null]);if(undoStack.length>300)undoStack.shift();
+  ripple();
+  if(S.seq){S.seq.n++;const [id,n]=SEQ[S.seq.i];if(S.seq.n>=n){if(S.seq.i<2){S.seq.i++;S.seq.n=0;S.cur=SEQ[S.seq.i][0];celebrate('মাশাআল্লাহ! এবার: '+cur().pr)}else{S.seq=null;celebrate('নামাজ-পরবর্তী তাসবিহ সম্পূর্ণ — শেষে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” পড়ুন');S.cur='tahlil100';S.tmode=0}}else{buzz(22);beep(520,55)}}
+  else if(S.count[d.id]%target()===0)celebrate('মাশাআল্লাহ! '+bn(target())+' পূর্ণ হয়েছে');
+  else{buzz(22);beep(520,55)}
+  const after=dayTotal(k);if(before<S.goal&&after>=S.goal)setTimeout(()=>celebrate('আজকের লক্ষ্য '+bn(S.goal)+' পূর্ণ! আলহামদুলিল্লাহ'),600);
+  save();render();
+}
+function dec(){const u=undoStack.pop();if(!u){toast('কমানোর কিছু নেই');return}const[id,k,sq]=u;if(S.count[id]>0)S.count[id]--;if(S.log[k]&&S.log[k][id]>0)S.log[k][id]--;if(S.total>0)S.total--;S.cur=id;S.seq=sq;save();render()}
+function go(step){const L=list();if(!L.length)return;let i=L.findIndex(x=>x.id===S.cur);i=(i+step+L.length)%L.length;S.cur=L[i].id;S.seq=null;save();render()}
+function sheet(html,onOk){$('sheetBody').innerHTML=html;$('sheet').classList.add('open');const f=$('sheetBody').querySelector('input');if(f)setTimeout(()=>f.focus(),60);
+  const ok=$('sheetBody').querySelector('[data-ok]');if(ok)ok.onclick=()=>{if(onOk()!==false)close()};$('sheetBody').querySelector('[data-no]').onclick=close}
+function close(){$('sheet').classList.remove('open')}
+const btns=(ok,col)=>`<div class="row" style="margin:0"><button class="ib" data-no>বাতিল</button><button class="ib pri" data-ok${col?` style="background:${col}!important;border-color:${col}!important;color:#fff!important"`:''}>${ok}</button></div>`;
+function numSheet(title,val,cb){sheet(`<h3>${title}</h3><input id="nv" type="number" inputmode="numeric" min="1" max="100000" value="${val}">${btns('ঠিক আছে')}`,()=>{const v=parseInt($('nv').value,10);if(!(v>0&&v<=100000)){toast('১ থেকে ১,০০,০০০ এর মধ্যে দিন');return false}cb(v);save();render()})}
+
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close();if(e.target.id==='del'){S.custom=S.custom.filter(c=>c.id!==S.cur);S.cur='subhan';if(!S.custom.length&&S.cat==='mine')S.cat='all';save();render();close()}});
+$('ring').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();inc()});
+$('ring').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();inc()}});
+document.addEventListener('keydown',e=>{if($('sheet').classList.contains('open')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='-')dec()});
+let sx=null;$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('card').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?1:-1);sx=null});
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+$('undo').addEventListener('click',dec);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.cat=b.dataset.c;const L=list();if(L.length&&!L.some(x=>x.id===S.cur))S.cur=L[0].id;S.seq=null;save();render()});
+document.querySelectorAll('.tgt').forEach(b=>b.addEventListener('click',()=>{S.tmode=+b.dataset.t;S.seq=null;save();render()}));
+$('custT').addEventListener('click',()=>numSheet('নিজের লক্ষ্য দিন',target(),v=>{S.tmode=v;S.seq=null}));
+$('gSet').addEventListener('click',()=>numSheet('আজকের মোট লক্ষ্য (সব যিকির মিলিয়ে)',S.goal,v=>{S.goal=v}));
+$('seq').addEventListener('click',()=>{if(S.seq){S.seq=null}else{S.seq={i:0,n:0};S.cur='subhan';S.cat='all';toast('শুরু: ৩৩ বার সুবহানাল্লাহ')}save();render()});
+$('reset').addEventListener('click',()=>{const d=cur();sheet(`<h3>“${esc(d.pr||d.bn)}” এর গণনা শূন্য করবেন?</h3><p class="sub" style="margin:0">আজকের, ৭ দিনের ও সর্বমোট হিসাব অপরিবর্তিত থাকবে।</p>${btns('হ্যাঁ, শূন্য করুন','#b3402e')}`,()=>{S.count[d.id]=0;if(S.seq)S.seq.n=0;undoStack=undoStack.filter(u=>u[0]!==d.id);save();render()})});
+$('add').addEventListener('click',()=>sheet(`<h3>নিজের যিকির যোগ করুন</h3><input id="nb" maxlength="60" placeholder="উচ্চারণ / নাম (বাংলায়)"><input id="na" maxlength="300" dir="rtl" placeholder="আরবি (ঐচ্ছিক)"><input id="nm" maxlength="200" placeholder="অর্থ (ঐচ্ছিক)"><input id="ns" maxlength="120" placeholder="সূত্র — যেমন: সহিহ মুসলিম ২৬৯৯ (ঐচ্ছিক)"><input id="nt" type="number" inputmode="numeric" min="1" placeholder="প্রস্তাবিত সংখ্যা (যেমন ৩৩)">${S.custom.some(c=>c.id===S.cur)?'<button class="ib" id="del" style="color:#e2735f">বর্তমান নিজস্ব যিকিরটি মুছুন</button>':''}${btns('যোগ করুন')}`,()=>{const n=$('nb').value.trim();if(!n){toast('নাম লিখুন');return false}const id='c'+Date.now(),t=parseInt($('nt').value,10);S.custom.push({id,c:'mine',pr:n,ar:$('na').value.trim(),mn:$('nm').value.trim(),src:$('ns').value.trim()||'নিজের যোগ করা',fz:'',t:t>0?t:33});S.cur=id;S.cat='mine';S.tmode=0;S.seq=null;save();render()}));
+$('wipe').addEventListener('click',()=>sheet(`<h3>সব হিসাব মুছে ফেলবেন?</h3><p class="sub" style="margin:0">সব যিকিরের গণনা, আজকের ও ৭ দিনের হিসাব, সর্বমোট এবং ধারাবাহিকতা (streak) শূন্য হবে। নিজের যোগ করা যিকিরগুলো থাকবে। এটি ফেরত আনা যাবে না।</p>${btns('হ্যাঁ, সব মুছুন','#b3402e')}`,()=>{S.count={};S.log={};S.total=0;S.seq=null;undoStack=[];save();render();toast('সব হিসাব মুছে ফেলা হয়েছে')}));
+$('snd').addEventListener('click',()=>{S.snd=!S.snd;save();render()});
+$('vib').addEventListener('click',()=>{S.vib=!S.vib;save();render()});
+
+// Prayer times: University of Islamic Sciences, Karachi (Fajr 18°, Isha 18°), Hanafi Asr (shadow ×2)
+// Based on the standard PrayTimes.org astronomical formulas.
+function prayerTimes(date, lat, lng, tz) {
+  const dtr = d => d * Math.PI / 180, rtd = r => r * 180 / Math.PI;
+  const sin = d => Math.sin(dtr(d)), cos = d => Math.cos(dtr(d)), tan = d => Math.tan(dtr(d));
+  const asin = x => rtd(Math.asin(x)), acos = x => rtd(Math.acos(x)), atan2 = (y, x) => rtd(Math.atan2(y, x)), acot = x => rtd(Math.atan(1 / x));
+  const fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a };
+  const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  let Y = y, M = m; if (M <= 2) { Y -= 1; M += 12 }
+  const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+  const jDate = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + d + B - 1524.5 - lng / (15 * 24);
+  function sunPos(jd) {
+    const D = jd - 2451545.0, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
+    const L = fix(q + 1.915 * sin(g) + 0.020 * sin(2 * g), 360), e = 23.439 - 0.00000036 * D;
+    const RA = atan2(cos(e) * sin(L), cos(L)) / 15, eqt = q / 15 - fix(RA, 24), decl = asin(sin(e) * sin(L));
+    return { decl, eqt };
+  }
+  const midDay = t => fix(12 - sunPos(jDate + t).eqt, 24);
+  const angleTime = (angle, t, ccw) => {
+    const decl = sunPos(jDate + t).decl, noon = midDay(t);
+    const T = acos((-sin(angle) - sin(decl) * sin(lat)) / (cos(decl) * cos(lat))) / 15;
+    return noon + (ccw ? -T : T);
+  };
+  const asrTime = (factor, t) => { const decl = sunPos(jDate + t).decl; return angleTime(-acot(factor + tan(Math.abs(lat - decl))), t) };
+  // two passes for accuracy (as PrayTimes does)
+  let t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, maghrib: 18, isha: 18 };
+  for (let i = 0; i < 2; i++) {
+    const p = k => t[k] / 24;
+    t = {
+      fajr: angleTime(18, p('fajr'), true),
+      sunrise: angleTime(0.833, p('sunrise'), true),
+      dhuhr: midDay(p('dhuhr')),
+      asr: asrTime(2, p('asr')),
+      maghrib: angleTime(0.833, p('maghrib')),
+      isha: angleTime(18, p('isha')),
+    };
+  }
+  const out = {};
+  for (const k in t) out[k] = t[k] + tz - lng / 15;
+  return out; // hours (local clock), e.g. 4.75 = 04:45
+}
+
+/* ---------- views ---------- */
+function show(v){S.view=v;save();['tasbih','namaz','qibla'].forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();window.scrollTo(0,0)}
+document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------- location ---------- */
+const CITIES=[['dhaka','ঢাকা',23.8103,90.4125],['ctg','চট্টগ্রাম',22.3569,91.7832],['sylhet','সিলেট',24.8949,91.8687],['rajshahi','রাজশাহী',24.3745,88.6042],['khulna','খুলনা',22.8456,89.5403],['barishal','বরিশাল',22.7010,90.3535],['rangpur','রংপুর',25.7439,89.2752],['mymensingh','ময়মনসিংহ',24.7471,90.4203],['cumilla','কুমিল্লা',23.4607,91.1809],['coxs','কক্সবাজার',21.4272,92.0058]];
+$('city').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')+'<option value="gps">আমার অবস্থান (GPS)</option>';
+function setCity(id){const c=CITIES.find(x=>x[0]===id);if(!c)return;S.loc={name:c[1],lat:c[2],lng:c[3],city:id};save();renderNamaz();renderQibla()}
+$('city').addEventListener('change',e=>{if(e.target.value==='gps')askLoc();else setCity(e.target.value)});
+function askLoc(){
+  if(!navigator.geolocation){toast('এই ফোনে অবস্থান পাওয়া যাচ্ছে না — শহর বেছে নিন');return}
+  toast('অবস্থান খোঁজা হচ্ছে…');
+  try{navigator.geolocation.getCurrentPosition(p=>{S.loc={name:'আমার অবস্থান',lat:p.coords.latitude,lng:p.coords.longitude,city:'gps'};save();toast('অবস্থান পাওয়া গেছে');renderNamaz();renderQibla()},
+    ()=>{toast('অবস্থানের অনুমতি পাওয়া যায়নি — শহর বেছে নিন');$('city').value=S.loc.city==='gps'?'gps':S.loc.city},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})}catch(e){toast('অবস্থান পাওয়া যাচ্ছে না — শহর বেছে নিন')}
+}
+$('useLoc').addEventListener('click',askLoc);$('qUseLoc').addEventListener('click',askLoc);
+
+/* ---------- prayer times ---------- */
+const PN=[['fajr','ফজর'],['sunrise','সূর্যোদয়'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা']];
+const FARD=['fajr','dhuhr','asr','maghrib','isha'];
+const tzOf=d=>-d.getTimezoneOffset()/60;
+function timesFor(d){const t=prayerTimes(d,S.loc.lat,S.loc.lng,tzOf(d));const o={};for(const k in t){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);x.setTime(x.getTime()+Math.round(t[k]*60)*60000);o[k]=x}return o}
+const hm=d=>{let h=d.getHours(),m=d.getMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return bn(h)+':'+bn(String(m).padStart(2,'0'))+' '+ap};
+const nm=k=>(PN.find(x=>x[0]===k)||[k,k])[1];
+function nmDay(k){return S.nm[k]||{}}
+function toggleNm(day,p){S.nm[day]=S.nm[day]||{};S.nm[day][p]=S.nm[day][p]?0:1;save();renderNamaz()}
+function nmStreak(){let n=0,d=new Date();const full=k=>FARD.every(p=>nmDay(k)[p]);if(!full(dk(d)))d.setDate(d.getDate()-1);while(full(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
+let tick=null;
+function renderNamaz(){
+  if($('v-namaz').hidden)return;
+  $('locName').textContent=S.loc.name;$('city').value=S.loc.city;
+  $('locNote').textContent=S.loc.city==='gps'?('অক্ষাংশ '+S.loc.lat.toFixed(3)+', দ্রাঘিমা '+S.loc.lng.toFixed(3)):'শহরের কেন্দ্রের হিসাবে';
+  const now=new Date(),T=timesFor(now),k=today(),done=nmDay(k);
+  // current & next
+  const seq=FARD.map(p=>[p,T[p]]);let next=seq.find(x=>x[1]>now),nextDay=false;
+  if(!next){const tm=new Date(now);tm.setDate(tm.getDate()+1);next=['fajr',timesFor(tm).fajr];nextDay=true}
+  let curP=null;for(const [p,t] of seq)if(t<=now)curP=p;
+  if(curP==='fajr'&&now>=T.sunrise)curP=null;
+  $('times').innerHTML=PN.map(([p,n])=>{const isF=FARD.includes(p);return `<li class="${p===curP?'now':''}"><span>${n}${p===curP?' · এখন':''}</span><span class="tm">${hm(T[p])}</span>${isF?`<button class="chk" data-p="${p}" aria-pressed="${!!done[p]}">${done[p]?'✓ পড়েছি':'পড়েছি?'}</button>`:'<span style="min-width:96px"></span>'}</li>`}).join('');
+  $('nxName').textContent=nm(next[0])+(nextDay?' (আগামীকাল)':'');
+  $('nxAt').textContent='শুরু '+hm(next[1])+(curP?' · এখন চলছে: '+nm(curP)+(curP==='fajr'?' (সূর্যোদয় '+hm(T.sunrise)+' পর্যন্ত)':''):(now>=T.sunrise&&now<T.dhuhr?' · এখন: সূর্যোদয়ের পর, যোহরের আগে':''));
+  const cd=()=>{const ms=next[1]-new Date();if(ms<=0){renderNamaz();return}const s=Math.floor(ms/1000);$('nxCd').textContent=bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))};
+  cd();clearInterval(tick);tick=setInterval(()=>{if($('v-namaz').hidden){clearInterval(tick);return}cd()},1000);
+  $('tdTitle').textContent='আজকের নামাজের সময় · '+now.toLocaleDateString('bn-BD',{day:'numeric',month:'long'});
+  // tracker
+  $('nToday').textContent=bn(FARD.filter(p=>done[p]).length)+'/৫';$('nStreak').textContent=bn(nmStreak());
+  let wk=0,rows='<span></span>'+FARD.map(p=>`<span class="h">${nm(p)}</span>`).join('');
+  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const key=dk(x),dd=nmDay(key);
+    rows+=`<span class="d">${i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short',day:'numeric'})}</span>`+FARD.map(p=>{if(dd[p])wk++;return `<button data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`}).join('')}
+  $('ngrid').innerHTML=rows;$('nWeek').textContent=bn(wk)+'/৩৫';
+}
+$('times').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const was=!!nmDay(today())[b.dataset.p];toggleNm(today(),b.dataset.p);if(!was){buzz(30);if(FARD.every(p=>nmDay(today())[p]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
+$('ngrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggleNm(b.dataset.day,b.dataset.p)});
+
+/* ---------- qibla ---------- */
+const KAABA=[21.4225,39.8262];
+function qiblaBearing(lat,lng){const r=Math.PI/180,f1=lat*r,f2=KAABA[0]*r,dl=(KAABA[1]-lng)*r;const b=Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/r;return (b+360)%360}
+function distKm(lat,lng){const r=Math.PI/180,dla=(KAABA[0]-lat)*r,dlo=(KAABA[1]-lng)*r;const a=Math.sin(dla/2)**2+Math.cos(lat*r)*Math.cos(KAABA[0]*r)*Math.sin(dlo/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+let heading=null;
+function drawCompass(){
+  const q=qiblaBearing(S.loc.lat,S.loc.lng),rot=heading==null?0:-heading;
+  let ticks='';for(let i=0;i<72;i++){const a=i*5,long=a%30===0;ticks+=`<line x1="150" y1="${long?22:28}" x2="150" y2="36" stroke="var(--line)" stroke-width="${long?2.5:1.2}" transform="rotate(${a} 150 150)"/>`}
+  const lab=[['উ',0],['পূ',90],['দ',180],['প',270]].map(([t,a])=>`<text x="150" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="${a===0?'#e2735f':'var(--mute)'}" transform="rotate(${a} 150 150)">${t}</text>`).join('');
+  const aligned=heading!=null&&Math.abs(((q-heading+540)%360)-180)<5;
+  $('cmp').innerHTML=`<circle cx="150" cy="150" r="138" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <path d="M150 2 l9 16 h-18z" fill="var(--gold)"/>
+  <g transform="rotate(${rot} 150 150)">${ticks}${lab}
+    <g transform="rotate(${q} 150 150)"><line x1="150" y1="150" x2="150" y2="104" stroke="${aligned?'#4fbf8b':'var(--em)'}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="136" y="78" width="28" height="28" rx="3" fill="#111" stroke="var(--gold)" stroke-width="2"/><rect x="136" y="85" width="28" height="4" fill="var(--gold)"/></g></g>
+  <circle cx="150" cy="150" r="7" fill="var(--gold)"/>`;
+  $('qDeg').textContent=bn(Math.round(q))+'°';
+  $('qInfo').textContent='উত্তর থেকে ঘড়ির কাঁটার দিকে · কাবা শরিফ থেকে দূরত্ব প্রায় '+bn(Math.round(distKm(S.loc.lat,S.loc.lng)).toLocaleString('en-IN'))+' কিমি';
+  if(heading!=null){$('qStatus').innerHTML=aligned?'<span class="ok">✓ আপনি এখন কিবলামুখী</span>':'কাবা চিহ্নটি উপরের সোনালি দাগে আনতে ঘুরুন'}
+}
+function renderQibla(){if($('v-qibla').hidden)return;$('qLoc').textContent=S.loc.name;drawCompass()}
+let compassOn=false;
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.alpha!=null&&(e.absolute||e.type==='deviceorientationabsolute'))h=(360-e.alpha)%360;if(h==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||0;heading=(h+so)%360;drawCompass()}
+$('qStart').addEventListener('click',async()=>{
+  if(compassOn){toast('কম্পাস চালু আছে');return}
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){$('qStatus').innerHTML='<span class="warn">কম্পাসের অনুমতি দেওয়া হয়নি</span>';return}}
+    if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOri);else window.addEventListener('deviceorientation',onOri);
+    compassOn=true;$('qStart').textContent='🧭 কম্পাস চালু';$('qStatus').textContent='ফোনটি সমতলে ধরুন…';
+    setTimeout(()=>{if(heading==null)$('qStatus').innerHTML='<span class="warn">এই ফোন বা ব্রাউজার থেকে কম্পাসের তথ্য পাওয়া যাচ্ছে না। উত্তর দিক থেকে ঘড়ির কাঁটার দিকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span>'},3000)
+  }catch(e){$('qStatus').innerHTML='<span class="warn">কম্পাস চালু করা যায়নি। উত্তর দিক থেকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span>'}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='namaz')renderNamaz()});
+
+drawRing();render();show(S.view||'tasbih');
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
