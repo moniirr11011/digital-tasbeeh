@@ -85,6 +85,7 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 .sheet.open{display:flex}.sheet>div{background:var(--bg2);border:1px solid var(--line);width:min(540px,100%);border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px;max-height:85vh;overflow:auto}
 .sheet h3{margin:0;font-size:18px}
 input{font:16px "Hind Siliguri",sans-serif;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+textarea{font:14px/1.4 monospace;width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
 .pri{background:var(--gold)!important;color:#1b1404!important;border-color:var(--gold)!important}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--gold);color:#1b1404;padding:10px 18px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;z-index:10}.toast.show{opacity:1}
 .q{font-family:"Amiri Quran",Amiri,serif;font-weight:400;font-size:25px;line-height:2.25;max-height:46vh;overflow:auto;padding:0 24px;text-align:center}
@@ -97,6 +98,7 @@ input{font:16px "Hind Siliguri",sans-serif;height:46px;border-radius:12px;border
 .bnav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(540px,100%)}
 .bnav button{min-height:56px;border:0;border-radius:14px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute)}
 .bnav button svg{width:22px;height:22px}
+html.nf .bnav{padding-bottom:calc(64px + env(safe-area-inset-bottom))}html.nf .app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .bnav button[aria-current=page]{color:var(--gold);background:var(--card)}
 .nx{border:1px solid var(--gold);border-radius:20px;padding:16px;text-align:center;background:linear-gradient(135deg,rgba(233,201,122,.14),rgba(31,143,104,.12));margin-top:12px}
 .nx .lb{font-size:14px;color:var(--mute)}.nx .nm{font-size:30px;font-weight:700;color:var(--gold);line-height:1.2}.nx .cd{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
@@ -128,6 +130,7 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
   </header>
 
   <section class="view" id="v-tasbih">
+  <div class="panel" id="moveBanner" hidden style="border-color:var(--gold);margin-top:12px"><h2>অ্যাপের নতুন ঠিকানা</h2><p class="sub" style="margin:0 0 10px">অ্যাপটি এখন <b>moniirr11011.github.io/digital-tasbeeh</b> ঠিকানায়। আগে "ব্যাকআপ কোড কপি" চাপুন, তারপর নতুন ঠিকানা খুলে ইনস্টল করুন এবং "রিস্টোর"-এ কোডটি পেস্ট করুন।</p><div class="row" style="margin:0;justify-content:flex-start"><button class="ib pri" id="mvCopy">১. ব্যাকআপ কোড কপি</button><a class="ib" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://moniirr11011.github.io/digital-tasbeeh/">২. নতুন ঠিকানা খুলুন</a></div></div>
   <div class="strip">
     <div class="flame" title="টানা দিন"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5-1.5 5.2-1.5 7.6 0 1.4 1 2.4 2.2 2.4 1.5 0 2.3-1.2 2.3-2.8 2.2 1.6 3.5 4 3.5 6.5A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.3C5.5 10.6 11 8 12 2z"/></svg><span id="streak">০ দিন</span></div>
     <div class="goal"><div style="display:flex;justify-content:space-between;gap:8px"><span>আজকের লক্ষ্য <b id="gNow">০</b> / <button id="gSet" style="border:0;background:none;padding:0;font:inherit;color:var(--gold);cursor:pointer;text-decoration:underline">৩০০</button></span><span id="gPct">০%</span></div><div class="bar"><i id="gBar"></i></div></div>
@@ -183,8 +186,11 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
     <h2>আজ যা পড়েছেন</h2>
     <ul id="todayList"></ul>
   </div>
+  <div class="panel" id="bkPanel"><h2>ব্যাকআপ ও রিস্টোর</h2>
+    <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
+    <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে।</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ৯</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -228,6 +234,7 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
 
 <script>
 {
+if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nf');
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN[d]);
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -488,8 +495,21 @@ $('qStart').addEventListener('click',async()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='namaz')renderNamaz()});
 
+/* ---------- backup / restore ---------- */
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib'];
+function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
+function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
+async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
+$('bkCopy').addEventListener('click',copyCode);$('mvCopy').addEventListener('click',copyCode);
+$('bkRestore').addEventListener('click',()=>sheet(`<h3>রিস্টোর</h3><p class="sub" style="margin:0">ব্যাকআপ কোডটি এখানে পেস্ট করুন। এই ফোনের বর্তমান হিসাব কোডের হিসাব দিয়ে বদলে যাবে।</p><textarea id="bkIn" placeholder="DTB1...."></textarea>${btns('রিস্টোর করুন')}`,()=>{let o;try{o=readCode($('bkIn').value)}catch(e){toast('কোডটি সঠিক নয় — পুরো কোডটি পেস্ট করুন');return false}BK_KEYS.forEach(k=>{if(o.data[k]!==undefined)S[k]=o.data[k]});save();render();renderNamaz();renderQibla();toast('রিস্টোর সম্পন্ন — '+bn(S.total)+' সর্বমোট গণনা');}));
+if(/netlify\.app$/.test(location.hostname))$('moveBanner').hidden=false;
+
 drawRing();render();show(S.view||'tasbih');
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
+  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
+}catch(e){}}
 }
 </script>
 </body>
