@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06231b">
+<meta name="theme-color" content="#070707">
 <title>Digital Tasbeeh</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -117,17 +117,49 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
 .qbig{font-size:40px;font-weight:700;color:var(--gold);text-align:center;line-height:1.1}
 .ok{color:#4fbf8b}.warn{color:#e2a35f}
 .small{font-size:12.5px;color:var(--mute);text-align:center;margin-top:14px}
+
+/* ---------- Kaaba / kiswah theme: black, gold, ivory; marble-white in light mode ---------- */
+:root{color-scheme:dark;--bg:#070707;--bg2:#15120d;--card:rgba(255,248,230,.035);--line:rgba(216,180,90,.24);--ink:#f3ead6;--mute:#a99f8a;--gold:#d8b45a;--gold2:#a8842f;--em:#c39b45;--glow:rgba(216,180,90,.5);--onGold:#17120a;--pat:.07;--navbg:linear-gradient(180deg,rgba(7,7,7,.85),#070707)}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f4ee;--bg2:#ebe4d6;--card:rgba(255,255,255,.75);--line:rgba(140,104,30,.25);--ink:#15120c;--mute:#6b6355;--gold:#9a7420;--gold2:#7a5a15;--em:#8a6a1c;--glow:rgba(154,116,32,.3);--onGold:#fffaf0;--pat:.10;--navbg:rgba(247,244,238,.96)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f7f4ee;--bg2:#ebe4d6;--card:rgba(255,255,255,.75);--line:rgba(140,104,30,.25);--ink:#15120c;--mute:#6b6355;--gold:#9a7420;--gold2:#7a5a15;--em:#8a6a1c;--glow:rgba(154,116,32,.3);--onGold:#fffaf0;--pat:.10;--navbg:rgba(247,244,238,.96)}}
+html,body{background:radial-gradient(90% 55% at 50% 0%,var(--bg2),var(--bg) 72%) fixed,var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d8b45a%22%20stroke-width%3D%221%22%20opacity%3D%22.5%22%3E%3Cpath%20d%3D%22M32%2014l5%2013%2013%205-13%205-5%2013-5-13-13-5%2013-5z%22/%3E%3Cpath%20d%3D%22M32%2020l12%2012-12%2012-12-12z%22/%3E%3Cpath%20d%3D%22M0%200l8%208M64%200l-8%208M0%2064l8-8M64%2064l-8-8%22/%3E%3C/g%3E%3C/svg%3E") center top/64px 64px;opacity:var(--pat)}
+.hizam{height:18px;margin:10px -14px 4px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2218%22%20viewBox%3D%220%200%2044%2018%22%3E%3Crect%20width%3D%2244%22%20height%3D%2218%22%20fill%3D%22%230b0a08%22/%3E%3Cpath%20d%3D%22M0%201.5h44M0%2016.5h44%22%20stroke%3D%22%23d8b45a%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M22%204l3.2%205-3.2%205-3.2-5zM0%204l3.2%205L0%2014M44%204l-3.2%205%203.2%205%22%20fill%3D%22%23d8b45a%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%229%22%20r%3D%221.4%22%20fill%3D%22%23d8b45a%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%229%22%20r%3D%221.4%22%20fill%3D%22%23d8b45a%22/%3E%3C/svg%3E") repeat-x center/44px 18px;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
+h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+:root[data-theme=light] h1{background:none;color:var(--gold)}
+.kaaba{width:30px;height:30px;flex:none}
+.brand{display:flex;align-items:center;gap:10px}
+.card,.panel,.strip,.nx{background:linear-gradient(180deg,rgba(255,248,230,.05),rgba(255,248,230,.015));box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(216,180,90,.10);border-color:transparent}
+:root[data-theme=light] .card,:root[data-theme=light] .panel,:root[data-theme=light] .strip,:root[data-theme=light] .nx{background:var(--card)}
+.card::before{content:"";position:absolute;left:50%;top:-1px;width:64px;height:3px;transform:translateX(-50%);background:var(--gold);border-radius:0 0 3px 3px}
+.tab[aria-pressed=true],.pri,.toast,.seq.on{background:linear-gradient(180deg,#ecd38c,var(--gold) 60%,var(--gold2))!important;color:var(--onGold)!important;border-color:var(--gold)!important}
+.seq{background:linear-gradient(90deg,rgba(216,180,90,.10),rgba(216,180,90,.18),rgba(216,180,90,.10))}
+.nx{background:radial-gradient(120% 120% at 50% 0%,rgba(216,180,90,.16),rgba(216,180,90,.03))}
+.nx .nm{font-family:Amiri,"Hind Siliguri",serif}
+.bar i,.week i{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.week i{background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.chk[aria-pressed=true],.ngrid button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
+.b{fill:rgba(216,180,90,.13);stroke:rgba(216,180,90,.28);stroke-width:1}
+.b.on{fill:var(--gold2);stroke:var(--gold)}.b.cur{fill:#f3dc95}
+.star{stroke:rgba(216,180,90,.22)}
+.face{fill:url(#faceG)}
+.cb.rs{background:rgba(216,180,90,.10)}
+.bnav{background:var(--navbg);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bnav button[aria-current=page]{background:rgba(216,180,90,.12);box-shadow:inset 0 0 0 1px var(--line)}
+.ib{border-color:var(--line)}
+.sheet>div{background:linear-gradient(180deg,var(--bg2),var(--bg));box-shadow:inset 0 1px 0 var(--gold)}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div><h1>ডিজিটাল তাসবিহ</h1><div class="sub">সহিহ সূত্রসহ যিকির ও দোয়া</div></div>
+    <div class="brand"><svg class="kaaba" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10 16 5l11 5v15l-11 5-11-5z" fill="#0b0b0b" stroke="#d8b45a" stroke-width="1"/><path d="M5 10l11 5 11-5M16 15v15" fill="none" stroke="#3a3122" stroke-width="1"/><path d="M5 13.2l11 5 11-5v2.4l-11 5-11-5z" fill="#d8b45a"/><path d="M19 21.5l3-1.4v6l-3 1.4z" fill="#b8913d"/></svg><div><h1>ডিজিটাল তাসবিহ</h1><div class="sub">সহিহ সূত্রসহ যিকির ও দোয়া</div></div></div>
     <div style="display:flex;gap:6px">
       <button class="ib" id="snd" aria-pressed="true" aria-label="শব্দ">🔊</button>
       <button class="ib" id="vib" aria-pressed="true" aria-label="কম্পন">📳</button>
     </div>
   </header>
+  <div class="hizam" aria-hidden="true"></div>
 
   <section class="view" id="v-tasbih">
   <div class="panel" id="moveBanner" hidden style="border-color:var(--gold);margin-top:12px"><h2>অ্যাপের নতুন ঠিকানা</h2><p class="sub" style="margin:0 0 10px">অ্যাপটি এখন <b>moniirr11011.github.io/digital-tasbeeh</b> ঠিকানায়। আগে "ব্যাকআপ কোড কপি" চাপুন, তারপর নতুন ঠিকানা খুলে ইনস্টল করুন এবং "রিস্টোর"-এ কোডটি পেস্ট করুন।</p><div class="row" style="margin:0;justify-content:flex-start"><button class="ib pri" id="mvCopy">১. ব্যাকআপ কোড কপি</button><a class="ib" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://moniirr11011.github.io/digital-tasbeeh/">২. নতুন ঠিকানা খুলুন</a></div></div>
@@ -190,7 +222,7 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ৯</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১০</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -217,7 +249,7 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
     <div class="sub" style="text-align:center" id="qStatus"></div>
     <div class="panel"><h2>কীভাবে ব্যবহার করবেন</h2><ul>
       <li><span>১. ফোনটি সমতলে (টেবিলের মতো) ধরুন, লোহা বা চুম্বক থেকে দূরে।</span></li>
-      <li><span>২. সবুজ কাবা চিহ্নটি উপরের সোনালি দাগে না আসা পর্যন্ত নিজে ঘুরুন — তখন আপনি কিবলামুখী।</span></li>
+      <li><span>২. কাবা চিহ্নটি উপরের সোনালি তীর-চিহ্নে না আসা পর্যন্ত নিজে ঘুরুন — তখন আপনি কিবলামুখী।</span></li>
       <li><span>৩. দিক ভুল মনে হলে ফোনটি বাতাসে ইংরেজি ৮-এর মতো কয়েকবার ঘুরিয়ে কম্পাস ঠিক করুন।</span></li>
       <li><span>৪. কম্পাস না থাকলে: উত্তর দিক থেকে ঘড়ির কাঁটার দিকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span></li></ul></div>
     <p class="small">কাবার অবস্থান ২১.৪২২৫° উ, ৩৯.৮২৬২° পূ ধরে বৃহৎ-বৃত্ত (great-circle) পদ্ধতিতে হিসাব। ফোনের কম্পাসের নির্ভুলতা ফোনভেদে আলাদা — মসজিদের কিবলার সাথে মিলিয়ে নিন।</p>
@@ -284,7 +316,7 @@ let undoStack=[];
 const N=33,R=165,C=200,CIRC=2*Math.PI*188;
 function star(){let p='';for(let k=0;k<2;k++){let pts=[];for(let i=0;i<4;i++){const a=k*Math.PI/4+i*Math.PI/2;pts.push((C+118*Math.cos(a)).toFixed(1)+','+(C+118*Math.sin(a)).toFixed(1))}p+=`<polygon class="star" points="${pts.join(' ')}"/>`}return p+`<circle class="star" cx="${C}" cy="${C}" r="128"/>`}
 function drawRing(){
-  let h=star()+`<circle cx="${C}" cy="${C}" r="188" fill="none" stroke="var(--line)" stroke-width="3"/><circle id="arc" class="arc" cx="${C}" cy="${C}" r="188" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" transform="rotate(-90 ${C} ${C})"/>`;
+  let h=`<defs><radialGradient id="faceG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#d8b45a" stop-opacity=".10"/><stop offset="1" stop-color="#d8b45a" stop-opacity="0"/></radialGradient></defs><circle class="face" cx="${C}" cy="${C}" r="150"/>`+star()+`<circle cx="${C}" cy="${C}" r="188" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="${C}" cy="${C}" r="194" fill="none" stroke="rgba(216,180,90,.12)" stroke-width="1"/><circle id="arc" class="arc" cx="${C}" cy="${C}" r="188" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" transform="rotate(-90 ${C} ${C})"/>`;
   for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;h+=`<circle class="b" id="b${i}" cx="${(C+R*Math.cos(a)).toFixed(1)}" cy="${(C+R*Math.sin(a)).toFixed(1)}" r="12.5"/>`}
   h+=`<g id="rips"></g><text id="tr" class="rd" x="${C}" y="${C-58}" text-anchor="middle"></text><text id="tc" class="cnt" x="${C}" y="${C+22}" text-anchor="middle">০</text><text id="to" class="of" x="${C}" y="${C+58}" text-anchor="middle"></text>`;
   $('svg').innerHTML=h;
