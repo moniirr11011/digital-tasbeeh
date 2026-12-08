@@ -1,7 +1,7 @@
 // Offline support. Pages are fetched fresh when online (network-first),
 // so updates show up straight away; the saved copy is used only when offline.
-const C = 'tasbeeh-v10';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+const C = 'tasbeeh-v11';
+const FILES = ['./', './index.html', './manifest.json','./quran.json', './icon-192.png', './icon-512.png',
   './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
   './fonts/hind-400.woff2', './fonts/hind-600.woff2', './fonts/hind-700.woff2', './fonts/hind-latin-400.woff2'];
 

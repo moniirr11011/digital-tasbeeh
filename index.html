@@ -118,6 +118,27 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
 .ok{color:#4fbf8b}.warn{color:#e2a35f}
 .small{font-size:12.5px;color:var(--mute);text-align:center;margin-top:14px}
 
+
+/* ---------- Quran section ---------- */
+.bnav div{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.qsearch{margin:12px 0 4px}
+.qresume{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit}
+.qlist{list-style:none;margin:8px 0 0;padding:0}
+.qlist li{border:0;padding:0}
+.qrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.qnum{width:42px;height:42px;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--gold);background:no-repeat center/42px 42px}
+.qtl{font-weight:600;font-size:15.5px}.qmeta{font-size:12.5px;color:var(--mute)}
+.qan{font-family:"Amiri Quran",Amiri,serif;font-size:24px;color:var(--gold);direction:rtl;white-space:nowrap}
+.qbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.qbar .t{flex:1;text-align:center;font-weight:700}
+.qhead{margin:16px 0 8px;padding:14px;text-align:center;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(216,180,90,.18);background:radial-gradient(120% 140% at 50% 0%,rgba(216,180,90,.16),rgba(216,180,90,.02))}
+.qhead .nm{font-family:"Amiri Quran",Amiri,serif;font-size:34px;color:var(--gold);direction:rtl;line-height:1.6}
+.qhead .mt{font-size:13px;color:var(--mute)}
+.qbis{font-family:"Amiri Quran",Amiri,serif;text-align:center;color:var(--gold);direction:rtl;margin:12px 0 4px;line-height:2}
+.qtext{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:start;line-height:2.35;color:var(--ink);padding:6px 4px 10px;word-spacing:2px}
+.qtext .an{white-space:nowrap;color:var(--gold);font-size:.82em;padding:0 2px}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin:14px 0}
+.qnote{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
 /* ---------- Kaaba / kiswah theme: black, gold, ivory; marble-white in light mode ---------- */
 :root{color-scheme:dark;--bg:#070707;--bg2:#15120d;--card:rgba(255,248,230,.035);--line:rgba(216,180,90,.24);--ink:#f3ead6;--mute:#a99f8a;--gold:#d8b45a;--gold2:#a8842f;--em:#c39b45;--glow:rgba(216,180,90,.5);--onGold:#17120a;--pat:.07;--navbg:linear-gradient(180deg,rgba(7,7,7,.85),#070707)}
 :root[data-theme=light]{color-scheme:light;--bg:#f7f4ee;--bg2:#ebe4d6;--card:rgba(255,255,255,.75);--line:rgba(140,104,30,.25);--ink:#15120c;--mute:#6b6355;--gold:#9a7420;--gold2:#7a5a15;--em:#8a6a1c;--glow:rgba(154,116,32,.3);--onGold:#fffaf0;--pat:.10;--navbg:rgba(247,244,238,.96)}
@@ -222,7 +243,7 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১০</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১১</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -254,11 +275,29 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
       <li><span>৪. কম্পাস না থাকলে: উত্তর দিক থেকে ঘড়ির কাঁটার দিকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span></li></ul></div>
     <p class="small">কাবার অবস্থান ২১.৪২২৫° উ, ৩৯.৮২৬২° পূ ধরে বৃহৎ-বৃত্ত (great-circle) পদ্ধতিতে হিসাব। ফোনের কম্পাসের নির্ভুলতা ফোনভেদে আলাদা — মসজিদের কিবলার সাথে মিলিয়ে নিন।</p>
   </section>
+  <section class="view" id="v-quran" hidden>
+    <div id="qListView">
+      <input class="qsearch" id="qFind" type="search" placeholder="সূরা খুঁজুন — নম্বর বা নাম (যেমন ৩৬, Yaseen, يس)" aria-label="সূরা খুঁজুন">
+      <div class="panel" id="qResumeBox" hidden><button class="qresume" id="qResume"><span><span class="sub">যেখানে থেমেছিলেন</span><br><b id="qResumeTxt"></b></span><span class="qan" id="qResumeAr"></span></button></div>
+      <div class="sub" id="qLoading" style="text-align:center;margin:20px 0">কুরআন লোড হচ্ছে…</div>
+      <ul class="qlist" id="qList"></ul>
+      <p class="qnote">আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — হুবহু, কোনো পরিবর্তন ছাড়া। Copyright © 2007–2021 Tanzil Project, CC BY 3.0।</p>
+    </div>
+    <div id="qReadView" hidden>
+      <div class="qbar"><button class="ib" id="qBack" aria-label="সূরার তালিকা">‹ তালিকা</button><span class="t" id="qBarT"></span><button class="ib" id="qSm" aria-label="লেখা ছোট">A−</button><button class="ib" id="qLg" aria-label="লেখা বড়">A+</button></div>
+      <div class="qhead"><div class="nm" id="qNm"></div><div class="mt" id="qMt"></div></div>
+      <div class="qbis" id="qBis"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="qnav"><button class="ib" id="qPrev">‹ আগের সূরা</button><button class="ib" id="qNext">পরের সূরা ›</button></div>
+      <p class="qnote">আরবি পাঠ: Tanzil Quran Text (Uthmani), tanzil.net — হুবহু, কোনো পরিবর্তন ছাড়া। CC BY 3.0।</p>
+    </div>
+  </section>
 </div>
 <nav class="bnav" aria-label="প্রধান মেনু"><div>
   <button data-v="tasbih" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>তাসবিহ</button>
   <button data-v="namaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>নামাজ</button>
   <button data-v="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 9-2 5-4 1 2-5z" fill="currentColor"/></svg>কিবলা</button>
+  <button data-v="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>কুরআন</button>
 </div></nav>
 
 <div class="sheet" id="sheet"><div id="sheetBody"></div></div>
@@ -440,7 +479,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){S.view=v;save();['tasbih','namaz','qibla'].forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();window.scrollTo(0,0)}
+function show(v){S.view=v;save();['tasbih','namaz','qibla','quran'].forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -527,8 +566,49 @@ $('qStart').addEventListener('click',async()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='namaz')renderNamaz()});
 
+/* ---------- Quran (full text, Tanzil Uthmani) ---------- */
+let QURAN=null,qCur=0,qSaveT=null;
+const AD='٠١٢٣٤٥٦٧٨٩',ad=n=>String(n).replace(/\d/g,d=>AD[d]);
+const STAR="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42"><g fill="none" stroke="#d8b45a" stroke-width="1.3"><rect x="9" y="9" width="24" height="24" rx="2"/><rect x="9" y="9" width="24" height="24" rx="2" transform="rotate(45 21 21)"/></g></svg>')+"\")";
+const normAr=t=>t.normalize('NFD').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+async function loadQuran(){if(QURAN)return QURAN;const r=await fetch('quran.json');if(!r.ok)throw new Error('load');QURAN=await r.json();return QURAN}
+async function openQuranView(){
+  if(!S.qfs)S.qfs=26;
+  try{await loadQuran()}catch(e){$('qLoading').textContent='কুরআন লোড করা যায়নি — একবার ইন্টারনেট চালু রেখে খুলুন, তারপর অফলাইনেও চলবে।';return}
+  $('qLoading').hidden=true;
+  if(!$('qReadView').hidden)return;
+  renderQList();
+}
+function renderQList(){
+  const f=($('qFind').value||'').trim(),fn=f.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)),fl=fn.toLowerCase().replace(/[^a-z0-9]/g,''),fa=normAr(f);
+  const rows=QURAN.map((q,i)=>[i+1,q]).filter(([n,q])=>!f||String(n)===fn||(fl&&q[1].toLowerCase().replace(/[^a-z0-9]/g,'').includes(fl))||(fa&&/[؀-ۿ]/.test(f)&&normAr(q[0]).includes(fa)));
+  $('qList').innerHTML=rows.map(([n,q])=>`<li><button class="qrow" data-s="${n}"><span class="qnum" style="background-image:${STAR}">${bn(n)}</span><span><span class="qtl">${n}. ${esc(q[1])}</span><br><span class="qmeta">${q[2]==='m'?'মাক্কী':'মাদানী'} · ${bn(q[4].length)} আয়াত</span></span><span class="qan">${esc(q[0])}</span></button></li>`).join('')||'<li class="sub" style="padding:14px">কোনো সূরা পাওয়া যায়নি</li>';
+  const r=S.qpos;if(r&&QURAN[r.s-1]){$('qResumeBox').hidden=false;$('qResumeTxt').textContent=bn(r.s)+'. '+QURAN[r.s-1][1]+' — '+bn(Math.round((r.f||0)*100))+'% পড়া';$('qResumeAr').textContent=QURAN[r.s-1][0]}else $('qResumeBox').hidden=true;
+}
+function openSurah(n,frac){
+  const q=QURAN[n-1];if(!q)return;qCur=n;
+  $('qListView').hidden=true;$('qReadView').hidden=false;
+  $('qBarT').textContent=bn(n)+'. '+q[1];$('qNm').textContent='سُورَةُ '+q[0];
+  $('qMt').textContent=(q[2]==='m'?'মাক্কী':'মাদানী')+' · '+bn(q[4].length)+' আয়াত · সূরা নম্বর '+bn(n);
+  $('qBis').textContent=q[3];$('qBis').hidden=!q[3];
+  $('qText').innerHTML=q[4].map((v,i)=>esc(v)+' <span class="an">﴿'+ad(i+1)+'﴾</span>').join(' ');
+  applyQfs();$('qPrev').disabled=n===1;$('qNext').disabled=n===114;
+  requestAnimationFrame(()=>{const top=$('qText').offsetTop,h=$('qText').offsetHeight;window.scrollTo(0,frac?top+h*frac-120:0)});
+  S.qpos={s:n,f:frac||0};save();
+}
+function applyQfs(){$('qText').style.fontSize=S.qfs+'px';$('qBis').style.fontSize=Math.round(S.qfs*.9)+'px'}
+function closeSurah(){$('qReadView').hidden=true;$('qListView').hidden=false;renderQList();window.scrollTo(0,0)}
+$('qList').addEventListener('click',e=>{const b=e.target.closest('.qrow');if(b)openSurah(+b.dataset.s,0)});
+$('qResume').addEventListener('click',()=>{if(S.qpos)openSurah(S.qpos.s,S.qpos.f)});
+$('qFind').addEventListener('input',renderQList);
+$('qBack').addEventListener('click',closeSurah);
+$('qPrev').addEventListener('click',()=>openSurah(qCur-1,0));$('qNext').addEventListener('click',()=>openSurah(qCur+1,0));
+$('qSm').addEventListener('click',()=>{S.qfs=Math.max(18,S.qfs-2);applyQfs();save()});
+$('qLg').addEventListener('click',()=>{S.qfs=Math.min(44,S.qfs+2);applyQfs();save()});
+window.addEventListener('scroll',()=>{if(S.view!=='quran'||$('qReadView').hidden)return;clearTimeout(qSaveT);qSaveT=setTimeout(()=>{const t=$('qText'),y=window.scrollY+120-t.offsetTop;S.qpos={s:qCur,f:Math.max(0,Math.min(1,y/t.offsetHeight))};save()},400)},{passive:true});
+
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
