@@ -692,7 +692,8 @@ const RECS=[['ar.abdulbasitmurattal',192,'আব্দুল বাসেত আ
 const recOf=()=>RECS.find(r=>r[0]===S.qrec)||RECS[0];
 const trSel=()=>(Array.isArray(S.qtr)?S.qtr:['kanz']).filter(k=>TRS[k]);
 const fileCache=new Map();
-async function getJSON(u){if(fileCache.has(u))return fileCache.get(u);const pr=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});fileCache.set(u,pr);pr.catch(()=>fileCache.delete(u));return pr}
+const DATA_HOME='https://moniirr11011.github.io/digital-tasbeeh/';
+async function getJSON(u){if(fileCache.has(u))return fileCache.get(u);const pr=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).catch(e=>{if(location.href.startsWith(DATA_HOME))throw e;return fetch(DATA_HOME+u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})});fileCache.set(u,pr);pr.catch(()=>fileCache.delete(u));return pr}
 async function loadQuran(){if(QURAN)return QURAN;const r=await fetch('quran.json');if(!r.ok)throw new Error('load');QURAN=await r.json();let g=0;qStart=QURAN.map(q=>{const s=g;g+=q[4].length;return s});return QURAN}
 async function openQuranView(){
   if(!S.qfs)S.qfs=26;if(!Array.isArray(S.qtr))S.qtr=['kanz'];if(!TFS[S.qtf])S.qtf='ikbn';if(!Array.isArray(S.qbm))S.qbm=[];
