@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8fd8f5">
-<title>Digital Tasbeeh</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>নূর — Noor</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 
@@ -346,12 +348,68 @@ html:root:not(#z) .qsel button,html:root:not(#z) .qrec{color:var(--ink)}
 .bkash .bn{font-size:32px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-top:6px}
 .bkb{background:#fff!important;color:#b8105a!important;border:0!important;text-decoration:none;display:inline-flex;align-items:center;font-weight:700}
 .dnsteps{margin:6px 0 0;padding-left:22px;line-height:1.9}.dnsteps li{display:list-item;border:0;padding:2px 0}
+
+/* namaz: prayer clock + timeline */
+.wqtop{margin-top:12px;padding:14px 14px 18px;border-radius:26px;color:#10303a;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.35'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#9fe3f5,#6cc5e8 55%,#3fa7d6);box-shadow:0 12px 28px rgba(30,130,200,.28)}
+.wqtop[data-k="isha"],.wqtop[data-k="fajr"]{color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#2b3f86,#1b2a5e 60%,#0f1b40)}
+.wqtop[data-k="maghrib"],.wqtop[data-k="asr"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.3'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#ffd29a,#f7a77a 55%,#e47b8f)}
+.wqhd{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.wqhd span{font-size:13.5px;opacity:.85}
+.wqpin{border:0;background:rgba(255,255,255,.35);color:inherit;font:inherit;font-size:15px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.wqdial{position:relative;width:min(300px,82vw);margin:6px auto 0;aspect-ratio:1}.wqdial svg{width:100%;height:100%;display:block}
+.wqc{position:absolute;inset:24%;border-radius:50%;background:rgba(255,255,255,.88);color:#10303a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.12);line-height:1.25}
+.wqc .l{font-size:12px;color:#5a7882}.wqc b{font-size:24px;color:#0b8a86}.wqc strong{font-size:20px;margin-top:2px}.wqc span{font-size:12px;color:#5a7882}.wqc em{font-style:normal;font-size:12px;margin-top:4px;padding:1px 10px;border-radius:999px;background:#e0f5f4;color:#076c68}
+.wqtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wqt{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.wqt .i{grid-row:span 3;font-size:30px}.wqt .l{font-size:13px;color:var(--mute)}.wqt b{font-size:20px}.wqt small{font-size:12px;color:var(--mute)}
+.wqt.seh{border-left:5px solid #34478f}.wqt.ift{border-left:5px solid #e0607e}
+.wqpanel h2{margin-bottom:4px}
+.wqline{list-style:none;margin:0;padding:0;position:relative}
+.wqline li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 4px 10px 28px;border:0;border-radius:14px}
+.wqline li::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--line)}
+.wqline li:first-child::before{top:50%}.wqline li:last-child::before{bottom:50%}
+.wqline .dot{position:absolute;left:4px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.wqline .tx{flex:1;display:flex;flex-direction:column}.wqline .tx b{font-size:17px}.wqline .tx span{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wqline li.mk .tx b{font-size:14.5px;color:var(--mute);font-weight:600}
+.wqline li.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#fff),#fff)}
+.wqline li.on .dot{width:20px;height:20px;margin-top:-10px;left:2px}
+.wqline em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--c);color:#fff;vertical-align:middle}
+.pg{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:6px;overflow:hidden}.pg i{display:block;height:100%;background:var(--c);border-radius:3px}
+.wqk{width:32px;height:32px;border-radius:50%;border:2px solid var(--c);background:#fff;color:#fff;font-weight:800;cursor:pointer;flex:none}.wqk[aria-pressed="true"]{background:var(--c)}
+.wqchips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wqchips button{flex:1;min-height:44px;border-radius:14px;font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#e9fbf3;color:#10303a}.wqchips button+button{background:#fff1f1}
+/* first launch */
+html.onbon,html.onbon body{overflow:hidden}
+.onb{position:fixed;inset:0;z-index:60;overflow:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230b8a86' stroke-opacity='.08'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#bdeafa,#effafd 55%,#ffffff)}
+.onb[hidden]{display:none}
+.onbs{max-width:460px;min-height:100%;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 22px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.onbs[hidden]{display:none}
+.onbart svg{width:150px;height:150px;filter:drop-shadow(0 10px 20px rgba(30,130,200,.25))}
+.onbt{margin:0;font-size:28px;color:#0b8a86}.onbp{margin:0;color:#41606a;font-size:15.5px}
+.onbf{list-style:none;padding:0;margin:6px 0;display:grid;gap:8px;width:100%}.onbf li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(30,130,200,.12);text-align:left;border:0}.onbf span{font-size:20px}
+.onbc{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14.5px;margin-top:6px;cursor:pointer}.onbc input{width:22px;height:22px;margin-top:2px;accent-color:#0b8a86;flex:none}
+.onbb{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b3a8,#0b8a86);color:#fff;font:700 17px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(11,138,134,.35)}
+.onbb:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.onbn{margin:0;font-size:12.5px;color:#5a7882}
+.onbor{width:100%;display:flex;align-items:center;gap:10px;color:#5a7882;font-size:13px}.onbor::before,.onbor::after{content:"";flex:1;height:1px;background:rgba(14,128,140,.2)}
+.onbrow{display:flex;gap:8px;width:100%}.onbrow select{flex:1;height:48px;border-radius:14px;border:1px solid rgba(14,128,140,.25);background:#fff;font:inherit;padding:0 10px;color:#10303a}
+.onbb2{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid #0b8a86;background:#fff;color:#0b8a86;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer}
+.kaaba{width:40px!important;height:40px!important;border-radius:11px;box-shadow:0 4px 12px rgba(30,130,200,.25)}
+.onblogo{width:150px;height:150px;border-radius:36px;box-shadow:0 14px 30px rgba(11,138,146,.35)}
+.onbf li{justify-content:flex-start!important}
+
+/* zakat */
+.zk label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin:8px 0}.zk input{font-size:17px;color:var(--ink);background:#f6fbfd}
+.zkseg{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:14px;color:var(--mute)}.zkseg .seg button{flex:1}
+.zkres{position:sticky;top:64px;z-index:4;margin-top:10px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(30,130,200,.2);border:1px solid var(--line)}
+.zkbig{display:flex;flex-direction:column;align-items:center;padding:10px 14px;color:#fff;text-align:center}.zkbig span{font-size:14px;opacity:.9}.zkbig b{font-size:32px;line-height:1.2}.zkbig small{font-size:12.5px;opacity:.9}
+.zkbig.ok{background:linear-gradient(135deg,#19b3a8,#0b7f96)}.zkbig.no{background:linear-gradient(135deg,#7f97a3,#5a7882)}.zkbig.warn{background:#fff4d6;color:#7a5600;font-size:14.5px}
+.zkrows{padding:0}.zkrows div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}.zkrows div:last-child{border:0}.zkrows b{font-variant-numeric:tabular-nums}
+.zknote{margin:0;padding-left:20px}.zknote li{display:list-item;border:0;padding:3px 0;font-size:14px}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="brand"><svg class="kaaba" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10 16 5l11 5v15l-11 5-11-5z" fill="#0b0b0b" stroke="#d8b45a" stroke-width="1"/><path d="M5 10l11 5 11-5M16 15v15" fill="none" stroke="#3a3122" stroke-width="1"/><path d="M5 13.2l11 5 11-5v2.4l-11 5-11-5z" fill="#d8b45a"/><path d="M19 21.5l3-1.4v6l-3 1.4z" fill="#b8913d"/></svg><div><h1>ডিজিটাল তাসবিহ</h1><div class="sub">সহিহ সূত্রসহ যিকির ও দোয়া</div></div></div>
+    <div class="brand"><img class="kaaba" src="icon-192.png" alt="" width="40" height="40"><div><h1>নূর</h1><div class="sub">আপনার প্রতিদিনের ইসলামিক সাথী</div></div></div>
     <div style="display:flex;gap:6px">
       <button class="ib" id="snd" aria-pressed="true" aria-label="শব্দ">🔊</button>
       <button class="ib" id="vib" aria-pressed="true" aria-label="কম্পন">📳</button>
@@ -433,18 +491,17 @@ html:root:not(#z) .qsel button,html:root:not(#z) .qrec{color:var(--ink)}
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৬</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৯</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
-    <div class="nzhero" id="nzHero"><div class="nzsky" id="nzSky"></div>
-      <div class="nztop"><button class="nzpin" id="nzLocB" aria-label="অবস্থান বদলান">⌖</button><div><b id="nzLoc"></b><span id="nzDate"></span><span id="nzDate2"></span></div></div>
-      <svg class="nzarc" viewBox="0 0 360 190" aria-hidden="true"><path d="M30 185 A150 150 0 0 1 330 185" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="7" stroke-linecap="round"/><path id="nzArcP" d="M30 185 A150 150 0 0 1 330 185" fill="none" stroke="#2fbf8f" stroke-width="7" stroke-linecap="round"/></svg>
-      <div class="nzrem"><b id="nzRem">—</b><span id="nzRemL"></span></div>
-      <div class="nzbot"><span class="i">☀️</span><div id="nzSun"></div><span class="i">⛅</span><div id="nzSet"></div></div>
+    <div class="wqtop" id="wqTop">
+      <div class="wqhd"><button class="wqpin" id="wqLocB" aria-label="অবস্থান বদলান">📍 <b id="wqLoc"></b></button><span id="wqDate"></span></div>
+      <div class="wqdial"><div id="wqDial"></div><div class="wqc"><span class="l">এখন</span><b id="wqNow"></b><strong id="wqLeft"></strong><span id="wqLeftL"></span><em id="wqEnd"></em></div></div>
     </div>
-    <div class="nzgrid" id="nzGrid"></div>
-    <div class="nzsehri"><div class="lb">পরবর্তী সেহরির শেষ সময়</div><div class="bx"><b id="nzS1">০০</b><i>:</i><b id="nzS2">০০</b><i>:</i><b id="nzS3">০০</b></div><div class="u"><span>ঘন্টা</span><span>মিনিট</span><span>সেকেন্ড</span></div><div class="at" id="nzSAt"></div></div>
+    <div class="wqtiles"><div class="wqt seh"><span class="i">🌙</span><span class="l">সেহরির শেষ</span><b id="wqSeh"></b><small id="wqSehL"></small></div><div class="wqt ift"><span class="i">🌇</span><span class="l">ইফতার</span><b id="wqIft"></b><small id="wqIftL"></small></div></div>
+    <div class="panel wqpanel"><h2>আজকের ওয়াক্ত</h2><ul class="wqline" id="wqLine"></ul>
+      <div class="wqchips"><button id="wqNafl">🌿 নফল নামাজের সময়</button><button id="wqForb">⛔ নিষিদ্ধ সময়</button></div></div>
     <div class="panel loc" id="locPanel" style="margin-top:12px">
       <div><b>অবস্থান:</b> <span id="locName">চট্টগ্রাম</span><div class="sub" id="locNote">শহর বেছে নিন বা আপনার অবস্থান ব্যবহার করুন</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="useLoc">📍 আমার অবস্থান</button><select id="city" aria-label="শহর"></select></div>
@@ -538,7 +595,37 @@ html:root:not(#z) .qsel button,html:root:not(#z) .qrec{color:var(--ink)}
     </div>
     <p class="small" style="text-align:center" id="stVer"></p>
   </section>
-  <section class="view" id="v-donate" hidden>
+    <section class="view" id="v-zakat" hidden>
+    <div class="qbar"><button class="ib" id="zkBack">‹ ফিরে যান</button><span class="t">যাকাত ক্যালকুলেটর</span><span style="width:44px"></span></div>
+    <div class="zkres" id="zkRes"></div>
+    <div class="panel zk"><h2>১. সোনা ও রুপার আজকের দর</h2>
+      <p class="sub" style="margin:0 0 8px">বাজুসের (বাংলাদেশ জুয়েলার্স সমিতি) আজকের দর লিখুন — প্রতি ভরি (১ ভরি = ১১.৬৬৪ গ্রাম)।</p>
+      <label>২২ ক্যারেট সোনা, প্রতি ভরি (৳)<input type="number" inputmode="decimal" min="0" data-zk="gp"></label>
+      <label>রুপা, প্রতি ভরি (৳)<input type="number" inputmode="decimal" min="0" data-zk="sp"></label>
+      <div class="zkseg"><span>নিসাব ধরা হবে</span><div class="seg"><button data-nis="silver">রুপা (৫২.৫ ভরি)</button><button data-nis="gold">সোনা (৭.৫ ভরি)</button></div></div>
+      <p class="sub" style="margin:4px 0 0;font-size:12.5px">হানাফি মাযহাবে সম্পদ মিশ্র হলে (নগদ, সোনা, রুপা ইত্যাদি একসাথে) রুপার নিসাব ধরা হয় — তাই এটি ডিফল্ট।</p></div>
+    <div class="panel zk"><h2>২. যাকাতযোগ্য সম্পদ</h2>
+      <label>নগদ টাকা — হাতে ও ব্যাংকে (৳)<input type="number" inputmode="decimal" min="0" data-zk="cash"></label>
+      <label>সঞ্চয়পত্র, এফডিআর, ডিপিএস ইত্যাদি (৳)<input type="number" inputmode="decimal" min="0" data-zk="sav"></label>
+      <label>সোনা — গয়নাসহ (ভরি)<input type="number" inputmode="decimal" min="0" data-zk="gw"></label>
+      <label>রুপা — গয়নাসহ (ভরি)<input type="number" inputmode="decimal" min="0" data-zk="sw"></label>
+      <label>শেয়ার ও বিনিয়োগ — বর্তমান বাজারমূল্য (৳)<input type="number" inputmode="decimal" min="0" data-zk="inv"></label>
+      <label>ব্যবসার পণ্য — বর্তমান বিক্রয়মূল্য (৳)<input type="number" inputmode="decimal" min="0" data-zk="biz"></label>
+      <label>অন্যের কাছে পাওনা — ফেরত পাওয়ার আশা আছে (৳)<input type="number" inputmode="decimal" min="0" data-zk="recv"></label>
+      <label>অন্যান্য যাকাতযোগ্য সম্পদ (৳)<input type="number" inputmode="decimal" min="0" data-zk="oth"></label></div>
+    <div class="panel zk"><h2>৩. বাদ যাবে</h2>
+      <label>এখনই পরিশোধযোগ্য ঋণ ও বকেয়া বিল (৳)<input type="number" inputmode="decimal" min="0" data-zk="debt"></label>
+      <p class="sub" style="margin:4px 0 0;font-size:12.5px">বসবাসের বাড়ি, ব্যবহারের গাড়ি, আসবাব ও পোশাকের ওপর যাকাত নেই।</p></div>
+    <div class="panel"><h2>হিসাবের বিবরণ</h2><div class="zkrows" id="zkRows"></div></div>
+    <div class="row" style="justify-content:center"><button class="ib" id="zkClear">সব মুছুন</button></div>
+    <div class="panel"><h2>জেনে রাখুন</h2><ul class="zknote">
+      <li>নিসাব পরিমাণ সম্পদ পূর্ণ এক চান্দ্র বছর (হিজরি বছর) মালিকানায় থাকলে তার ২.৫% যাকাত দিতে হয়।</li>
+      <li>নিসাব: রুপা ২০০ দিরহাম ও সোনা ২০ দিনার — সুনান আবু দাউদ ১৫৭৩; উপমহাদেশে যা প্রচলিত হিসাবে ৫২.৫ ভরি রুপা ও ৭.৫ ভরি সোনা।</li>
+      <li>হানাফি মতে মেয়েদের ব্যবহারের সোনা-রুপার গয়নাতেও যাকাত দিতে হয়।</li>
+      <li>এটি শুধু হিসাবের সহায়ক। নিজের ক্ষেত্রে নিশ্চিত হতে নির্ভরযোগ্য আলেমের পরামর্শ নিন।</li></ul>
+      <p class="sub" style="margin:6px 0 0;font-size:12.5px">আপনার লেখা সংখ্যাগুলো শুধু এই ফোনেই থাকে।</p></div>
+  </section>
+<section class="view" id="v-donate" hidden>
     <div class="qbar"><button class="ib" id="dnBack">‹ ফিরে যান</button><span class="t">দান করুন</span><span style="width:44px"></span></div>
     <div class="dnhero"><div class="h">💝</div><h2>অ্যাপটিকে সহযোগিতা করুন</h2><p>আপনার দান অ্যাপটি চালু রাখতে ও নতুন ফিচার যোগ করতে সাহায্য করবে। যে কোনো পরিমাণ দান গ্রহণযোগ্য — জাযাকাল্লাহু খাইরান।</p></div>
     <div class="bkash"><div class="bt">bKash <span>পার্সোনাল</span></div><div class="bn" id="dnNum">01762-384032</div>
@@ -561,6 +648,26 @@ html:root:not(#z) .qsel button,html:root:not(#z) .qrec{color:var(--ink)}
 <div class="qplayer" id="qPlayer" hidden><span class="qpi">📖</span><span class="qpt"><b id="qpTitle"></b><span id="qpSub"></span></span><button id="qpPrev" aria-label="আগের আয়াত">⏮</button><button id="qpPlay" class="pp" aria-label="চালান">▶</button><button id="qpNext" aria-label="পরের আয়াত">⏭</button><button id="qpClose" aria-label="বন্ধ করুন">✕</button></div>
 <div class="qsheet" id="qSheet" hidden><div class="sheetbox" role="dialog" aria-modal="true"><div class="sheethd"><h3 id="qShT"></h3><button id="qShX" aria-label="বন্ধ">✕</button></div><div class="sheetbd" id="qShB"></div></div></div>
 <audio id="qAud" preload="none"></audio>
+<div class="onb" id="onb" hidden>
+  <div class="onbs" id="onb1">
+    <div class="onbart"><img class="onblogo" src="icon-512.png" alt="নূর লোগো" width="150" height="150"></div>
+    <h1 class="onbt">নূর</h1>
+    <p class="onbp">নামাজ, কুরআন, যিকির, কিবলা ও যাকাত — আপনার প্রতিদিনের ইসলামিক সাথী</p>
+    <ul class="onbf"><li><span>📿</span>সহিহ সূত্রসহ যিকির ও দোয়া</li><li><span>🕌</span>নামাজের সময়, ট্র্যাকার ও কিবলা</li><li><span>📖</span>কুরআন, অনুবাদ, তাফসির ও তিলাওয়াত</li></ul>
+    <label class="onbc"><input type="checkbox" id="onbAgree"><span>আমি <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি ও দায়মুক্তি</a> পড়েছি এবং মেনে নিচ্ছি</span></label>
+    <button class="onbb" id="onbGo" disabled>চালিয়ে যান</button>
+    <p class="onbn">কোনো অ্যাকাউন্ট লাগে না · আপনার সব তথ্য শুধু এই ফোনেই থাকে</p>
+  </div>
+  <div class="onbs" id="onb2" hidden>
+    <div class="onbart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#0b8a86" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="none" stroke="#0b8a86" stroke-opacity=".25" stroke-dasharray="2 5" stroke-width="4"/><path d="M60 22 68 60 60 98 52 60z" fill="#0b8a86"/><path d="M60 22 68 60H52z" fill="#e0607e"/><circle cx="60" cy="60" r="6" fill="#fff" stroke="#0b8a86" stroke-width="3"/><text x="60" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#0b8a86">উ</text></svg></div>
+    <h2 class="onbt">অবস্থানের অনুমতি</h2>
+    <p class="onbp">সঠিক নামাজের সময় ও কিবলার দিক হিসাব করতে আপনার অবস্থান দরকার। অবস্থান শুধু এই ফোনের ভেতরে হিসাবের কাজে লাগে — কোথাও পাঠানো হয় না। পরে সেটিংস থেকে বদলানো যাবে।</p>
+    <button class="onbb" id="onbLoc">📍 অবস্থান ব্যবহারের অনুমতি দিন</button>
+    <div class="onbor"><span>অথবা শহর বেছে নিন</span></div>
+    <div class="onbrow"><select id="onbCity" aria-label="শহর"></select><button class="onbb2" id="onbCityGo">শুরু করুন</button></div>
+    <p class="onbn" id="onbMsg"></p>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -740,7 +847,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate'].forEach(k=>{$('v-'+k).hidden=k!==v});const nv={azkar:'home',names:'home',cal:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat'].forEach(k=>{$('v-'+k).hidden=k!==v});const nv={azkar:'home',names:'home',cal:'home',zakat:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -774,27 +881,25 @@ function bangDate(d){ // Bangladesh revised calendar (2019): 1 Boishakh = 14 Apr
   const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());let s=new Date(x.getFullYear(),3,14);if(x<s)s=new Date(x.getFullYear()-1,3,14);
   const gy=s.getFullYear()+1,leap=(gy%4===0&&gy%100!==0)||gy%400===0,len=[31,31,31,31,31,31,30,30,30,30,leap?30:29,30];
   let n=Math.round((x-s)/864e5),m=0;while(n>=len[m]){n-=len[m];m++}return bn(n+1)+' '+BM[m]+' '+bn(s.getFullYear()-593)}
-const NZPAL={fajr:['#6f93d6','#f3c6a6'],morning:['#7fd0f2','#d9f4ff'],dhuhr:['#6cc8f0','#d4f2ff'],asr:['#8ccdf0','#ffe2ad'],maghrib:['#f08a6b','#ffd59c'],isha:['#16305f','#3c64a6']};
-function nzScene(k){
-  const [s1,s2]=NZPAL[k],night=k==='isha',body={fajr:[300,70,'moon'],morning:[70,95,'sun'],dhuhr:[180,52,'sun'],asr:[292,92,'sun'],maghrib:[300,150,'sunset'],isha:[290,62,'moon']}[k];
-  const sun=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="34" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="20" fill="${c}"/>`;
-  const moon=(x,y)=>`<defs><mask id="nzm"><rect width="360" height="300" fill="#fff"/><circle cx="${x+9}" cy="${y-6}" r="15" fill="#000"/></mask></defs><circle cx="${x}" cy="${y}" r="17" fill="#fff6d8" mask="url(#nzm)"/>`;
-  let stars='';if(night||k==='fajr'){let sd=3;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<(night?30:10);i++)stars+=`<circle cx="${(r()*360).toFixed(0)}" cy="${(r()*150).toFixed(0)}" r="${(r()*1.2+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.5+.4).toFixed(2)}"/>`}
-  const cloud=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}"><ellipse cx="0" cy="10" rx="34" ry="12"/><circle cx="-12" cy="2" r="13"/><circle cx="8" cy="-2" r="17"/><circle cx="24" cy="6" r="11"/></g>`;
-  const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="10" width="6" height="34" fill="#7a5a3a"/><ellipse cx="0" cy="8" rx="22" ry="20" fill="#43b37a"/><ellipse cx="-6" cy="-10" rx="17" ry="16" fill="#5cc78d"/><ellipse cx="4" cy="-24" rx="12" ry="12" fill="#7ad6a2"/></g>`;
-  const wall=night?'#d99a2b':'#f8b739',min=night?'#cf8a22':'#f2a02a',dome=night?'#0e6f6a':'#139a91';
-  return `<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nzs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs>
-  <rect width="360" height="300" fill="url(#nzs)"/>${stars}${body[2]==='moon'?moon(body[0],body[1]):sun(body[0],body[1],body[2]==='sunset'?'#ff8f4a':'#ffd34d')}
-  ${cloud(45,150,.9,night?.18:.85)}${cloud(320,120,.75,night?.15:.8)}${cloud(250,190,.6,night?.12:.7)}
-  <g><rect x="100" y="176" width="16" height="70" fill="${min}"/><rect x="96" y="172" width="24" height="8" fill="${wall}"/><path d="M98 172 q10 -22 20 0z" fill="${dome}"/>
-  <rect x="244" y="176" width="16" height="70" fill="${min}"/><rect x="240" y="172" width="24" height="8" fill="${wall}"/><path d="M242 172 q10 -22 20 0z" fill="${dome}"/>
-  <path d="M132 206 Q132 150 180 140 Q228 150 228 206z" fill="${dome}"/><rect x="179" y="122" width="2" height="20" fill="${dome}"/><path d="M180 112 a6 6 0 1 0 5 9 a4.5 4.5 0 1 1 -5 -9z" fill="#ffd34d"/>
-  <rect x="120" y="204" width="120" height="50" fill="${wall}"/><rect x="120" y="204" width="120" height="6" fill="${min}"/>
-  <path d="M168 254 v-26 a12 12 0 0 1 24 0 v26z" fill="#a8622b"/>${[136,150,206,220].map(x=>`<path d="M${x} 240 v-14 a5 5 0 0 1 10 0 v14z" fill="#a8622b"/>`).join('')}</g>
-  ${tree(52,206,1)}${tree(314,206,1.05)}${tree(268,226,.8)}
-  <path d="M0 236 Q90 208 190 238 T360 228 V300 H0z" fill="#1fa58f"/><path d="M0 256 Q120 236 230 258 T360 250 V300 H0z" fill="#0f8a80"/></svg>`;
+/* ---------- Namaz screen: 24-hour prayer clock + timeline (own design) ---------- */
+const WQC={fajr:'#5b7fd6',sunrise:'#cfdde3',dhuhr:'#f2b632',asr:'#f0843c',maghrib:'#e0607e',isha:'#34478f'};
+const hrs=d=>d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
+const angOf=h=>(h/24)*360+90; // noon at top, midnight at bottom
+const pol=(r,a)=>[150+r*Math.cos(a*Math.PI/180),150+r*Math.sin(a*Math.PI/180)];
+function arcP(r,h1,h2){if(h2<h1)h2+=24;const a1=angOf(h1),a2=angOf(h2),[x1,y1]=pol(r,a1),[x2,y2]=pol(r,a2);return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`}
+function dialSvg(T,now){
+  const seg=[['fajr',T.fajr,T.sunrise],['sunrise',T.sunrise,T.dhuhr],['dhuhr',T.dhuhr,T.asr],['asr',T.asr,T.maghrib],['maghrib',T.maghrib,T.isha],['isha',T.isha,T.fajr]];
+  let s=`<circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="26"/>`;
+  seg.forEach(([k,a,b])=>{s+=`<path d="${arcP(128,hrs(a),hrs(b))}" fill="none" stroke="${WQC[k]}" stroke-width="22"/>`});
+  seg.forEach(([k,a])=>{if(k==='sunrise')return;const[x1,y1]=pol(116,angOf(hrs(a))),[x2,y2]=pol(140,angOf(hrs(a)));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5"/>`});
+  for(let h=0;h<24;h++){const[x1,y1]=pol(108,angOf(h)),[x2,y2]=pol(h%6?104:99,angOf(h));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-opacity="${h%6?.25:.55}" stroke-width="${h%6?1:2}"/>`}
+  [[12,'১২'],[18,'৬'],[0,'১২'],[6,'৬']].forEach(([h,t])=>{const[x,y]=pol(88,angOf(h));s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".6">${t}</text>`});
+  const a=angOf(hrs(now)),[hx,hy]=pol(128,a),[ix,iy]=pol(70,a);
+  s+=`<line x1="${ix}" y1="${iy}" x2="${hx}" y2="${hy}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="13" fill="#fff" stroke="${WQC[curKey(now,T)]}" stroke-width="5"/>`;
+  return `<svg viewBox="0 0 300 300" aria-hidden="true">${s}</svg>`;
 }
-let nzKey='',nzT=null;
+function curKey(now,T){if(now<T.fajr||now>=T.isha)return'isha';if(now<T.sunrise)return'fajr';if(now<T.dhuhr)return'sunrise';if(now<T.asr)return'dhuhr';if(now<T.maghrib)return'asr';return'maghrib'}
+let nzT=null;
 function nzPeriod(now,T){
   if(now<T.fajr){const y=new Date(now);y.setDate(y.getDate()-1);return ['isha',timesFor(y).isha,T.fajr]}
   if(now<T.sunrise)return ['fajr',T.fajr,T.sunrise];
@@ -804,31 +909,28 @@ function nzPeriod(now,T){
   if(now<T.isha)return ['maghrib',T.maghrib,T.isha];
   const t=new Date(now);t.setDate(t.getDate()+1);return ['isha',T.isha,timesFor(t).fajr];
 }
-const NZICO={fajr:'🌤',dhuhr:'☀️',asr:'🌥',maghrib:'🌇',isha:'🌙'};
+const POSS={fajr:'ফজরের',dhuhr:'যোহরের',asr:'আসরের',maghrib:'মাগরিবের',isha:'এশার'};
+const durTxt=ms=>{const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h?bn(h)+' ঘ ':'')+bn(m)+' মি'};
 function renderNz(now,T){
-  const [k,from,to]=nzPeriod(now,T),dn=nmDay(today());
-  $('nzLoc').textContent=S.loc.name+', বাংলাদেশ';
-  $('nzDate').textContent='আজ, '+now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});
-  $('nzDate2').textContent=hijStr(now).replace(' হিজরি','')+' | '+bangDate(now);
-  if(nzKey!==k){nzKey=k;$('nzSky').innerHTML=nzScene(k);$('nzHero').dataset.k=k}
-  const tom=new Date(now);tom.setDate(tom.getDate()+1);const T2=timesFor(tom);
-  $('nzSun').innerHTML=`<span>সূর্যোদয় ${hm(T.sunrise)}</span><span>সেহরির শেষ ${hm(now<T.fajr?T.fajr:T2.fajr)}</span>`;
-  $('nzSet').innerHTML=`<span>সূর্যাস্ত ${hm(T.maghrib)}</span><span>ইফতার ${hm(T.maghrib)}</span>`;
-  const iT=new Date(now);iT.setDate(iT.getDate()-1);const Ty=timesFor(iT);
-  const rows={fajr:[T.fajr,T.sunrise,'শুরু','সূর্যোদয়'],dhuhr:[T.dhuhr,T.asr,'শুরু','শেষ'],asr:[T.asr,T.maghrib,'শুরু','শেষ'],maghrib:[T.maghrib,T.isha,'শুরু','শেষ'],isha:[T.isha,T2.fajr,'শুরু','শেষ']};
-  $('nzGrid').innerHTML=FARD.map(p=>{const r=rows[p],on=p===k;return `<div class="nzc${on?' on':''}"><div class="nzh"><span class="ic">${NZICO[p]}</span><button class="nzk" data-p="${p}" aria-pressed="${!!dn[p]}" aria-label="${nm(p)} পড়েছি">${dn[p]?'✓':''}</button></div><div class="nzt"><span>${r[2]} ${hm(r[0])}</span><span>${r[3]} ${hm(r[1])}</span></div><b>${nm(p)}${on?' <em>এখন</em>':''}</b></div>`}).join('')
-    +`<div class="nzside"><button class="nzx nf" id="nzNafl"><span>🌿</span><b>নফল নামাজ</b><i>›</i></button><button class="nzx fb" id="nzForb"><span>⛔</span><b>নিষিদ্ধ সময়</b><i>›</i></button></div>`;
-  $('nzNafl').onclick=()=>naflSheet(T,T2);$('nzForb').onclick=()=>forbSheet(T);
+  const [k,from,to]=nzPeriod(now,T),dn=nmDay(today()),tom=new Date(now);tom.setDate(tom.getDate()+1);const T2=timesFor(tom);
+  $('wqLoc').textContent=S.loc.name;
+  $('wqDate').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})+' · '+hijStr(now).replace(' হিজরি','')+' · '+bangDate(now);
+  $('wqTop').dataset.k=k;
+  const rows=[['fajr',T.fajr,T.sunrise],['sunrise',T.sunrise,null],['dhuhr',T.dhuhr,T.asr],['asr',T.asr,T.maghrib],['maghrib',T.maghrib,T.isha],['isha',T.isha,T2.fajr]];
+  $('wqLine').innerHTML=rows.map(([p,a,b])=>{const f=FARD.includes(p),on=p===k||(p==='sunrise'&&k==='morning');
+    return `<li class="${on?'on':''}${f?'':' mk'}" style="--c:${WQC[p]}"><i class="dot"></i><div class="tx"><b>${nm(p)}${on&&f?' <em>এখন</em>':''}</b><span>${b?hm(a)+' – '+hm(b):hm(a)+' · যোহর পর্যন্ত নফলের সময়'}</span>${on&&f?'<div class="pg"><i id="wqPg"></i></div>':''}</div>${f?`<button class="wqk" data-p="${p}" aria-pressed="${!!dn[p]}" aria-label="${nm(p)} পড়েছি">${dn[p]?'✓':''}</button>`:''}</li>`}).join('');
   const tick=()=>{const n=new Date();if(n>=to){renderNamaz();return}
-    const ms=to-n,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
-    $('nzRem').textContent=(h?bn(h)+' ঘন্টা ':'')+bn(m)+' মিনিট';
-    $('nzRemL').textContent=k==='morning'?'যোহরের ওয়াক্ত শুরু হতে বাকি':({fajr:'ফজরের',dhuhr:'যোহরের',asr:'আসরের',maghrib:'মাগরিবের',isha:'এশার'})[k]+' সময় বাকি';
-    const f=Math.max(0,Math.min(1,(n-from)/(to-from))),P=$('nzArcP'),L=P.getTotalLength();P.style.strokeDasharray=L;P.style.strokeDashoffset=L*(1-f);
-    const sf=n<T.fajr?T.fajr:T2.fajr,s=Math.max(0,Math.floor((sf-n)/1000));
-    $('nzS1').textContent=bn(String(Math.floor(s/3600)).padStart(2,'0'));$('nzS2').textContent=bn(String(Math.floor(s%3600/60)).padStart(2,'0'));$('nzS3').textContent=bn(String(s%60).padStart(2,'0'));
-    $('nzSAt').textContent='সেহরির শেষ সময় (ফজর শুরু): '+hm(sf);
+    $('wqDial').innerHTML=dialSvg(T,n);
+    $('wqNow').textContent=k==='morning'?'সূর্যোদয়ের পর':nm(k);
+    $('wqLeft').textContent=durTxt(to-n);$('wqLeftL').textContent=k==='morning'?'যোহর শুরু হতে বাকি':POSS[k]+' সময় বাকি';
+    $('wqEnd').textContent=(k==='morning'?'যোহর ':'শেষ ')+hm(to);
+    const pg=$('wqPg');if(pg)pg.style.width=Math.max(0,Math.min(100,(n-from)/(to-from)*100))+'%';
+    const sf=n<T.fajr?T.fajr:T2.fajr,ift=n<T.maghrib?T.maghrib:T2.maghrib;
+    $('wqSeh').textContent=hm(sf);$('wqSehL').textContent='আর '+durTxt(sf-n);
+    $('wqIft').textContent=hm(ift);$('wqIftL').textContent=(n<T.maghrib?'আজ · আর ':'আগামীকাল · আর ')+durTxt(ift-n);
   };
   tick();clearInterval(nzT);nzT=setInterval(()=>{if($('v-namaz').hidden){clearInterval(nzT);return}tick()},1000);
+  $('wqNafl').onclick=()=>naflSheet(T,T2);$('wqForb').onclick=()=>forbSheet(T);
 }
 function naflSheet(T,T2){
   const night=T2.fajr-T.maghrib,last3=new Date(T.maghrib.getTime()+night*2/3),add=(d,m)=>new Date(d.getTime()+m*6e4);
@@ -847,8 +949,8 @@ function forbSheet(T){
   <div><b>সূর্যাস্তের সময়</b><span>সূর্য হলুদ হয়ে অস্ত যাওয়া পর্যন্ত (≈ ${hm(add(T.maghrib,-15))} – ${hm(T.maghrib)})</span></div></div>
   <p class="sub" style="font-size:12.5px">এই তিন সময়ে নামাজ পড়তে নিষেধ — সহিহ মুসলিম ৮৩১ (উকবা ইবনে আমির রা.)। ≈ চিহ্নিত সময়গুলো আনুমানিক; স্থানীয় আলেম বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।</p>`);
 }
-$('nzGrid').addEventListener('click',e=>{const b=e.target.closest('.nzk');if(!b)return;const p=b.dataset.p,was=!!nmDay(today())[p];toggleNm(today(),p);if(!was){buzz(30);if(FARD.every(x=>nmDay(today())[x]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
-$('nzLocB').addEventListener('click',()=>$('locPanel').scrollIntoView({behavior:'smooth',block:'start'}));
+$('wqLine').addEventListener('click',e=>{const b=e.target.closest('.wqk');if(!b)return;const p=b.dataset.p,was=!!nmDay(today())[p];toggleNm(today(),p);if(!was){buzz(30);if(FARD.every(x=>nmDay(today())[x]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
+$('wqLocB').addEventListener('click',()=>$('locPanel').scrollIntoView({behavior:'smooth',block:'start'}));
 
 
 function renderNamaz(){
@@ -1028,7 +1130,7 @@ function updPlayer(){
   $('qpTitle').textContent='সূরা '+q[1]+' · '+(QP.a===0?'বিসমিল্লাহ':'আয়াত '+bn(QP.a)+'/'+bn(q[4].length));
   $('qpSub').textContent=recOf()[2];
   $('qpPlay').textContent=aud.paused?'▶':'❚❚';
-  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:'সূরা '+q[1]+(QP.a?' — আয়াত '+QP.a:''),artist:recOf()[2],album:'ডিজিটাল তাসবিহ — কুরআন',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:'সূরা '+q[1]+(QP.a?' — আয়াত '+QP.a:''),artist:recOf()[2],album:'নূর — কুরআন',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
 }
 function markPlaying(scroll){
   document.querySelectorAll('#qAyat .ayc.playing').forEach(e=>e.classList.remove('playing'));
@@ -1046,7 +1148,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -1064,7 +1166,7 @@ const gregStr=d=>d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',mont
 /* ---------- Home ---------- */
 let hmOff=0,hmTick=null;
 const PICO={fajr:'🌄',sunrise:'🌅',dhuhr:'☀️',asr:'🌤',maghrib:'🌇',isha:'🌙'};
-const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
+const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['zakat','🧮','যাকাত ক্যালকুলেটর'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
 function renderHome(){
   if($('v-home').hidden)return;
   const day=new Date();day.setDate(day.getDate()+hmOff);
@@ -1188,7 +1290,7 @@ function renderSettings(){
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
   $('stFs').textContent=bn(S.qfs||26);$('stSnd').setAttribute('aria-pressed',!!S.snd);$('stVib').setAttribute('aria-pressed',!!S.vib);$('stGoal').textContent=bn(S.goal);
   $('stRing').setAttribute('aria-pressed',S.tstyle!=='beads');$('stBeads').setAttribute('aria-pressed',S.tstyle==='beads');
-  const v=(document.querySelector('.small:last-of-type')||{}).textContent||'';$('stVer').textContent='ডিজিটাল তাসবিহ · '+((v.match(/সংস্করণ\s*\S+/)||[''])[0]);
+  const v=(document.querySelector('.small:last-of-type')||{}).textContent||'';$('stVer').textContent='নূর · '+((v.match(/সংস্করণ\s*\S+/)||[''])[0]);
 }
 $('v-settings').addEventListener('click',async e=>{
   const h=e.target.closest('[data-hadj2]');if(h){S.hadj=+h.dataset.hadj2;save();renderSettings();return}
@@ -1201,7 +1303,7 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='goal')$('gSet').click();
   else if(k==='ring'||k==='beads'){S.tstyle=k;save();applyTstyle();renderSettings()}
   else if(k==='backup'){show('tasbih');setTimeout(()=>$('bkPanel').scrollIntoView({block:'start'}),60)}
-  else if(k==='share'){const d={title:'ডিজিটাল তাসবিহ',text:'তাসবিহ, নামাজের সময়, কিবলা ও পূর্ণ কুরআন — বিনামূল্যে',url:'https://moniirr11011.github.io/digital-tasbeeh/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('লিংক কপি হয়েছে')}}catch(x){}}
+  else if(k==='share'){const d={title:'নূর — ইসলামিক সাথী',text:'নামাজের সময়, কুরআন, তাসবিহ, আযকার, কিবলা ও যাকাত ক্যালকুলেটর — বিনামূল্যে',url:'https://moniirr11011.github.io/digital-tasbeeh/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('লিংক কপি হয়েছে')}}catch(x){}}
   else if(k==='about')openSheet('অ্যাপ সম্পর্কে ও তথ্যসূত্র',`<div class="nzlist">
     <div><b>কুরআনের আরবি</b><span>Tanzil Quran Text (Uthmani), tanzil.net — হুবহু, CC BY 3.0</span></div>
     <div><b>অনুবাদ</b><span>কানযুল ঈমান (ইমাম আহমদ রেযা খান রহ.) — ইংরেজি রূপ, Tanzil.net; মুহিউদ্দীন খান ও জহুরুল হক — Tanzil.net</span></div>
@@ -1209,12 +1311,47 @@ $('v-settings').addEventListener('click',async e=>{
     <div><b>তিলাওয়াত</b><span>cdn.islamic.network (alquran.cloud)</span></div>
     <div><b>আযকার</b><span>হিসনুল মুসলিম — muslim-data (Apache-2.0), Morning-And-Evening-Adhkar-DB (MIT)</span></div>
     <div><b>আল্লাহর ৯৯ নাম</b><span>জামে তিরমিযী ৩৫০৭</span></div>
-    <div><b>নামাজের সময়</b><span>করাচি পদ্ধতি (ফজর ও এশা ১৮°), আসর হানাফি; হিজরি: উম্মুল কুরা</span></div></div><p class="sub" style="font-size:12.5px">আপনার সব হিসাব শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</p>`);
+    <div><b>নামাজের সময়</b><span>করাচি পদ্ধতি (ফজর ও এশা ১৮°), আসর হানাফি; হিজরি: উম্মুল কুরা</span></div></div><p class="sub" style="font-size:12.5px">আপনার সব হিসাব শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না। <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি ও দায়মুক্তি পড়ুন</a></p>`);
 });
 $('dnBack').addEventListener('click',()=>show('settings'));
 $('dnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('01762384032');toast('বিকাশ নম্বর কপি হয়েছে')}catch(e){toast('নম্বর: 01762384032')}});
 
-drawRing();render();applyTstyle();show(S.view||'home');
+/* ---------- Zakat calculator (Hanafi) ---------- */
+const ZK_KEYS=['gp','sp','cash','sav','gw','sw','inv','biz','recv','oth','debt'];
+const tk=n=>'৳ '+bn(Math.round(n).toLocaleString('en-IN'));
+function openZakat(){S.zk=S.zk||{nis:'silver'};document.querySelectorAll('[data-zk]').forEach(i=>{const v=S.zk[i.dataset.zk];i.value=v||v===0?v:''});calcZakat()}
+function calcZakat(){
+  const z=S.zk||{},v=k=>Math.max(0,parseFloat(z[k])||0),nis=z.nis==='gold'?'gold':'silver';
+  document.querySelectorAll('[data-nis]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nis===nis));
+  const gold=v('gw')*v('gp'),silver=v('sw')*v('sp'),assets=v('cash')+v('sav')+gold+silver+v('inv')+v('biz')+v('recv')+v('oth'),net=Math.max(0,assets-v('debt'));
+  const price=nis==='gold'?v('gp'):v('sp'),nisab=(nis==='gold'?7.5:52.5)*price;
+  let h='';
+  if(!price)h=`<div class="zkbig warn">⚠️ নিসাব হিসাব করতে উপরে ${nis==='gold'?'সোনার':'রুপার'} আজকের দর লিখুন</div>`;
+  else if(net>=nisab&&net>0)h=`<div class="zkbig ok"><span>আপনার যাকাত</span><b>${tk(net*0.025)}</b><small>নিট সম্পদ ${tk(net)}-এর ২.৫%</small></div>`;
+  else h=`<div class="zkbig no"><span>যাকাত ফরজ নয়</span><b>৳ ০</b><small>নিট সম্পদ নিসাবের (${tk(nisab)}) চেয়ে কম</small></div>`;
+  $('zkRows').innerHTML=`<div><span>মোট সম্পদ</span><b>${tk(assets)}</b></div><div><span>বাদ (ঋণ)</span><b>− ${tk(v('debt'))}</b></div><div><span>নিট যাকাতযোগ্য সম্পদ</span><b>${tk(net)}</b></div><div><span>নিসাব (${nis==='gold'?'৭.৫ ভরি সোনা':'৫২.৫ ভরি রুপা'})</span><b>${price?tk(nisab):'—'}</b></div>`;
+  $('zkRes').innerHTML=h;
+}
+$('v-zakat').addEventListener('input',e=>{const i=e.target.closest('[data-zk]');if(!i)return;S.zk=S.zk||{nis:'silver'};S.zk[i.dataset.zk]=i.value;save();calcZakat()});
+$('v-zakat').addEventListener('click',e=>{const b=e.target.closest('[data-nis]');if(b){S.zk=S.zk||{};S.zk.nis=b.dataset.nis;save();calcZakat()}});
+$('zkClear').addEventListener('click',()=>{const n=(S.zk||{}).nis||'silver',gp=(S.zk||{}).gp,sp=(S.zk||{}).sp;S.zk={nis:n,gp,sp};save();openZakat();toast('সম্পদের ঘরগুলো মোছা হয়েছে (দর রাখা হয়েছে)')});
+$('zkBack').addEventListener('click',()=>show('home'));
+
+/* ---------- first launch: consent + location permission ---------- */
+function onbShow(){if(S.consent&&S.consent.v===1)return;$('onb').hidden=false;document.documentElement.classList.add('onbon');
+  $('onbCity').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');$('onbCity').value=CITIES.some(c=>c[0]===S.loc.city)?S.loc.city:'dhaka'}
+function onbDone(){$('onb').hidden=true;document.documentElement.classList.remove('onbon');show(S.view||'home')}
+$('onbAgree').addEventListener('change',e=>{$('onbGo').disabled=!e.target.checked});
+$('onbGo').addEventListener('click',()=>{if(!$('onbAgree').checked)return;S.consent={v:1,at:new Date().toISOString()};save();$('onb1').hidden=true;$('onb2').hidden=false});
+$('onbLoc').addEventListener('click',()=>{
+  if(!navigator.geolocation){$('onbMsg').textContent='এই ফোনে অবস্থান পাওয়া যাচ্ছে না — নিচে থেকে শহর বেছে নিন।';return}
+  $('onbMsg').textContent='অবস্থান খোঁজা হচ্ছে…';
+  navigator.geolocation.getCurrentPosition(p=>{S.loc={name:'আমার অবস্থান',lat:p.coords.latitude,lng:p.coords.longitude,city:'gps'};S.locConsent='gps';save();toast('অবস্থান পাওয়া গেছে');onbDone()},
+    e=>{$('onbMsg').textContent=e&&e.code===1?'অনুমতি দেওয়া হয়নি — সমস্যা নেই, নিচে থেকে আপনার শহর বেছে নিন।':'অবস্থান পাওয়া যায়নি — নিচে থেকে শহর বেছে নিন।'},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+});
+$('onbCityGo').addEventListener('click',()=>{setCity($('onbCity').value);S.locConsent='city';save();onbDone()});
+
+drawRing();render();applyTstyle();show(S.view||'home');onbShow();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});

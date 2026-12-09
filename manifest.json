@@ -1,7 +1,7 @@
 {
-  "name": "Digital Tasbeeh - ডিজিটাল তাসবিহ",
-  "short_name": "Tasbeeh",
-  "description": "Simple digital tasbeeh counter with Bangla, targets, vibration and daily history. Works offline.",
+  "name": "নূর — Noor: Islamic Companion",
+  "short_name": "নূর",
+  "description": "Tasbeeh counter, prayer times and tracker, Qibla, the full Quran with translation, tafsir and recitation, Azkar and the 99 Names. Bangla. Works offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
