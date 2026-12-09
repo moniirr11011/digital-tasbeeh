@@ -359,7 +359,7 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৩</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৪</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -875,7 +875,7 @@ const QP={s:0,a:0};
 const aud=$('qAud');
 function ayUrl(s,a){const r=recOf(),g=a===0?1:qStart[s-1]+a;return 'https://cdn.islamic.network/quran/audio/'+r[1]+'/'+r[0]+'/'+g+'.mp3'}
 function playFrom(s,a){QP.s=s;QP.a=(a===1&&s!==1&&s!==9)?0:a;loadAyah(true)}
-function loadAyah(play){aud.src=ayUrl(QP.s,QP.a);if(play)aud.play().catch(()=>{});updPlayer();markPlaying(true)}
+function loadAyah(play){aud.src=ayUrl(QP.s,QP.a);if(play)aud.play().catch(e=>{if(e&&e.name==='NotAllowedError')audStop('ব্রাউজার অডিও চালাতে দিচ্ছে না — আবার ▶ চাপুন।')});updPlayer();markPlaying(true)}
 function stepAyah(d){const n=QURAN[QP.s-1][4].length;let a=QP.a+d;if(a<0)a=0;if(a===0&&(QP.s===1||QP.s===9))a=d<0?1:1;if(a>n){stopPlayer();toast('সূরা '+QURAN[QP.s-1][1]+' শেষ হয়েছে');return}QP.a=a;loadAyah(true)}
 function stopPlayer(){aud.pause();aud.removeAttribute('src');aud.load();QP.s=0;$('qPlayer').hidden=true;document.documentElement.classList.remove('qp');markPlaying()}
 function updPlayer(){
@@ -892,7 +892,9 @@ function markPlaying(scroll){
 }
 aud.addEventListener('ended',()=>stepAyah(1));
 aud.addEventListener('play',updPlayer);aud.addEventListener('pause',updPlayer);
-aud.addEventListener('error',()=>{if(!aud.getAttribute('src'))return;if(!navigator.onLine){toast('তিলাওয়াত শুনতে ইন্টারনেট লাগবে');aud.pause();updPlayer();return}toast('এই আয়াতের অডিও পাওয়া যায়নি — পরের আয়াতে যাচ্ছি');setTimeout(()=>stepAyah(1),600)});
+let audErr=0;aud.addEventListener('playing',()=>{audErr=0});
+const audStop=m=>{aud.pause();updPlayer();openSheet('তিলাওয়াত চালানো যাচ্ছে না','<p>'+m+'</p><p class="sub">অ্যাপটি এই ঠিকানা থেকে খুলুন: <b>moniirr11011.github.io/digital-tasbeeh</b> — অথবা ফোনে ইনস্টল করা অ্যাপ থেকে।</p>')};
+aud.addEventListener('error',()=>{if(!aud.getAttribute('src'))return;if(!navigator.onLine){audStop('তিলাওয়াত শুনতে ইন্টারনেট লাগবে — ইন্টারনেট চালু করে আবার ▶ চাপুন।');return}if(++audErr>=2){audErr=0;audStop('অডিও লোড হচ্ছে না। এই পেজটি যেখানে খোলা আছে (যেমন Claude-এর ভেতরের প্রিভিউ) সেখানে বাইরের অডিও আটকানো থাকতে পারে, অথবা ইন্টারনেট সংযোগ দুর্বল।');return}toast('এই আয়াতের অডিও পাওয়া যায়নি — পরের আয়াতে যাচ্ছি');setTimeout(()=>stepAyah(1),600)});
 $('qpPlay').addEventListener('click',()=>{if(!aud.getAttribute('src'))loadAyah(true);else if(aud.paused)aud.play().catch(()=>{});else aud.pause()});
 $('qpPrev').addEventListener('click',()=>stepAyah(-1));$('qpNext').addEventListener('click',()=>stepAyah(1));
 $('qpClose').addEventListener('click',stopPlayer);
