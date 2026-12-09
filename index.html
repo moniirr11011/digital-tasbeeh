@@ -120,7 +120,7 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
 
 
 /* ---------- Quran section ---------- */
-.bnav div{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.bnav div{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bnav button{font-size:13px}
 .qsearch{margin:12px 0 4px}
 .qresume{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit}
 .qlist{list-style:none;margin:8px 0 0;padding:0}
@@ -147,6 +147,60 @@ select{font:16px "Hind Siliguri",sans-serif;height:44px;border-radius:12px;borde
 .hbot .cd{font-size:44px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.2}
 .hbot .at{font-size:13px;opacity:.8;min-height:18px}
 .hl{display:flex;justify-content:space-between;margin-top:8px}.hl button{border:0;background:transparent;color:#fff;font:inherit;font-size:15px;padding:6px 2px;cursor:pointer}
+/* home */
+.hhead{margin-top:12px;padding:16px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(130% 120% at 100% 0%,rgba(216,180,90,.28),transparent 55%),linear-gradient(160deg,#0f3a2b,#06140f 70%);color:#f4ecd8;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.hgreet{font-size:14px;opacity:.85}
+.chip{border:1px solid rgba(233,201,122,.4);background:rgba(255,255,255,.07);color:inherit;font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.sm{font-size:12.5px;padding:4px 10px}
+.hdate{display:flex;align-items:center;gap:6px;margin-top:12px}.hdate .hd{flex:1;text-align:center;display:flex;flex-direction:column}.hdate .hd b{font-size:20px;color:#e9c97a}.hdate .hd span{font-size:13px;opacity:.8}
+.hnav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.hhead .hnav{border-color:rgba(233,201,122,.35);background:rgba(255,255,255,.06)}
+.hnext{margin-top:10px;text-align:center;font-size:14.5px}.hnext b{color:#e9c97a}.hnext .cd{display:inline-block;margin-left:4px;padding:2px 10px;border-radius:999px;background:rgba(233,201,122,.16);font-variant-numeric:tabular-nums;font-weight:700}
+.hpray{list-style:none;margin:12px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.hpray li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}.hpray li:last-child{border-bottom:0}
+.hpray li.now{color:var(--gold);font-weight:700}.hpray .pi{width:28px;text-align:center}.hpray .pn{flex:1}.hpray .pn em{font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#111;margin-left:4px}
+.hpray .pt{font-variant-numeric:tabular-nums}
+.pk{width:28px;height:28px;border-radius:8px;border:2px solid var(--mute);background:transparent;color:#111;font-weight:800;cursor:pointer}.pk[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}.pk.ph{border:0}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.hgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.25;cursor:pointer;padding:6px 2px;text-align:center}
+.hgrid button span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,rgba(233,201,122,.28),rgba(233,201,122,.06));box-shadow:inset 0 0 0 1px var(--line)}
+.hquote h2{margin:0 0 6px}.hquote .ar{font-family:"Amiri Quran",Amiri,serif;font-size:24px;line-height:2.1;direction:rtl;text-align:right}.hquote .an{color:var(--gold);font-size:.8em}.hquote .en{color:var(--mute);font-size:14.5px;margin:6px 0 10px}
+/* azkar */
+.azcats{display:grid;gap:8px;margin-top:10px}
+.azcats button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.azcats .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(233,201,122,.14);flex:none}.azcats .tx{flex:1;display:flex;flex-direction:column}.azcats small{color:var(--mute)}.azcats i{font-style:normal;color:var(--mute);font-size:20px}
+.azc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:14px;margin:10px 0;scroll-margin-top:70px}
+.azc.ok{border-color:var(--em);box-shadow:inset 0 0 0 1px var(--em)}
+.azc .ar{font-family:Amiri,"Amiri Quran",serif;font-size:23px;line-height:2;direction:rtl;text-align:right}
+.azc .en{color:var(--mute);font-size:14.5px;margin:8px 0 0;direction:ltr;text-align:left}.azc .fz{font-size:13.5px;margin:8px 0 0;color:var(--gold);direction:ltr;text-align:left}.azc .ref{font-size:12.5px;color:var(--mute);margin:6px 0 0;direction:ltr;text-align:left}
+.azf{display:flex;align-items:center;gap:10px;margin-top:10px}.azf .sub{flex:1;font-size:12.5px}
+.azn{width:64px;height:64px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#f6dd96,#c99a2e);color:#111;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(201,154,46,.4)}
+.azc.ok .azn{background:var(--em);color:#fff}
+.azr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:18px;cursor:pointer}
+/* names */
+.nmintro{text-align:center}.nmintro .ar{font-family:Amiri,serif;font-size:26px;color:var(--gold);direction:rtl}.nmintro p{margin:6px 0}
+.nmgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.nmc{position:relative;padding:14px 10px 12px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 100% at 50% 0%,rgba(233,201,122,.12),transparent 60%),var(--card);text-align:center;display:flex;flex-direction:column;gap:2px}
+.nmc .no{position:absolute;top:8px;left:10px;font-size:12px;color:var(--mute)}.nmc .nar{font-family:Amiri,"Amiri Quran",serif;font-size:30px;line-height:1.7;color:var(--gold);direction:rtl}
+.nmc b{font-size:14px}.nmc small{font-size:12.5px;color:var(--mute);line-height:1.35}
+/* calendar */
+.clhead{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.clhead div{flex:1;text-align:center;display:flex;flex-direction:column}.clhead b{font-size:19px;color:var(--gold)}.clhead span{font-size:13px;color:var(--mute)}
+.clgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.clgrid .wd{text-align:center;font-size:12px;color:var(--mute);padding:4px 0}
+.cday{position:relative;aspect-ratio:1/1.05;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cday b{font-size:15px;line-height:1.1}.cday small{font-size:10.5px;color:var(--mute);line-height:1.2}
+.cday.td{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.cday.fu{opacity:.6}
+.cday.fs{background:#1f8f68;border-color:#1f8f68;color:#fff}.cday.fs small{color:#d8f5e6}
+.cday .nd{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.cllegend{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--mute);margin-top:8px}.cllegend i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}.cllegend .lf{background:#1f8f68}.cllegend .ln{background:var(--gold);border-radius:50%}
+[data-hadj][aria-pressed="true"]{background:var(--gold)!important;color:#111!important;border-color:var(--gold)!important}
+/* bead tasbih */
+.tstyle{display:flex;justify-content:center;gap:6px;margin:10px 0 0}.tstyle button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}.tstyle button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+#beads{position:relative;margin:6px auto 0;max-width:420px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#beads[hidden],#ring[hidden],.bcols[hidden]{display:none}
+#bsvg{width:100%;height:auto;display:block}
+.bcnt{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:6px 0 0}.bcnt b{font-size:46px;line-height:1;font-variant-numeric:tabular-nums}.bcnt b small{font-size:24px;color:var(--mute)}.bcnt span{font-size:14px;color:var(--mute)}
+.bhint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:2px}
+.bcols{display:flex;justify-content:center;gap:10px;margin:8px 0}.bcols button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}.bcols button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .qsel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
 .qsel button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden}
 .qsel i{font-style:normal;color:var(--mute)}
@@ -231,6 +285,16 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
   </header>
   <div class="hizam" aria-hidden="true"></div>
 
+  <section class="view" id="v-home" hidden>
+    <div class="hhead">
+      <div class="hrow"><button class="chip" id="hmLoc">📍 <span id="hmLocN"></span></button><span class="hgreet">আসসালামু আলাইকুম</span></div>
+      <div class="hdate"><button class="hnav" id="hmPrev" aria-label="আগের দিন">‹</button><div class="hd"><b id="hmHijri"></b><span id="hmGreg"></span></div><button class="hnav" id="hmNext" aria-label="পরের দিন">›</button><button class="chip sm" id="hmToday">আজ</button></div>
+      <div class="hnext" id="hmNext2"></div>
+    </div>
+    <ul class="hpray" id="hmPray"></ul>
+    <div class="hgrid" id="hmGrid"></div>
+    <div class="panel hquote" id="hmQuote"></div>
+  </section>
   <section class="view" id="v-tasbih">
   <div class="panel" id="moveBanner" hidden style="border-color:var(--gold);margin-top:12px"><h2>অ্যাপের নতুন ঠিকানা</h2><p class="sub" style="margin:0 0 10px">অ্যাপটি এখন <b>moniirr11011.github.io/digital-tasbeeh</b> ঠিকানায়। আগে "ব্যাকআপ কোড কপি" চাপুন, তারপর নতুন ঠিকানা খুলে ইনস্টল করুন এবং "রিস্টোর"-এ কোডটি পেস্ট করুন।</p><div class="row" style="margin:0;justify-content:flex-start"><button class="ib pri" id="mvCopy">১. ব্যাকআপ কোড কপি</button><a class="ib" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://moniirr11011.github.io/digital-tasbeeh/">২. নতুন ঠিকানা খুলুন</a></div></div>
   <div class="strip">
@@ -251,6 +315,9 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
     <details id="det"><summary>ফজিলত ও সূত্র</summary><div class="fz" id="fz"></div><div class="src" id="src"></div></details>
   </div>
 
+  <div class="tstyle"><button data-ts="ring">◯ বৃত্ত</button><button data-ts="beads">📿 পুঁতির মালা</button></div>
+  <div id="beads" hidden role="button" tabindex="0" aria-label="গণনা করতে চাপুন"><div class="bcnt"><b id="bCnt"></b><span id="bRnd"></span></div><svg id="bsvg" viewBox="0 150 400 245" aria-hidden="true"></svg><div class="bhint">মালায় চাপ দিন বা সোয়াইপ করুন</div></div>
+  <div class="bcols" id="bcols" hidden></div>
   <div id="ring" role="button" tabindex="0" aria-label="গণনা করতে চাপুন"><svg id="svg" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
   <div class="ctl">
     <button class="cb" id="undo" aria-label="এক কমান"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>এক কমান</span></button>
@@ -292,7 +359,7 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১২</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৩</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -347,9 +414,29 @@ h1{background:linear-gradient(180deg,#f3dc95,var(--gold) 55%,var(--gold2));-webk
       <p class="qnote" id="qCredit"></p>
     </div>
   </section>
+  <section class="view" id="v-azkar" hidden>
+    <div class="qbar"><button class="ib" id="azBack">‹ ফিরে যান</button><span class="t" id="azT">আযকার</span><span style="width:44px"></span></div>
+    <div id="azBody"></div>
+    <p class="qnote">উৎস: হিসনুল মুসলিম (সাঈদ ইবনে আলী আল-কাহতানী) — আরবি, ইংরেজি অর্থ ও হাদিসের সূত্র: muslim-data (my-prayers, Apache-2.0) ও Morning-And-Evening-Adhkar-DB (Seen Arabic, MIT)। প্রতিটি যিকিরের নিচে মূল হাদিসের সূত্র দেওয়া আছে।</p>
+  </section>
+  <section class="view" id="v-names" hidden>
+    <div class="qbar"><button class="ib" id="nmBack">‹ ফিরে যান</button><span class="t">আল্লাহর ৯৯ নাম</span><span style="width:44px"></span></div>
+    <div class="panel nmintro"><div class="ar">إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا</div><p>“আল্লাহর নিরানব্বইটি নাম আছে — যে এগুলো গণনা (মুখস্থ) করবে, সে জান্নাতে প্রবেশ করবে।” — সহিহ বুখারি ২৭৩৬, সহিহ মুসলিম ২৬৭৭</p><p class="sub">নামের তালিকা ও আরবি: জামে তিরমিযী ৩৫০৭ (আবু হুরায়রা রা.)-এর মূল পাঠ থেকে হুবহু; ইংরেজি অর্থ: একই হাদিসের ইংরেজি অনুবাদ থেকে। ইমাম তিরমিযী এই বর্ণনাটিকে “গরীব” বলেছেন।</p></div>
+    <div class="nmgrid" id="nmGrid"></div>
+  </section>
+  <section class="view" id="v-cal" hidden>
+    <div class="qbar"><button class="ib" id="clBack">‹ ফিরে যান</button><span class="t">ক্যালেন্ডার ও রোজা</span><span style="width:44px"></span></div>
+    <div class="clhead"><button class="hnav" id="clPrev" aria-label="আগের মাস">‹</button><div><b id="clM"></b><span id="clH"></span></div><button class="hnav" id="clNext" aria-label="পরের মাস">›</button></div>
+    <div class="clgrid" id="clGrid"></div>
+    <div class="cllegend"><span><i class="lf"></i> রোজা রেখেছি</span><span><i class="ln"></i> ৫ ওয়াক্ত নামাজ পূর্ণ</span></div>
+    <div class="stats" style="margin-top:10px"><div><b id="clFm">০</b><span>এই মাসে রোজা</span></div><div><b id="clFy">০</b><span>এ বছরে মোট</span></div><div><b id="clNm">০</b><span>এ মাসে পূর্ণ নামাজের দিন</span></div></div>
+    <p class="sub" style="text-align:center;margin:8px 0 0">যে দিনে রোজা রেখেছেন, সেই তারিখে চাপ দিন।</p>
+    <div class="panel"><h2>হিজরি তারিখ সমন্বয়</h2><p class="sub" style="margin:0 0 8px">হিজরি তারিখ উম্মুল কুরা ক্যালেন্ডার থেকে হিসাব করা। বাংলাদেশে চাঁদ দেখার ওপর নির্ভর করে তারিখ ১ দিন পিছিয়ে থাকতে পারে — ইসলামিক ফাউন্ডেশনের ঘোষণা দেখে মিলিয়ে নিন।</p><div class="row" style="margin:0;justify-content:center"><button class="ib" data-hadj="-2">−২</button><button class="ib" data-hadj="-1">−১</button><button class="ib" data-hadj="0">০</button><button class="ib" data-hadj="1">+১</button><button class="ib" data-hadj="2">+২</button></div></div>
+  </section>
 </div>
 <nav class="bnav" aria-label="প্রধান মেনু"><div>
-  <button data-v="tasbih" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>তাসবিহ</button>
+  <button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>হোম</button>
+  <button data-v="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>তাসবিহ</button>
   <button data-v="namaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>নামাজ</button>
   <button data-v="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 9-2 5-4 1 2-5z" fill="currentColor"/></svg>কিবলা</button>
   <button data-v="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>কুরআন</button>
@@ -395,7 +482,7 @@ const Q=[{"id": "q2_255", "c": "quran", "t": 1, "pr": "আয়াতুল ক
 D.push(...Q);
 const SEQ=[['subhan',33],['hamd',33],['akbar',34]];
 const KEY='tasbeeh-v2';
-let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'tasbih'};
+let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'home'};
 try{const o=JSON.parse(localStorage.getItem('tasbeeh-v1'));if(o){S.count=o.count||{};S.log=o.log||{};S.total=o.total||0;S.custom=(o.custom||[]).map(c=>Object.assign({c:'mine',t:33,src:'নিজের যোগ করা',fz:''},c))}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -447,6 +534,7 @@ function render(){
   $('todayList').innerHTML=items.length?items.map(([id,v])=>{const x=all().find(y=>y.id===id);return `<li><span>${esc(x?(x.pr||x.bn):id)}</span><b>${bn(v)}</b></li>`}).join(''):'<li><span>আজ এখনো শুরু হয়নি — বৃত্তে চাপ দিয়ে শুরু করুন</span></li>';
   $('snd').setAttribute('aria-pressed',S.snd);$('vib').setAttribute('aria-pressed',S.vib);
   $('snd').textContent=S.snd?'🔊':'🔇';
+  beadCount();
 }
 let ac;
 function beep(f,ms){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
@@ -537,7 +625,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){S.view=v;save();['tasbih','namaz','qibla','quran'].forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal'].forEach(k=>{$('v-'+k).hidden=k!==v});const nv={azkar:'home',names:'home',cal:'home'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -674,7 +762,7 @@ $('qStart').addEventListener('click',async()=>{
     setTimeout(()=>{if(heading==null)$('qStatus').innerHTML='<span class="warn">এই ফোন বা ব্রাউজার থেকে কম্পাসের তথ্য পাওয়া যাচ্ছে না। উত্তর দিক থেকে ঘড়ির কাঁটার দিকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span>'},3000)
   }catch(e){$('qStatus').innerHTML='<span class="warn">কম্পাস চালু করা যায়নি। উত্তর দিক থেকে উপরের ডিগ্রি পরিমাণ ঘুরুন।</span>'}
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='namaz')renderNamaz()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.view==='namaz')renderNamaz();if(S.view==='home')renderHome()});
 
 /* ---------- Quran (full text, Tanzil Uthmani) ---------- */
 let QURAN=null,qCur=0,qSaveT=null,qStart=[];
@@ -812,7 +900,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -820,7 +908,134 @@ $('bkCopy').addEventListener('click',copyCode);$('mvCopy').addEventListener('cli
 $('bkRestore').addEventListener('click',()=>sheet(`<h3>রিস্টোর</h3><p class="sub" style="margin:0">ব্যাকআপ কোডটি এখানে পেস্ট করুন। এই ফোনের বর্তমান হিসাব কোডের হিসাব দিয়ে বদলে যাবে।</p><textarea id="bkIn" placeholder="DTB1...."></textarea>${btns('রিস্টোর করুন')}`,()=>{let o;try{o=readCode($('bkIn').value)}catch(e){toast('কোডটি সঠিক নয় — পুরো কোডটি পেস্ট করুন');return false}BK_KEYS.forEach(k=>{if(o.data[k]!==undefined)S[k]=o.data[k]});save();render();renderNamaz();renderQibla();toast('রিস্টোর সম্পন্ন — '+bn(S.total)+' সর্বমোট গণনা');}));
 if(/netlify\.app$/.test(location.hostname))$('moveBanner').hidden=false;
 
-drawRing();render();show(S.view||'tasbih');
+/* ---------- Hijri date ---------- */
+const HM=['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+const hijFmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+function hijri(d){const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()+(S.hadj||0));const p={};hijFmt.formatToParts(x).forEach(t=>p[t.type]=t.value);return {d:+p.day,m:+p.month,y:parseInt(p.year,10)}}
+const hijStr=d=>{const h=hijri(d);return bn(h.d)+' '+HM[h.m-1]+' '+bn(h.y)+' হিজরি'};
+const gregStr=d=>d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- Home ---------- */
+let hmOff=0,hmTick=null;
+const PICO={fajr:'🌄',sunrise:'🌅',dhuhr:'☀️',asr:'🌤',maghrib:'🌇',isha:'🌙'};
+const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা']];
+function renderHome(){
+  if($('v-home').hidden)return;
+  const day=new Date();day.setDate(day.getDate()+hmOff);
+  $('hmLocN').textContent=S.loc.name;$('hmHijri').textContent=hijStr(day);$('hmGreg').textContent=gregStr(day);
+  $('hmToday').hidden=hmOff===0;
+  const T=timesFor(day),key=dk(day),done=nmDay(key),now=new Date(),isToday=hmOff===0,future=hmOff>0;
+  let cur=null;if(isToday){for(const p of FARD)if(T[p]<=now)cur=p;if(cur==='fajr'&&now>=T.sunrise)cur=null}
+  $('hmPray').innerHTML=PN.map(([p,n])=>{const f=FARD.includes(p);return `<li class="${p===cur?'now':''}"><span class="pi">${PICO[p]}</span><span class="pn">${n}${p===cur?' <em>এখন</em>':''}</span><span class="pt">${hm(T[p])}</span>${f&&!future?`<button class="pk" data-p="${p}" aria-pressed="${!!done[p]}" aria-label="${n} পড়েছি">${done[p]?'✓':''}</button>`:'<span class="pk ph"></span>'}</li>`}).join('');
+  const nx=()=>{const n=new Date(),T0=timesFor(n);let nx=FARD.map(p=>[p,T0[p]]).find(x=>x[1]>n);if(!nx){const t=new Date(n);t.setDate(t.getDate()+1);nx=['fajr',timesFor(t).fajr]}const s=Math.max(0,Math.floor((nx[1]-n)/1000));
+    $('hmNext2').innerHTML='পরবর্তী ওয়াক্ত: <b>'+nm(nx[0])+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
+  nx();clearInterval(hmTick);hmTick=setInterval(()=>{if($('v-home').hidden){clearInterval(hmTick);return}nx()},1000);
+  $('hmGrid').innerHTML=GRID.map(([k,i,n])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('');
+  dailyAyah();
+}
+async function dailyAyah(){
+  try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
+    let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
+    const ar=QURAN[s-1][4][a-1];let en='';try{en=(await getJSON('tr/kanz/'+s+'.json'))[a-1]}catch(e){}
+    $('hmQuote').innerHTML='<h2>আজকের আয়াত</h2><div class="ar">'+esc(ar)+' <span class="an">﴿'+ad(a)+'﴾</span></div>'+(en?'<p class="en">'+esc(en)+'</p>':'')+'<button class="chip sm" data-sa="'+s+':'+a+'">সূরা '+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+' — পড়ুন ›</button>';
+  }catch(e){$('hmQuote').hidden=true}
+}
+$('hmQuote').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const [s,a]=b.dataset.sa.split(':').map(Number);show('quran');setTimeout(()=>openSurah(s,{a}),50)});
+$('hmPray').addEventListener('click',e=>{const b=e.target.closest('.pk[data-p]');if(!b)return;const d=new Date();d.setDate(d.getDate()+hmOff);const k=dk(d),was=!!nmDay(k)[b.dataset.p];toggleNm(k,b.dataset.p);renderHome();if(!was){buzz(30);if(FARD.every(p=>nmDay(k)[p]))celebrate('আলহামদুলিল্লাহ! পাঁচ ওয়াক্ত সম্পূর্ণ')}});
+$('hmPrev').addEventListener('click',()=>{hmOff--;renderHome()});$('hmNext').addEventListener('click',()=>{hmOff++;renderHome()});$('hmToday').addEventListener('click',()=>{hmOff=0;renderHome()});
+$('hmLoc').addEventListener('click',()=>{show('namaz');setTimeout(()=>$('locPanel').scrollIntoView({block:'start'}),60)});
+$('hmGrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=b.dataset.go;
+  if(k==='azkar'){azCat=-1;azCh=-1}
+  if(k==='dua'){S.cat='dua';const L=list();if(L.length)S.cur=L[0].id;S.seq=null;save();render();show('tasbih')}
+  else if(k==='fast')show('cal');else show(k)});
+
+/* ---------- Azkar ---------- */
+let AZ=null,azCat=-1,azCh=-1;
+const azKey=(c,h,i)=>c+'.'+h+'.'+i;
+function azDone(c,h){const L=(S.az&&S.az[today()])||{};const it=AZ[c].ch[h].items;return it.filter((x,i)=>(L[azKey(c,h,i)]||0)>=x.c).length}
+async function openAzkar(){
+  if(!AZ){$('azBody').innerHTML='<p class="sub" style="text-align:center">লোড হচ্ছে…</p>';try{AZ=await getJSON('azkar.json')}catch(e){$('azBody').innerHTML='<p class="sub">আযকার লোড করা যায়নি — ইন্টারনেট চালু রেখে আবার খুলুন।</p>';return}}
+  renderAz();
+}
+function renderAz(){
+  if(azCat<0){$('azT').textContent='আযকার';
+    $('azBody').innerHTML='<div class="azcats">'+AZ.map((c,i)=>{const n=c.ch.reduce((a,h)=>a+h.items.length,0),dn=c.ch.reduce((a,h,j)=>a+azDone(i,j),0);return `<button data-c="${i}"><span class="ic">${c.i}</span><span class="tx"><b>${esc(c.n)}</b><small>আজ পড়া হয়েছে ${bn(dn)}/${bn(n)}</small></span><i>›</i></button>`}).join('')+'</div>';return}
+  const c=AZ[azCat];
+  if(azCh<0&&c.ch.length>1){$('azT').textContent=c.n;
+    $('azBody').innerHTML='<div class="azcats">'+c.ch.map((h,j)=>`<button data-h="${j}"><span class="ic">${c.i}</span><span class="tx"><b>${esc(h.n)}</b><small>আজ ${bn(azDone(azCat,j))}/${bn(h.items.length)}</small></span><i>›</i></button>`).join('')+'</div>';return}
+  const j=azCh<0?0:azCh,h=c.ch[j],L=(S.az&&S.az[today()])||{};$('azT').textContent=h.n;
+  $('azBody').innerHTML=h.items.map((x,i)=>{const n=L[azKey(azCat,j,i)]||0,ok=n>=x.c;return `<article class="azc${ok?' ok':''}" data-i="${i}"><div class="ar">${esc(x.ar)}</div>${x.en?'<p class="en">'+esc(x.en)+'</p>':''}${x.f?'<p class="fz">✦ '+esc(x.f)+'</p>':''}${x.ref?'<p class="ref">সূত্র: '+esc(x.ref)+'</p>':''}<div class="azf"><button class="azn" data-i="${i}" aria-label="গণনা">${ok?'✓':bn(n)+'/'+bn(x.c)}</button><span class="sub">${x.c>1?bn(x.c)+' বার পড়ুন':'একবার পড়ুন'} · চাপ দিয়ে গুনুন</span><button class="azr" data-r="${i}" aria-label="আবার শুরু">↺</button></div></article>`}).join('');
+}
+$('azBody').addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]'),h=e.target.closest('[data-h]'),n=e.target.closest('.azn'),r=e.target.closest('.azr');
+  if(c){azCat=+c.dataset.c;azCh=-1;renderAz();window.scrollTo(0,0);return}
+  if(h){azCh=+h.dataset.h;renderAz();window.scrollTo(0,0);return}
+  const j=azCh<0?0:azCh;
+  if(n){const i=+n.dataset.i,x=AZ[azCat].ch[j].items[i],k=azKey(azCat,j,i);S.az=S.az||{};const t=today();
+    for(const d in S.az)if(d<dk(new Date(Date.now()-8*864e5)))delete S.az[d];
+    S.az[t]=S.az[t]||{};const v=(S.az[t][k]||0);if(v>=x.c)return;S.az[t][k]=v+1;save();buzz(20);
+    if(v+1>=x.c){const card=n.closest('.azc');card.classList.add('ok');n.textContent='✓';beep(660,120);const nxt=card.nextElementSibling;if(nxt)setTimeout(()=>nxt.scrollIntoView({behavior:'smooth',block:'start'}),350);if(azDone(azCat,j)===AZ[azCat].ch[j].items.length)celebrate('মাশাআল্লাহ! এই অংশের সব যিকির সম্পূর্ণ')}else n.textContent=bn(v+1)+'/'+bn(x.c);return}
+  if(r){const i=+r.dataset.r;if(S.az&&S.az[today()]){delete S.az[today()][azKey(azCat,j,i)];save();renderAz()}}
+});
+$('azBack').addEventListener('click',()=>{if(azCh>=0&&AZ[azCat].ch.length>1){azCh=-1;renderAz()}else if(azCat>=0){azCat=-1;azCh=-1;renderAz()}else show('home');window.scrollTo(0,0)});
+
+/* ---------- 99 Names ---------- */
+let NAMES=null;
+async function openNames(){
+  if(!NAMES){try{NAMES=await getJSON('names.json')}catch(e){$('nmGrid').innerHTML='<p class="sub">লোড করা যায়নি — ইন্টারনেট চালু রেখে আবার খুলুন।</p>';return}}
+  if($('nmGrid').childElementCount)return;
+  $('nmGrid').innerHTML=NAMES.map((x,i)=>`<div class="nmc"><span class="no">${bn(i+1)}</span><div class="nar">${esc(x[0])}</div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join('');
+}
+$('nmBack').addEventListener('click',()=>show('home'));
+
+/* ---------- Calendar & fasting ---------- */
+let clY,clMo;
+function renderCal(){
+  if(clY==null){const n=new Date();clY=n.getFullYear();clMo=n.getMonth()}
+  const first=new Date(clY,clMo,1),days=new Date(clY,clMo+1,0).getDate(),tk=today();S.fast=S.fast||{};
+  $('clM').textContent=first.toLocaleDateString('bn-BD',{month:'long',year:'numeric'});
+  const h1=hijri(first),h2=hijri(new Date(clY,clMo,days));$('clH').textContent=HM[h1.m-1]+(h1.m!==h2.m?' – '+HM[h2.m-1]:'')+' '+bn(h2.y)+' হিজরি';
+  let html=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'].map(d=>`<span class="wd">${d}</span>`).join('');
+  for(let i=0;i<first.getDay();i++)html+='<span></span>';
+  let fm=0,np=0;
+  for(let d=1;d<=days;d++){const x=new Date(clY,clMo,d),k=dk(x),h=hijri(x),f=!!S.fast[k],full=FARD.every(p=>nmDay(k)[p]);if(f)fm++;if(full)np++;
+    html+=`<button class="cday${k===tk?' td':''}${f?' fs':''}${k>tk?' fu':''}" data-k="${k}" aria-pressed="${f}"><b>${bn(d)}</b><small>${h.d===1?HM[h.m-1].split(' ')[0]:bn(h.d)}</small>${full?'<i class="nd"></i>':''}</button>`}
+  $('clGrid').innerHTML=html;
+  $('clFm').textContent=bn(fm);$('clFy').textContent=bn(Object.keys(S.fast).filter(k=>S.fast[k]&&k.startsWith(clY+'-')).length);$('clNm').textContent=bn(np);
+  document.querySelectorAll('[data-hadj]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hadj===(S.hadj||0)));
+}
+$('clGrid').addEventListener('click',e=>{const b=e.target.closest('.cday');if(!b)return;const k=b.dataset.k;if(k>today()){toast('ভবিষ্যতের দিন চিহ্নিত করা যায় না');return}S.fast=S.fast||{};if(S.fast[k])delete S.fast[k];else{S.fast[k]=1;buzz(25)}save();renderCal()});
+$('clPrev').addEventListener('click',()=>{clMo--;if(clMo<0){clMo=11;clY--}renderCal()});$('clNext').addEventListener('click',()=>{clMo++;if(clMo>11){clMo=0;clY++}renderCal()});
+document.querySelectorAll('[data-hadj]').forEach(b=>b.addEventListener('click',()=>{S.hadj=+b.dataset.hadj;save();renderCal();toast('হিজরি তারিখ: '+hijStr(new Date()))}));
+$('clBack').addEventListener('click',()=>show('home'));
+
+/* ---------- bead tasbih ---------- */
+const BCOL={emerald:['#7cf0b5','#13a86a','#064d30'],gold:['#fff1bf','#d8b45a','#7a5a12'],pearl:['#ffffff','#dcd6cc','#8f887c'],onyx:['#8a8a8a','#2a2a2a','#000000'],ruby:['#ffb3b3','#c0263a','#5a0a14']};
+const bPath=t=>{const x=-30+t*460,y=330-150*Math.sin(t*Math.PI*.95)+40*t;return [x,y]};
+let bAnim=0;
+function drawBeads(p){
+  const col=BCOL[S.bcol]||BCOL.emerald,ts=[];
+  for(let i=0;i<7;i++)ts.push(.30-i*.055-p*.055);
+  for(let i=1;i<8;i++)ts.push(.70+i*.055-p*.055);
+  ts.push(.70-.40*p);
+  let pts='';for(let t=-.05;t<=1.06;t+=.02){const[x,y]=bPath(t);pts+=(pts?' L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  const bead=t=>{const[x,y]=bPath(t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="27" fill="url(#bg)"/><ellipse cx="${(x-8).toFixed(1)}" cy="${(y-10).toFixed(1)}" rx="9" ry="6" fill="#fff" opacity=".45"/>`};
+  $('bsvg').innerHTML=`<defs><radialGradient id="bg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="${col[0]}"/><stop offset=".55" stop-color="${col[1]}"/><stop offset="1" stop-color="${col[2]}"/></radialGradient></defs><path d="${pts}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="2"/>`+ts.filter(t=>t>-.08&&t<1.08).map(bead).join('');
+}
+function beadCount(){
+  if(S.tstyle!=='beads')return;const d=cur(),t=target(),c=S.seq?S.seq.n:(S.count[d.id]||0),inR=S.seq?c:c%t,rounds=S.seq?0:Math.floor(c/t);
+  $('bCnt').innerHTML=bn(inR)+'<small>/'+bn(t)+'</small>';$('bRnd').textContent=rounds?'রাউন্ড: '+bn(rounds):'';
+}
+function beadStep(){cancelAnimationFrame(bAnim);const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/230);if(p<1){drawBeads(1-(1-p)*(1-p));bAnim=requestAnimationFrame(f)}else drawBeads(0)};bAnim=requestAnimationFrame(f)}
+function applyTstyle(){const b=S.tstyle==='beads';$('ring').hidden=b;$('beads').hidden=!b;document.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ts===(b?'beads':'ring')));$('bcols').hidden=!b;
+  $('bcols').innerHTML=Object.keys(BCOL).map(k=>`<button data-bc="${k}" aria-pressed="${(S.bcol||'emerald')===k}" style="background:radial-gradient(circle at 35% 30%,${BCOL[k][0]},${BCOL[k][1]} 55%,${BCOL[k][2]})" aria-label="${k}"></button>`).join('');
+  if(b){drawBeads(0);beadCount()}}
+document.querySelectorAll('[data-ts]').forEach(x=>x.addEventListener('click',()=>{S.tstyle=x.dataset.ts==='beads'?'beads':'ring';save();applyTstyle()}));
+$('bcols').addEventListener('click',e=>{const b=e.target.closest('[data-bc]');if(!b)return;S.bcol=b.dataset.bc;save();applyTstyle()});
+$('beads').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();inc();beadStep()});
+$('beads').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();inc();beadStep()}});
+
+drawRing();render();applyTstyle();show(S.view||'home');
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
