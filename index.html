@@ -406,15 +406,33 @@ html.onbon,html.onbon body{overflow:hidden}
 .zknote{margin:0;padding-left:20px}.zknote li{display:list-item;border:0;padding:3px 0;font-size:14px}
 html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(19,154,145,.14),transparent 60%),radial-gradient(60% 80% at 100% 0%,rgba(255,211,77,.2),transparent 60%),#fff;border-color:#cdeee2}
 .nztrk h2{color:#0b7f78}
-.nztrk .stats>div{padding:10px 4px;border-radius:14px;background:#e6f8fb;border:1px solid #bfe9f1}.nztrk .stats>div:nth-child(2){background:#fff8e1;border-color:#f6e2a2}.nztrk .stats>div:nth-child(3){background:#e9fbf3;border-color:#bfe8d4}
-.nztrk .stats b{color:#0b7f78;font-size:24px;line-height:1.3}.nztrk .stats span{color:#41606a}
-.nztrk .ngrid{gap:8px 4px;padding:10px 8px;border-radius:16px;background:#f4fbfd;border:1px solid var(--line)}
-.nztrk .ngrid .h{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;color:#41606a;line-height:1.25}.nztrk .ngrid .h i{font-style:normal;font-size:18px}
-.nztrk .ngrid .d{font-size:12.5px;color:#41606a;padding-right:4px}.nztrk .ngrid .d.td{color:#0b7f78;font-weight:700}.nztrk .ngrid .d.full::after{content:" ★";color:#f2a90b}
-.nztrk .ngrid button{justify-self:center;width:34px;height:34px;padding:0;border-radius:50%;border:2px dashed #b9dde4;background:#fff;color:#fff;font-weight:800;font-size:16px;line-height:1;transition:transform .15s,background .15s}
-.nztrk .ngrid button.td{border-style:solid;border-color:#0b8a86}
-.nztrk .ngrid button[aria-pressed=true]{background:#2fbf8f;border:2px solid #2fbf8f;color:#fff;box-shadow:0 4px 10px rgba(47,191,143,.35)}.nztrk .ngrid button[aria-pressed=true]::after{content:"✓"}
-.nztrk .ngrid button:active{transform:scale(.9)}
+.nztrk{padding:16px 14px 14px}
+.nztrk .ntop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.nztrk .nring{position:relative;flex:none;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nztrk .nring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.nztrk .nring circle{fill:none;stroke-width:7}.nztrk .nring .t{stroke:#e3f3f6}.nztrk .nring .p{stroke:url(#nRingG);stroke-linecap:round;stroke-dasharray:169.6;stroke-dashoffset:169.6;transition:stroke-dashoffset .4s}
+.nztrk .nring b{position:relative;font-size:19px;line-height:1.1;color:#0b7f78}.nztrk .nring span{position:relative;font-size:11.5px;color:#5c7b86}
+.nztrk .nti{flex:1;display:flex;flex-direction:column;gap:4px}.nztrk .nti h2{margin:0;font-size:18px;line-height:1.2}
+.nztrk .nchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.nztrk .nch{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;color:#41606a;background:#fff8e1;border:1px solid #f6e2a2}.nztrk .nch b{font-size:15px;color:#a86d00}
+.nztrk .nch.w{background:#e9fbf3;border-color:#bfe8d4}.nztrk .nch.w b{color:#11845e}
+
+.nztrk .ngrid{grid-template-columns:auto repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+.nztrk .nlab,.nztrk .ncol{display:grid;grid-template-rows:44px repeat(5,36px) 22px;align-items:center;justify-items:center;border-radius:16px;padding:4px 0;border:1px solid transparent}
+.nztrk .nlab{padding-right:2px}
+.nztrk .nlab span{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:600;color:#41606a;line-height:1.1;white-space:nowrap}.nztrk .nlab i{font-style:normal;font-size:15px}
+.nztrk .ncol{background:#f4fbfd;border-color:#e1f1f5}
+.nztrk .ncol .dh{display:flex;flex-direction:column;align-items:center;line-height:1.15}.nztrk .ncol .dh b{font-size:11.5px;font-weight:600;color:#5c7b86}.nztrk .ncol .dh small{font-size:15px;font-weight:700;color:#10303a}
+.nztrk .ncol .df{font-size:11px;font-weight:600;color:#5c7b86}
+.nztrk .ncol.full{background:linear-gradient(180deg,#fff8e1,#fffdf5);border-color:#f6e2a2}.nztrk .ncol.full .df{color:#f2a90b;font-size:15px}
+.nztrk .ncol.td{background:linear-gradient(180deg,#19b3a8,#0b7f78);border-color:transparent;box-shadow:0 8px 18px rgba(11,127,120,.3)}
+.nztrk .ncol.td .dh b,.nztrk .ncol.td .dh small,.nztrk .ncol.td .df{color:#fff}
+
+
+.nztrk .ngrid button{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #cfe6ec;background:#fff;color:#fff;font-weight:800;font-size:14px;line-height:1;cursor:pointer;transition:transform .15s,background .15s}
+.nztrk .ncol.td button{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.16)}
+.nztrk .ngrid button[aria-pressed=true]{background:linear-gradient(160deg,#3fd09c,#1fa57a);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(47,191,143,.4)}.nztrk .ncol.td button[aria-pressed=true]{background:#fff;color:#0b7f78}.nztrk .ngrid button[aria-pressed=true]::after{content:"✓"}
+.nztrk .ngrid button:active{transform:scale(.88)}
 </style>
 </head>
 <body>
@@ -518,8 +536,9 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="useLoc">📍 আমার অবস্থান</button><select id="city" aria-label="শহর"></select></div>
     </div>
     <div class="panel" id="timesPanel" hidden><h2 id="tdTitle">আজকের নামাজের সময়</h2><ul class="times" id="times"></ul></div>
-    <div class="panel nztrk"><h2>নামাজ ট্র্যাকার — গত ৭ দিন</h2>
-      <div class="stats" style="margin-bottom:10px"><div><b id="nToday">০/৫</b><span>আজ পড়েছেন</span></div><div><b id="nStreak">০</b><span>টানা পূর্ণ দিন</span></div><div><b id="nWeek">০</b><span>৭ দিনে মোট</span></div></div>
+    <div class="panel nztrk"><div class="ntop"><div class="nring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="nRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fbf8f"/><stop offset="1" stop-color="#16b3a9"/></linearGradient></defs><circle class="t" cx="32" cy="32" r="27"/><circle class="p" id="nRing" cx="32" cy="32" r="27"/></svg><b id="nToday">০/৫</b><span>আজ</span></div>
+      <div class="nti"><h2>নামাজ ট্র্যাকার</h2><span class="sub">গত ৭ দিন</span><div class="nchips"><span class="nch s"><b id="nStreak">০</b>টানা পূর্ণ দিন</span><span class="nch w"><b id="nWeek">০</b>৭ দিনে মোট</span></div></div></div>
+      
       <div class="ngrid" id="ngrid"></div>
       <p class="sub" style="margin:8px 0 0">ঘরে চাপ দিয়ে আগের দিনের নামাজও চিহ্নিত করতে পারবেন।</p>
     </div>
@@ -978,10 +997,12 @@ function renderNamaz(){
   renderNz(now,T);
   $('tdTitle').textContent='আজকের নামাজের সময় · '+now.toLocaleDateString('bn-BD',{day:'numeric',month:'long'});
   // tracker
-  $('nToday').textContent=bn(FARD.filter(p=>done[p]).length)+'/৫';$('nStreak').textContent=bn(nmStreak());
-  let wk=0,rows='<span></span>'+FARD.map(p=>`<span class="h"><i>${NZICO[p]}</i>${nm(p)}</span>`).join('');
-  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const key=dk(x),dd=nmDay(key);
-    const full=FARD.every(p=>dd[p]);rows+=`<span class="d${i===0?' td':''}${full?' full':''}">${i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short',day:'numeric'})}</span>`+FARD.map(p=>{if(dd[p])wk++;return `<button${i===0?' class="td"':''} data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`}).join('')}
+  const nDone=FARD.filter(p=>done[p]).length;
+  $('nToday').textContent=bn(nDone)+'/৫';$('nStreak').textContent=bn(nmStreak());
+  const nR=$('nRing');if(nR){nR.style.strokeDasharray=169.6;nR.style.strokeDashoffset=169.6*(1-nDone/5)}
+  let wk=0,rows='<div class="nlab"><span></span>'+FARD.map(p=>`<span><i>${NZICO[p]}</i>${nm(p)}</span>`).join('')+'<span></span></div>';
+  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const key=dk(x),dd=nmDay(key),c=FARD.filter(p=>dd[p]).length;wk+=c;
+    rows+=`<div class="ncol${i===0?' td':''}${c===5?' full':''}"><span class="dh"><b>${i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short'})}</b><small>${x.toLocaleDateString('bn-BD',{day:'numeric'})}</small></span>`+FARD.map(p=>`<button data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`).join('')+`<span class="df">${c===5?'★':bn(c)+'/৫'}</span></div>`}
   $('ngrid').innerHTML=rows;$('nWeek').textContent=bn(wk)+'/৩৫';
 }
 $('times').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const was=!!nmDay(today())[b.dataset.p];toggleNm(today(),b.dataset.p);if(!was){buzz(30);if(FARD.every(p=>nmDay(today())[p]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
