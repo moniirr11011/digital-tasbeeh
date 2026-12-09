@@ -404,6 +404,17 @@ html.onbon,html.onbon body{overflow:hidden}
 .zkbig.ok{background:linear-gradient(135deg,#19b3a8,#0b7f96)}.zkbig.no{background:linear-gradient(135deg,#7f97a3,#5a7882)}.zkbig.warn{background:#fff4d6;color:#7a5600;font-size:14.5px}
 .zkrows{padding:0}.zkrows div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}.zkrows div:last-child{border:0}.zkrows b{font-variant-numeric:tabular-nums}
 .zknote{margin:0;padding-left:20px}.zknote li{display:list-item;border:0;padding:3px 0;font-size:14px}
+html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(19,154,145,.14),transparent 60%),radial-gradient(60% 80% at 100% 0%,rgba(255,211,77,.2),transparent 60%),#fff;border-color:#cdeee2}
+.nztrk h2{color:#0b7f78}
+.nztrk .stats>div{padding:10px 4px;border-radius:14px;background:#e6f8fb;border:1px solid #bfe9f1}.nztrk .stats>div:nth-child(2){background:#fff8e1;border-color:#f6e2a2}.nztrk .stats>div:nth-child(3){background:#e9fbf3;border-color:#bfe8d4}
+.nztrk .stats b{color:#0b7f78;font-size:24px;line-height:1.3}.nztrk .stats span{color:#41606a}
+.nztrk .ngrid{gap:8px 4px;padding:10px 8px;border-radius:16px;background:#f4fbfd;border:1px solid var(--line)}
+.nztrk .ngrid .h{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;color:#41606a;line-height:1.25}.nztrk .ngrid .h i{font-style:normal;font-size:18px}
+.nztrk .ngrid .d{font-size:12.5px;color:#41606a;padding-right:4px}.nztrk .ngrid .d.td{color:#0b7f78;font-weight:700}.nztrk .ngrid .d.full::after{content:" ★";color:#f2a90b}
+.nztrk .ngrid button{justify-self:center;width:34px;height:34px;padding:0;border-radius:50%;border:2px dashed #b9dde4;background:#fff;color:#fff;font-weight:800;font-size:16px;line-height:1;transition:transform .15s,background .15s}
+.nztrk .ngrid button.td{border-style:solid;border-color:#0b8a86}
+.nztrk .ngrid button[aria-pressed=true]{background:#2fbf8f;border:2px solid #2fbf8f;color:#fff;box-shadow:0 4px 10px rgba(47,191,143,.35)}.nztrk .ngrid button[aria-pressed=true]::after{content:"✓"}
+.nztrk .ngrid button:active{transform:scale(.9)}
 </style>
 </head>
 <body>
@@ -491,7 +502,7 @@ html.onbon,html.onbon body{overflow:hidden}
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ১৯</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ২০</p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -507,12 +518,11 @@ html.onbon,html.onbon body{overflow:hidden}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="useLoc">📍 আমার অবস্থান</button><select id="city" aria-label="শহর"></select></div>
     </div>
     <div class="panel" id="timesPanel" hidden><h2 id="tdTitle">আজকের নামাজের সময়</h2><ul class="times" id="times"></ul></div>
-    <div class="panel"><h2>নামাজ ট্র্যাকার — গত ৭ দিন</h2>
+    <div class="panel nztrk"><h2>নামাজ ট্র্যাকার — গত ৭ দিন</h2>
       <div class="stats" style="margin-bottom:10px"><div><b id="nToday">০/৫</b><span>আজ পড়েছেন</span></div><div><b id="nStreak">০</b><span>টানা পূর্ণ দিন</span></div><div><b id="nWeek">০</b><span>৭ দিনে মোট</span></div></div>
       <div class="ngrid" id="ngrid"></div>
       <p class="sub" style="margin:8px 0 0">ঘরে চাপ দিয়ে আগের দিনের নামাজও চিহ্নিত করতে পারবেন।</p>
     </div>
-    <p class="small">সময় হিসাবের পদ্ধতি: University of Islamic Sciences, Karachi (ফজর ও এশা ১৮°), আসর হানাফি মতে (ছায়া দ্বিগুণ)। এগুলো ওয়াক্ত শুরুর সময় — মসজিদের জামাতের সময় আলাদা হতে পারে। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।</p>
   </section>
 
   <section class="view" id="v-qibla" hidden>
@@ -909,6 +919,7 @@ function nzPeriod(now,T){
   if(now<T.isha)return ['maghrib',T.maghrib,T.isha];
   const t=new Date(now);t.setDate(t.getDate()+1);return ['isha',T.isha,timesFor(t).fajr];
 }
+const NZICO={fajr:'🌤',dhuhr:'☀️',asr:'🌥',maghrib:'🌇',isha:'🌙'};
 const POSS={fajr:'ফজরের',dhuhr:'যোহরের',asr:'আসরের',maghrib:'মাগরিবের',isha:'এশার'};
 const durTxt=ms=>{const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h?bn(h)+' ঘ ':'')+bn(m)+' মি'};
 function renderNz(now,T){
@@ -968,9 +979,9 @@ function renderNamaz(){
   $('tdTitle').textContent='আজকের নামাজের সময় · '+now.toLocaleDateString('bn-BD',{day:'numeric',month:'long'});
   // tracker
   $('nToday').textContent=bn(FARD.filter(p=>done[p]).length)+'/৫';$('nStreak').textContent=bn(nmStreak());
-  let wk=0,rows='<span></span>'+FARD.map(p=>`<span class="h">${nm(p)}</span>`).join('');
+  let wk=0,rows='<span></span>'+FARD.map(p=>`<span class="h"><i>${NZICO[p]}</i>${nm(p)}</span>`).join('');
   for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const key=dk(x),dd=nmDay(key);
-    rows+=`<span class="d">${i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short',day:'numeric'})}</span>`+FARD.map(p=>{if(dd[p])wk++;return `<button data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`}).join('')}
+    const full=FARD.every(p=>dd[p]);rows+=`<span class="d${i===0?' td':''}${full?' full':''}">${i===0?'আজ':x.toLocaleDateString('bn-BD',{weekday:'short',day:'numeric'})}</span>`+FARD.map(p=>{if(dd[p])wk++;return `<button${i===0?' class="td"':''} data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`}).join('')}
   $('ngrid').innerHTML=rows;$('nWeek').textContent=bn(wk)+'/৩৫';
 }
 $('times').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const was=!!nmDay(today())[b.dataset.p];toggleNm(today(),b.dataset.p);if(!was){buzz(30);if(FARD.every(p=>nmDay(today())[p]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
