@@ -546,7 +546,6 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .qzring .p{animation:ringIn 1s cubic-bezier(.2,.8,.25,1) both}
 @keyframes ringIn{from{stroke-dasharray:0 100}}
-.hhead{position:relative;overflow:hidden}.hhead>*:not(.hsky){position:relative}
 .hsky{position:absolute;inset:0;pointer-events:none}
 .hsky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3s ease-in-out infinite}
 .hsky i:nth-child(1){top:14%;left:10%}.hsky i:nth-child(2){top:28%;left:30%;animation-delay:.6s}.hsky i:nth-child(3){top:12%;left:52%;animation-delay:1.2s;width:3px;height:3px}.hsky i:nth-child(4){top:70%;left:8%;animation-delay:1.8s}.hsky i:nth-child(5){top:78%;left:46%;animation-delay:.9s;width:3px;height:3px}.hsky i:nth-child(6){top:40%;left:88%;animation-delay:2.1s}.hsky i:nth-child(7){top:82%;left:92%;animation-delay:1.5s;width:3px;height:3px}
@@ -561,33 +560,78 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
 
 /* ===== azan overlay ===== */
 html.azon{overflow:hidden}
-.azov{position:fixed;inset:0;z-index:150;display:flex;justify-content:center;overflow:hidden;color:#fff;background:linear-gradient(170deg,#0d8f8a 0%,#1873b8 55%,#203d8c 100%);animation:azIn .5s ease}
-.azov[hidden]{display:none}
-@keyframes azIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.azbg{position:absolute;inset:0;pointer-events:none}
-.azbg i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:tw 3.2s ease-in-out infinite}
-.azbg i:nth-child(1){top:8%;left:12%}.azbg i:nth-child(2){top:16%;left:80%;animation-delay:.7s}.azbg i:nth-child(3){top:34%;left:6%;animation-delay:1.4s}.azbg i:nth-child(4){top:52%;left:92%;animation-delay:2s}.azbg i:nth-child(5){top:72%;left:16%;animation-delay:.4s}.azbg i:nth-child(6){top:86%;left:74%;animation-delay:1.1s}
-.azin{position:relative;width:100%;max-width:520px;height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 110px);box-sizing:border-box;text-align:center}
-.azmosque{position:relative;width:120px;height:120px;margin:0 auto 6px;display:grid;place-items:center}
-.azmosque img{position:relative;width:96px;height:96px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:azBob 3s ease-in-out infinite}
-.azmosque .ring{position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:azWave 2.4s ease-out infinite}.azmosque .r2{animation-delay:1.2s}
-@keyframes azWave{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.8);opacity:0}}
-@keyframes azBob{50%{transform:translateY(-6px)}}
-.azk{margin:4px 0 0;font:700 26px "Amiri Quran",Amiri,serif;opacity:.9}
-.azov h2{margin:2px 0 0;font-size:34px}.azt{margin:2px 0 12px;opacity:.85;font-size:16px}
-.azplay{display:block;margin:0 auto 12px;padding:12px 20px;border-radius:999px;border:0;background:#fff;color:#0b6f6b;font:700 16px "Hind Siliguri",sans-serif;cursor:pointer;animation:azPulse 1.4s ease-in-out infinite}
-@keyframes azPulse{50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(255,255,255,.2)}}
-.azl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.azl li{display:block!important;text-align:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);opacity:.45;transition:all .5s ease;transform:scale(.97)}
-.azl li .ar{display:block;font:400 26px/1.8 "Amiri Quran",Amiri,serif;direction:rtl}
-.azl li small{display:block;font-size:13.5px;opacity:.9}
-.azl li.on{opacity:1;background:rgba(255,255,255,.22);transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.18)}
-.azl li.on .ar{text-shadow:0 0 18px rgba(255,255,255,.65)}
-.azl li.done{opacity:.75;transform:none}
-.azdua{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.95);color:#10303a;animation:vUp .6s ease}
-.azdua h3{margin:0 0 6px;color:#0b8a86}.azdua .ar{font:400 22px/1.9 "Amiri Quran",Amiri,serif;direction:rtl;margin:0 0 6px}.azdua p{margin:0 0 6px;line-height:1.6}.azdua small{color:#0b8a86;font-weight:600}
-.azbtn{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,rgba(16,40,90,.55) 40%)}
-.azov .azbtn .ib{color:#0b6f6b!important;background:#fff!important;border-color:#fff!important}.azbtn .ib{white-space:nowrap;padding:0 16px;height:50px;font-size:15px;flex:none}.azbtn .onbb{max-width:300px;background:#fff;color:#0b6f6b}.azbtn .ib{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+.azov{position:fixed;inset:0;z-index:150;overflow:hidden;color:#10303a;background:#bfe6ff;animation:azIn .6s ease}
+.azov[hidden]{display:none}.azov.dk{color:#fff}
+@keyframes azIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.azscene{position:absolute;inset:0 0 38% 0}.azscene .scene{width:100%;height:100%;animation:azZoom 30s ease-in-out infinite alternate}
+@keyframes azZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.azshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 50%,rgba(255,255,255,.55))}
+.azov.dk .azshade{background:linear-gradient(180deg,rgba(0,0,30,.35),transparent 30%,transparent 50%,rgba(0,0,25,.6))}
+.azin{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 14px);box-sizing:border-box}
+.aztop{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px}
+.azx{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:#10303a;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
+.azov.dk .azx{background:rgba(255,255,255,.2);color:#fff}
+.azhero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px}
+.azk{margin:0;font:700 24px "Amiri Quran",Amiri,serif;opacity:.85;animation:vUp .8s .1s both}
+.aztime{font:800 76px/1 "Hind Siliguri",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 4px 24px rgba(0,0,0,.18);animation:azPop .9s .2s cubic-bezier(.3,1.4,.5,1) both}
+.aztime small{font-size:22px;margin-left:6px;font-weight:700}
+.azov.dk .aztime{text-shadow:0 0 30px rgba(255,220,140,.55)}
+@keyframes azPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.azov h2{margin:6px 0 0;font-size:34px;animation:vUp .8s .35s both}.azsub{margin:2px 0 0;opacity:.85;animation:vUp .8s .45s both}
+.azplay{align-self:center;padding:10px 18px;border-radius:999px;border:0;background:#fff;color:#0b6f6b;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;animation:azPulse 1.4s ease-in-out infinite}
+@keyframes azPulse{50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(255,255,255,.25)}}
+.azpray{height:56px;border-radius:18px;border:0;background:linear-gradient(120deg,#13b3a6,#0b8a86);color:#fff;font:800 19px "Hind Siliguri",sans-serif;box-shadow:0 10px 26px rgba(11,138,134,.45);cursor:pointer;animation:vUp .7s .5s both}
+.azq{display:flex;gap:10px;animation:vUp .7s .6s both}.azq button{flex:1;height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.8);color:#10303a;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.azov.dk .azq button{background:rgba(255,255,255,.18);color:#fff}
+.azcard{max-height:34vh;overflow-y:auto;border-radius:20px;padding:10px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.15);animation:vUp .8s .7s both}
+.azov.dk .azcard{background:rgba(10,20,50,.45)}
+.azl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.azl li{display:block!important;text-align:center;padding:8px 10px;border-radius:14px;opacity:.5;transition:all .5s ease;transform:scale(.97)}
+.azl li .ar{display:block;font:400 24px/1.75 "Amiri Quran",Amiri,serif;direction:rtl}.azl li small{display:block;font-size:13px;opacity:.9}
+.azl li.on{opacity:1;background:rgba(255,255,255,.55);transform:scale(1.02);box-shadow:0 0 0 2px rgba(11,138,134,.5)}
+.azov.dk .azl li.on{background:rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(255,220,140,.6)}.azov.dk .azl li.on .ar{text-shadow:0 0 16px rgba(255,220,140,.7)}
+.azl li.done{opacity:.8;transform:none}
+.azov .azl li .ar{color:#10303a}.azov.dk .azl li .ar,.azov.dk .azl li small{color:#fff}
+.azdua{margin-top:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.95);color:#10303a;animation:vUp .6s ease}
+.azdua h3{margin:0 0 6px;color:#0b8a86}.azdua .ar{font:400 21px/1.9 "Amiri Quran",Amiri,serif;direction:rtl;margin:0 0 6px}.azdua p{margin:0 0 6px;line-height:1.6}.azdua small{color:#0b8a86;font-weight:600}
+.azbgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.azbgs button{position:relative;padding:0;height:86px;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#e8f6fb;cursor:pointer}
+.azbgs button .scene{position:absolute;inset:0;width:100%;height:100%}.azbgs button small{position:absolute;left:0;right:0;bottom:0;padding:3px;background:rgba(0,0,0,.45);color:#fff;font-size:12px}
+.azbgs button .rot{font-size:28px;position:relative;top:-8px}
+.azbgs button[aria-pressed=true]{border-color:#0b8a86;box-shadow:0 0 0 3px rgba(11,138,134,.3)}
+/* ===== scenes ===== */
+.scene .scl{animation:sDrift 60s linear infinite}.scene .scl.s2{animation-duration:90s;animation-direction:reverse}
+@keyframes sDrift{from{transform:translateX(-60px)}50%{transform:translateX(60px)}to{transform:translateX(-60px)}}
+.scene .sbird{animation:sFly 22s linear infinite}
+@keyframes sFly{0%{transform:translate(-60px,90px)}100%{transform:translate(460px,40px)}}
+.scene .sstar{animation:tw 3s ease-in-out infinite}
+.scene .ssun{animation:sGlow 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sGlow{50%{transform:scale(1.08);opacity:.85}}
+.scene .sray{transform-box:view-box;transform-origin:330px 40px;animation:sSpin 80s linear infinite}
+@keyframes sSpin{to{transform:rotate(360deg)}}
+.scene .sshoot{animation:sShoot 7s ease-in infinite;opacity:0}
+@keyframes sShoot{0%,80%{transform:translate(40px,20px) rotate(25deg);opacity:0}84%{opacity:1}100%{transform:translate(260px,120px) rotate(25deg);opacity:0}}
+.scene .swin path{animation:sFlick 4s ease-in-out infinite}
+@keyframes sFlick{50%{opacity:.55}}
+.scene .slant{animation:sSway 4s ease-in-out infinite alternate}
+@keyframes sSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.scene .sglow{animation:sGlow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.scene .smoon{filter:drop-shadow(0 0 10px rgba(255,240,200,.8))}
+/* home header with scene */
+html:root:not(#z) .hhead{position:relative;overflow:hidden;min-height:236px;display:flex;flex-direction:column;justify-content:space-between;background:#9fd3ff}
+.hhead .hscene{position:absolute;inset:0;z-index:0;animation:hsIn 1.2s ease both}.hhead .hscene .scene{width:100%;height:100%}
+@keyframes hsIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.hhead>*:not(.hscene){position:relative;z-index:1}
+.hhead .hd{padding:6px 14px;border-radius:16px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hhead .hgreet{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.hhead .hnext{align-self:center;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+html:root:not(#z) .hhead.dk{color:#fff}
+.hhead.dk .hd,.hhead.dk .hgreet{background:rgba(5,15,45,.38)}
+html:root:not(#z) .hhead.dk .hdate .hd b{color:#ffe7a3}.hhead.dk .hd span{color:#e9f0ff}
+.hhead.dk .hnext{background:rgba(5,15,45,.5);color:#fff}html:root:not(#z) .hhead.dk .hnext b{color:#ffe08a}
+html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+.hhead .hdate .hd b{animation:vUp .8s .2s both}
+@media (prefers-reduced-motion:reduce){.scene *,.azscene .scene,.hhead .hscene,.aztime,.azk,.azov h2,.azsub,.azpray,.azq,.azcard,.azplay{animation:none!important}}
 .azset .azp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.azset .azp button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:13.5px!important;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer}
 .azset .azp button[aria-pressed=true]{background:#0b8a86;color:#fff;border-color:#0b8a86}
 .azh{margin:12px 0 6px;font-size:15px}.azs{display:flex}.azs button{flex:1}
@@ -607,7 +651,7 @@ html.azon{overflow:hidden}
   <div class="hizam" aria-hidden="true"></div>
 
   <section class="view" id="v-home" hidden>
-    <div class="hhead"><span class="hsky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="hmoon"></b></span>
+    <div class="hhead">
       <div class="hrow"><button class="chip" id="hmLoc">📍 <span id="hmLocN"></span></button><span class="hgreet">আসসালামু আলাইকুম</span></div>
       <div class="hdate"><button class="hnav" id="hmPrev" aria-label="আগের দিন">‹</button><div class="hd"><b id="hmHijri"></b><span id="hmGreg"></span></div><button class="hnav" id="hmNext" aria-label="পরের দিন">›</button><button class="chip sm" id="hmToday">আজ</button></div>
       <div class="hnext" id="hmNext2"></div>
@@ -888,15 +932,14 @@ html.azon{overflow:hidden}
   <div class="onbs" id="onb3" hidden></div>
 </div>
 <div class="azov" id="azOv" hidden data-notr role="dialog" aria-modal="true" aria-labelledby="azName">
-  <div class="azbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="azscene" id="azScene"></div><div class="azshade"></div>
   <div class="azin">
-    <div class="azmosque" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><img src="icon-192.png" alt="" width="96" height="96"></div>
-    <p class="azk">الأذان</p>
-    <h2 id="azName"></h2><p class="azt" id="azTime"></p>
-    <button class="azplay" id="azTap" hidden>🔊</button>
-    <ol class="azl" id="azLines"></ol>
-    <div class="azdua" id="azDua" hidden></div>
-    <div class="azbtn"><button class="ib" id="azMute">🔇</button><button class="onbb" id="azStop">✓</button></div>
+    <div class="aztop"><button class="azx" id="azX" aria-label="Close">✕</button><span id="azTtl"></span><button class="azx" id="azMute" aria-label="Mute">🔇</button></div>
+    <div class="azhero"><p class="azk">الأذان</p><div class="aztime" id="azTime"></div><h2 id="azName"></h2><p class="azsub" id="azSub"></p></div>
+    <button class="azplay" id="azTap" hidden></button>
+    <button class="azpray" id="azStop"></button>
+    <div class="azq"><button id="azQ"></button><button id="azK"></button></div>
+    <div class="azcard" id="azCard"><ol class="azl" id="azLines"></ol><div class="azdua" id="azDua" hidden></div></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -907,7 +950,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=27;
+const APPVER=28;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1449,7 +1492,7 @@ function renderHome(){
     const C=curPeriod(n);$('hmNext2').innerHTML=(C.k.startsWith('fb')?'<span class="hfb" data-notr>⛔ '+L('এখন নিষিদ্ধ সময় — ','Forbidden time now — until ')+hm(C.to)+L(' পর্যন্ত নামাজ শুরু করবেন না','; don’t start a salah')+'</span>':'')+'পরবর্তী ওয়াক্ত: <b>'+nm(nx[0])+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
   nx();clearInterval(hmTick);hmTick=setInterval(()=>{if($('v-home').hidden){clearInterval(hmTick);return}nx()},1000);
   $('hmGrid').innerHTML=GRID.map(([k,i,n])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('');
-  dailyAyah();dailyHadith();homeIday();
+  dailyAyah();dailyHadith();homeIday();homeScene();
 }
 async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
@@ -1864,6 +1907,46 @@ function confetti(n=110){if(RM())return;const c=document.createElement('canvas')
   const t0=performance.now();(function f(t){const e=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-e/1900);x.fillStyle=p.c;if(p.s){x.beginPath();x.arc(0,0,p.r*.6,0,7);x.fill()}else x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(e<1900)requestAnimationFrame(f);else c.remove()})(t0)}
 function countUp(root){if(RM())return;(root||document).querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,t0=performance.now(),D=700;(function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=bn(v);if(k<1)requestAnimationFrame(f)})(t0)})}
 
+/* ---------- animated scenes (original SVG artwork) for the Home header and the azan page ---------- */
+function mosqueG(fill,win,id){
+  const w=win?`<g class="swin" fill="${win}">${[95,130,165,235,270,305].map((x,i)=>`<path d="M${x} 262v-12a6 6 0 0 1 12 0v12z" style="animation-delay:${i*.7}s"/>`).join('')}<path d="M190 262v-20a10 10 0 0 1 20 0v20z"/></g>`:'';
+  return `<g fill="${fill}">
+    <rect x="34" y="118" width="16" height="182"/><path d="M30 122h24l-12-34z"/><rect x="30" y="160" width="24" height="6" rx="2"/><rect x="30" y="200" width="24" height="6" rx="2"/>
+    <rect x="350" y="118" width="16" height="182"/><path d="M346 122h24l-12-34z"/><rect x="346" y="160" width="24" height="6" rx="2"/><rect x="346" y="200" width="24" height="6" rx="2"/>
+    <rect x="62" y="236" width="276" height="64"/>
+    <path d="M78 240q0-36 26-46q26 10 26 46z"/><path d="M270 240q0-36 26-46q26 10 26 46z"/>
+    <rect x="146" y="214" width="108" height="26" rx="3"/>
+    <path d="M140 218q0-74 60-92q60 18 60 92z"/>
+    <rect x="198" y="96" width="4" height="32"/><path d="M200 78a10 10 0 1 0 7 17a8 8 0 1 1-7-17z"/>
+  </g>${w}`}
+const CLOUDS=(c,o)=>`<g class="scl" fill="${c}" opacity="${o}"><g><ellipse cx="60" cy="60" rx="38" ry="14"/><ellipse cx="82" cy="52" rx="24" ry="14"/><ellipse cx="44" cy="54" rx="18" ry="11"/></g><g transform="translate(230 18)"><ellipse cx="60" cy="60" rx="44" ry="15"/><ellipse cx="86" cy="50" rx="26" ry="15"/><ellipse cx="40" cy="54" rx="20" ry="12"/></g></g><g class="scl s2" fill="${c}" opacity="${o*.8}"><g transform="translate(120 50)"><ellipse cx="60" cy="60" rx="34" ry="11"/><ellipse cx="78" cy="53" rx="20" ry="11"/></g></g>`;
+const BIRDS=c=>`<g class="sbird" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M0 0q6-6 12 0q6-6 12 0"/><path d="M26 -14q5-5 10 0q5-5 10 0"/><path d="M-20 -22q4-4 8 0q4-4 8 0"/></g>`;
+const STARS=n=>[...Array(n)].map((_,i)=>{const x=(i*97+31)%400,y=(i*53+17)%150,r=i%3?1.2:2;return `<circle class="sstar" cx="${x}" cy="${y}" r="${r}" fill="#fff" style="animation-delay:${(i*.37)%3}s"/>`}).join('');
+const SCENES={
+ dawn:{dark:0,bn:'ভোর',en:'Dawn',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset=".55" stop-color="#ffd9e6"/><stop offset="1" stop-color="#ffe7c2"/></linearGradient><radialGradient id="s${id}"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb3c6" stop-opacity="0"/></radialGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/><circle class="ssun" cx="200" cy="150" r="110" fill="url(#s${id})"/>${CLOUDS('#fff',.85)}${BIRDS('#6b5a7a')}${mosqueG('#f7f4ff',0)}<rect y="292" width="400" height="8" fill="#e9e3f5"/>`},
+ day:{dark:0,bn:'দিন',en:'Day',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb6f0"/><stop offset="1" stop-color="#c9f0ff"/></linearGradient><radialGradient id="s${id}"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#fff2b3" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/><g class="sray" opacity=".35">${[...Array(12)].map((_,i)=>`<path d="M330 40 L${330+260*Math.cos(i*Math.PI/6)} ${40+260*Math.sin(i*Math.PI/6)} L${330+260*Math.cos(i*Math.PI/6+.12)} ${40+260*Math.sin(i*Math.PI/6+.12)}z" fill="#fff"/>`).join('')}</g><circle class="ssun" cx="330" cy="40" r="60" fill="url(#s${id})"/>${CLOUDS('#fff',.95)}${BIRDS('#2f6d8f')}${mosqueG('#ffffff',0)}<path d="M140 218q0-74 60-92q60 18 60 92z" fill="#e7f6fb" opacity=".5"/><rect y="292" width="400" height="8" fill="#d6eef6"/>`},
+ sunset:{dark:1,bn:'সূর্যাস্ত',en:'Sunset',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a7a"/><stop offset=".45" stop-color="#e2557a"/><stop offset=".8" stop-color="#ff9e57"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><radialGradient id="s${id}"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/>${STARS(10)}<circle class="ssun" cx="200" cy="225" r="120" fill="url(#s${id})"/>${CLOUDS('#ffc2a8',.55)}${BIRDS('#3a1b3f')}${mosqueG('#2d1838','#ffcf6b')}`},
+ night:{dark:1,bn:'রাত',en:'Night',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1640"/><stop offset=".6" stop-color="#1d3a7a"/><stop offset="1" stop-color="#2f5ea8"/></linearGradient><radialGradient id="m${id}"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="t${id}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/>${STARS(34)}<g class="sshoot"><rect x="0" y="-1" width="70" height="2" rx="1" fill="url(#t${id})"/></g>
+   <circle class="ssun" cx="320" cy="62" r="62" fill="url(#m${id})"/><path class="smoon" d="M320 34a28 28 0 1 0 22 46a23 23 0 1 1-22-46z" fill="#fff6d8"/>${mosqueG('#0a1233','#ffd98a')}`},
+ lantern:{dark:1,bn:'ফানুস',en:'Lanterns',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5f6b"/><stop offset="1" stop-color="#103a5c"/></linearGradient><radialGradient id="l${id}"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/>${STARS(22)}
+   ${[[70,90,0],[160,130,.8],[250,80,1.6],[335,120,.4]].map(([x,l,d])=>`<g class="slant" style="transform-origin:${x}px 0;animation-delay:${d}s"><line x1="${x}" y1="0" x2="${x}" y2="${l}" stroke="#e8c070" stroke-width="1.5"/><circle class="sglow" cx="${x}" cy="${l+26}" r="40" fill="url(#l${id})"/><path d="M${x-12} ${l+8}h24l6 12v18l-6 12h-24l-6-12v-18z" fill="#f2b632" stroke="#8a5a12" stroke-width="2"/><path d="M${x-7} ${l+16}h14v26h-14z" fill="#fff3c4"/><path d="M${x-8} ${l}h16l-8 8z" fill="#c98a1e"/></g>`).join('')}
+   <path d="M0 300V262q50-20 100 0t100 0 100 0 100 0v38z" fill="#0a2a3f"/><g fill="#0a2a3f" opacity=".9"><path d="M150 268q0-40 50-52q50 12 50 52z"/><rect x="40" y="200" width="10" height="70"/><path d="M37 204h16l-8-22z"/><rect x="350" y="200" width="10" height="70"/><path d="M347 204h16l-8-22z"/></g>`}};
+const SCN_KEYS=Object.keys(SCENES);
+const GROUND={dawn:'#f7f4ff',day:'#ffffff',sunset:'#2d1838',night:'#0a1233',lantern:'#0a2a3f'};
+function sceneSVG(k,id,tall){let g=SCENES[k].svg(id);
+  if(tall){g=g.replace('<rect width="400" height="300"','<rect y="-420" width="400" height="720"');const ex=SCENES[k].dark?`<g transform="translate(0 -300)">${STARS(36)}</g><g transform="translate(0 -160)">${STARS(20)}</g>`:`<g transform="translate(0 -250)">${CLOUDS('#fff',.8)}</g><g transform="translate(0 -140)">${BIRDS(k==='dawn'?'#6b5a7a':'#2f6d8f')}</g>`;g=g.replace(/(<rect y="-420"[^>]*\/>)/,'$1'+ex)}
+  return `<svg class="scene" viewBox="${tall?'0 -420 400 720':'0 0 400 300'}" preserveAspectRatio="${tall?'xMidYMax':'xMidYMid'} slice" aria-hidden="true">${g}</svg>`}
+// a new scene every time the app opens (never the same one twice in a row)
+function pickScene(){let k;do{k=SCN_KEYS[Math.random()*SCN_KEYS.length|0]}while(k===S.lastScene&&SCN_KEYS.length>1);S.lastScene=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return k}
+const HOME_SCENE=pickScene();
+function homeScene(){const h=document.querySelector('.hhead');if(!h)return;let l=h.querySelector('.hscene');if(!l){l=document.createElement('div');l.className='hscene';h.prepend(l)}
+  if(l.dataset.k!==HOME_SCENE){l.dataset.k=HOME_SCENE;l.innerHTML=sceneSVG(HOME_SCENE,'h');h.classList.toggle('dk',!!SCENES[HOME_SCENE].dark);h.dataset.scene=HOME_SCENE}}
+
 /* ---------- Azan while the app is open: full-screen display + sound at each prayer's start ---------- */
 // Wording of the azan: Abu Dawud 499 (Abdullah ibn Zaid); "as-salatu khayrun minan-nawm" is added in Fajr.
 const AZ_LINES=[
@@ -1898,12 +1981,15 @@ async function azPlay(){const c=azCfg();azStopSound();
   if(c.snd==='file'){try{const b=await azFile();if(b){azAudio=new Audio(URL.createObjectURL(b));await azAudio.play();return true}}catch(e){if(e&&e.name==='NotAllowedError')return false}}
   const ok=azChime();if(ok){let n=0;azChimeT=setInterval(()=>{if(++n>=2){clearInterval(azChimeT);azChimeT=0}azChime()},4200)}return ok}
 function azStopSound(){if(azAudio){azAudio.pause();try{URL.revokeObjectURL(azAudio.src)}catch(e){}azAudio=null}clearInterval(azChimeT);azChimeT=0}
-async function azShow(p,at,test){$('azStop').textContent='✓ '+L('ঠিক আছে, নামাজে যাচ্ছি','OK, going to pray');$('azMute').textContent='🔇 '+L('শব্দ বন্ধ','Mute');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');
+async function azShow(p,at,test){$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
+  {const c=azCfg();let bg=c.bg&&SCENES[c.bg]?c.bg:SCN_KEYS[Math.random()*SCN_KEYS.length|0];if(!c.bg||c.bg==='rotate'){const pref={fajr:['dawn','night'],dhuhr:['day'],asr:['day','dawn'],maghrib:['sunset'],isha:['night','lantern']}[p];if(Math.random()<.6)bg=pref[Math.random()*pref.length|0]}
+   $('azScene').innerHTML=sceneSVG(bg,'az',1);$('azOv').style.background=GROUND[bg];$('azOv').classList.toggle('dk',!!SCENES[bg].dark);}
+  $('azTtl').textContent=L('আযান','Azan')+(test?' · '+L('পরীক্ষা','test'):'');{const t=hm(at).split(' ');$('azTime').innerHTML=esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':'');}$('azSub').textContent=L('নামাজের সময় হয়েছে','It’s time to pray');
   const ov=$('azOv'),lines=AZ_LINES.filter(l=>!l[3]||p==='fajr');ov.hidden=false;document.documentElement.classList.add('azon');
-  $('azName').textContent=nzName(p);$('azTime').textContent=(test?L('পরীক্ষা · ','Test · '):'')+hm(at);
+  $('azName').textContent=nzName(p);
   $('azLines').innerHTML=lines.map((l,i)=>`<li data-i="${i}"><span class="ar">${l[0]}</span><small>${S.lang==='bn'?l[1]:l[2]}</small></li>`).join('');
   $('azDua').hidden=true;$('azDua').innerHTML=`<h3>${L('আযানের পর দোয়া','Dua after the azan')}</h3><p class="ar">${AZ_DUA[0]}</p><p>${L(AZ_DUA[1],AZ_DUA[2])}</p><small>${L('সহিহ বুখারি ৬১৪','Sahih al-Bukhari 614')}</small>`;
-  let i=0;const step=()=>{const li=$('azLines').children;[...li].forEach((x,j)=>x.className=j<i?'done':j===i?'on':'');if(li[i])li[i].scrollIntoView({behavior:'smooth',block:'center'});if(i>=li.length){clearInterval(azLineT);$('azDua').hidden=false;setTimeout(()=>$('azDua').scrollIntoView({behavior:'smooth',block:'center'}),100)}i++};
+  $('azCard').scrollTop=0;let i=0;const card=$('azCard'),into=el=>card.scrollTo({top:el.offsetTop-card.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});const step=()=>{const li=$('azLines').children;[...li].forEach((x,j)=>x.className=j<i?'done':j===i?'on':'');if(li[i])into(li[i]);if(i>=li.length){clearInterval(azLineT);$('azDua').hidden=false;setTimeout(()=>into($('azDua')),100)}i++};
   clearInterval(azLineT);step();azLineT=setInterval(step,p==='fajr'?6500:6000);
   const played=await azPlay();$('azTap').hidden=played;
   buzz([400,200,400,200,400]);
@@ -1914,7 +2000,7 @@ function azClose(){azStopSound();clearInterval(azLineT);$('azOv').hidden=true;do
 function azCheck(){const c=azCfg();if(!c.on||!(S.consent&&S.consent.v===1))return;const n=new Date(),T=timesFor(n);
   for(const p of FARD){const at=T[p];if(!c.p[p])continue;const k=dk(n)+'-'+p;if(n>=at&&n-at<180000&&S.azLast!==k){S.azLast=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}azShow(p,at);break}}}
 setInterval(azCheck,15000);setTimeout(azCheck,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)azCheck()});
-$('azStop').onclick=azClose;$('azMute').onclick=()=>{azStopSound();$('azTap').hidden=true};
+$('azStop').onclick=azClose;$('azX').onclick=azClose;$('azMute').onclick=()=>{azStopSound();$('azTap').hidden=true};$('azQ').onclick=()=>{azClose();show('quran')};$('azK').onclick=()=>{azClose();show('qibla')};
 $('azTap').onclick=async()=>{const ok=await azPlay();$('azTap').hidden=ok};
 /* Settings › Azan */
 function azLabel(){const c=azCfg();return !c.on?L('বন্ধ','Off'):(c.snd==='file'?L('চালু · নিজের আযান','On · my azan file'):L('চালু · হালকা ঘণ্টাধ্বনি','On · soft chime'))}
@@ -1927,6 +2013,8 @@ function openAzan(){const c=azCfg();
     <div class="seg azs"><button data-azs="chime" aria-pressed="${c.snd==='chime'}">🔔 ${L('হালকা ঘণ্টাধ্বনি','Soft chime')}</button><button data-azs="file" aria-pressed="${c.snd==='file'}">🎵 ${L('নিজের আযান ফাইল','My azan file')}</button></div>
     <div class="azfile" id="azFileRow"><span id="azFn">${c.fn?esc(c.fn):L('কোনো ফাইল বাছাই করা হয়নি','No file chosen')}</span><label class="ib">📂 ${L('ফোন থেকে বাছুন','Choose from phone')}<input type="file" accept="audio/*" id="azPick" hidden></label></div>
     <p class="sub" style="font-size:12.5px">${L('আপনার ফোনে থাকা যেকোনো আযানের অডিও (mp3/m4a) বাছতে পারেন। ফাইলটি শুধু এই ফোনেই থাকে।','Pick any azan audio (mp3/m4a) on your phone. The file stays only on this phone.')}</p>
+    <h3 class="azh">${L('আযান পাতার ছবি','Azan page background')}</h3>
+    <div class="azbgs"><button data-azbg="rotate" aria-pressed="${!c.bg||c.bg==='rotate'}"><span class="rot">🔄</span><small>${L('প্রতিবার নতুন','New each time')}</small></button>${SCN_KEYS.map(k=>`<button data-azbg="${k}" aria-pressed="${c.bg===k}">${sceneSVG(k,'t'+k)}<small>${L(SCENES[k].bn,SCENES[k].en)}</small></button>`).join('')}</div>
     <button class="onbb" id="azTest">▶ ${L('এখনই পরীক্ষা করুন','Test it now')}</button>
     ${'Notification' in window&&Notification.permission!=='granted'?`<button class="ib" id="azNotif" style="margin-top:8px">🔔 ${L('অ্যাপ পেছনে থাকলেও নোটিফিকেশন দিন','Also notify when the app is in the background')}</button>`:''}
   </div>`);
@@ -1936,6 +2024,7 @@ function openAzan(){const c=azCfg();
   document.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{if(b.dataset.azs==='file'&&!azCfg().fn){$('azPick').click();return}document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({snd:b.dataset.azs})});
   $('azPick').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>25e6){toast(L('ফাইলটি খুব বড় (২৫ MB-এর কম দিন)','File too large (keep it under 25 MB)'));return}
     try{await azFile(f);put({snd:'file',fn:f.name});$('azFn').textContent=f.name;document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.azs==='file'));toast(L('আযানের ফাইল সংরক্ষিত হয়েছে','Azan file saved'))}catch(x){toast(L('ফাইল সংরক্ষণ করা যায়নি','Could not save the file'))}};
+  document.querySelectorAll('[data-azbg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-azbg]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({bg:b.dataset.azbg})});
   $('azTest').onclick=()=>{closeSheet();const n=new Date(),C=curPeriod(n),p=FARD.includes(C.k)?C.k:'dhuhr';azShow(p,n,true)};
   if($('azNotif'))$('azNotif').onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){$('azNotif').remove();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications on'))}}catch(e){}};
 }
