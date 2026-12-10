@@ -395,6 +395,19 @@ html.onbon,html.onbon body{overflow:hidden}
 .kaaba{width:40px!important;height:40px!important;border-radius:11px;box-shadow:0 4px 12px rgba(30,130,200,.25)}
 .onblogo{width:150px;height:150px;border-radius:36px;box-shadow:0 14px 30px rgba(11,138,146,.35)}
 .onbf li{justify-content:flex-start!important}
+.auf{display:flex;flex-direction:column;gap:10px;width:100%}
+.aub{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid rgba(14,128,140,.22);background:#fff;color:#10303a;font:600 16px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,130,200,.12);text-align:left}
+.aub>span{width:26px;display:flex;justify-content:center;font-size:20px}.aub b{flex:1;font-weight:700}.aub em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;background:#e0f5f4;color:#0b8a86}
+.aub.aue{border:2px solid #0b8a86;background:linear-gradient(120deg,#e9fbf9,#eef7ff)}.aub.aue em{background:#0b8a86;color:#fff}
+.aub:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}.aub:disabled em{background:#eef2f4;color:#5a7882}
+.aui{width:100%;height:50px;border-radius:14px;border:1px solid rgba(14,128,140,.25);background:#fff;color:#10303a;font:inherit;font-size:16px;padding:0 14px;box-sizing:border-box}
+.aui:focus{outline:2px solid #19b3a8;border-color:transparent}
+.aum{align-self:stretch;display:flex}.aum button{flex:1}
+.aulink{border:0;background:none;color:#0b8a86;font:600 14.5px "Hind Siliguri",sans-serif;cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:3px}
+.aumsg{margin:0;min-height:1.2em;font-size:13.5px;color:#c0392b;text-align:center}.aumsg.ok{color:#0b8a86}
+.acid{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(120deg,#e0f5f4,#e3f2ff)}.acid>span{font-size:30px}.acid b{display:block;font-size:16px}.acid small{color:#5a7882;word-break:break-all}
+.acdel{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.acdel summary{cursor:pointer;color:#c0392b;font-weight:600}.acdb{color:#c0392b;border-color:#e8b4ae}
+
 
 /* zakat */
 .zk label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin:8px 0}.zk input{font-size:17px;color:var(--ink);background:#f6fbfd}
@@ -523,7 +536,7 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
     <p class="sub" style="margin:0 0 10px">আপনার সব গণনা, নামাজ ট্র্যাকার, নিজের যিকির ও সেটিং একটি কোডে কপি করুন। নতুন ফোনে বা নতুন ঠিকানায় অ্যাপ খুলে "রিস্টোর"-এ কোডটি পেস্ট করুন।</p>
     <div class="row" style="margin:0;justify-content:flex-start"><button class="ib" id="bkCopy">📋 ব্যাকআপ কোড কপি</button><button class="ib" id="bkRestore">⤓ রিস্টোর</button></div></div>
   <button class="danger" id="wipe">সব হিসাব মুছে ফেলুন</button>
-  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br>ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ২২</p>
+  <p class="small">সূত্র: সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে তিরমিযী, ইবনে মাজাহ ও কুরআন — sunnah.com অনুযায়ী নম্বর। কুরআনের আরবি: Tanzil Quran Text (Uthmani), tanzil.net — অপরিবর্তিত। দোয়ার আরবি পাঠ মুদ্রিত কপি বা আলেমের সাথে মিলিয়ে নিন।<br><span id="tbNote" data-notr></span></p>
   </section>
 
   <section class="view" id="v-namaz" hidden>
@@ -602,6 +615,9 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
   <section class="view" id="v-settings" hidden>
     <h2 class="sttl">সেটিংস</h2>
     <button class="stdon" data-st="donate"><span>💝</span><span><b>অ্যাপটিকে সহযোগিতা করুন</b><small>বিকাশে দান করুন — অ্যাপটি আরও উন্নত করতে</small></span><i>›</i></button>
+    <div class="stgrp"><div class="sth">অ্যাকাউন্ট</div>
+      <button class="str" data-st="acct"><span>👤 অ্যাকাউন্ট ও সিঙ্ক</span><em id="stAcct"></em><i>›</i></button>
+    </div>
     <div class="stgrp"><div class="sth">নামাজের সময়</div>
       <button class="str" data-st="loc"><span>📍 অবস্থান</span><em id="stLoc"></em><i>›</i></button>
       <div class="str nb"><span>🧮 হিসাব পদ্ধতি</span><em>করাচি (১৮°) · আসর হানাফি</em></div>
@@ -693,7 +709,7 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
     <ul class="onbf"><li><span>📿</span>সহিহ সূত্রসহ যিকির ও দোয়া</li><li><span>🕌</span>নামাজের সময়, ট্র্যাকার ও কিবলা</li><li><span>📖</span>কুরআন, অনুবাদ, তাফসির ও তিলাওয়াত</li></ul>
     <label class="onbc"><input type="checkbox" id="onbAgree"><span>আমি <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি ও দায়মুক্তি</a> পড়েছি এবং মেনে নিচ্ছি</span></label>
     <button class="onbb" id="onbGo" disabled>চালিয়ে যান</button>
-    <p class="onbn">কোনো অ্যাকাউন্ট লাগে না · আপনার সব তথ্য শুধু এই ফোনেই থাকে</p>
+    <p class="onbn" id="onbNote" data-notr></p>
   </div>
   <div class="onbs" id="onb2" hidden>
     <div class="onbart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#0b8a86" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="none" stroke="#0b8a86" stroke-opacity=".25" stroke-dasharray="2 5" stroke-width="4"/><path d="M60 22 68 60 60 98 52 60z" fill="#0b8a86"/><path d="M60 22 68 60H52z" fill="#e0607e"/><circle cx="60" cy="60" r="6" fill="#fff" stroke="#0b8a86" stroke-width="3"/><text x="60" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#0b8a86">উ</text></svg></div>
@@ -704,6 +720,7 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
     <div class="onbrow"><select id="onbCity" aria-label="শহর"></select><button class="onbb2" id="onbCityGo">শুরু করুন</button></div>
     <p class="onbn" id="onbMsg"></p>
   </div>
+  <div class="onbs" id="onb3" hidden></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -713,7 +730,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=22;
+const APPVER=23;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -747,7 +764,7 @@ const KEY='tasbeeh-v2';
 let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'home'};
 try{const o=JSON.parse(localStorage.getItem('tasbeeh-v1'));if(o){S.count=o.count||{};S.log=o.log||{};S.total=o.total||0;S.custom=(o.custom||[]).map(c=>Object.assign({c:'mine',t:33,src:'নিজের যোগ করা',fz:''},c))}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(window.__sync)window.__sync()};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all=()=>D.concat(S.custom);
@@ -1334,12 +1351,13 @@ function renderSettings(){
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
   $('stFs').textContent=bn(S.qfs||26);$('stSnd').setAttribute('aria-pressed',!!S.snd);$('stVib').setAttribute('aria-pressed',!!S.vib);$('stGoal').textContent=bn(S.goal);
   $('stRing').setAttribute('aria-pressed',S.tstyle!=='beads');$('stBeads').setAttribute('aria-pressed',S.tstyle==='beads');
-  $('stVer').textContent=L('নূর · সংস্করণ ','Noor · version ')+bn(APPVER);
+  $('stVer').textContent=L('নূর · সংস্করণ ','Noor · version ')+bn(APPVER);acctRender();
 }
 $('v-settings').addEventListener('click',async e=>{
   const h=e.target.closest('[data-hadj2]');if(h){S.hadj=+h.dataset.hadj2;save();renderSettings();return}
   const b=e.target.closest('[data-st]');if(!b)return;const k=b.dataset.st;
   if(k==='donate')show('donate');
+  else if(k==='acct')openAcct();
   else if(k==='loc'){show('namaz');setTimeout(()=>$('locPanel').scrollIntoView({block:'start'}),60)}
   else if(k==='rec'||k==='tr'||k==='tf'){if(!QURAN)try{await loadQuran()}catch(x){}$({rec:'qSelRec',tr:'qSelTr',tf:'qSelTf'}[k]).click()}
   else if(k==='fs-'||k==='fs+'){S.qfs=Math.max(18,Math.min(44,(S.qfs||26)+(k==='fs+'?2:-2)));save();renderSettings()}
@@ -1356,7 +1374,7 @@ $('v-settings').addEventListener('click',async e=>{
     ${row(L('আযকার','Azkar'),L('হিসনুল মুসলিম — muslim-data (Apache-2.0), Morning-And-Evening-Adhkar-DB (MIT)','Hisnul Muslim — muslim-data (Apache-2.0), Morning-And-Evening-Adhkar-DB (MIT)'))}
     ${row(L('আল্লাহর ৯৯ নাম','99 Names of Allah'),L('জামে তিরমিযী ৩৫০৭','Jami at-Tirmidhi 3507'))}
     ${row(L('নামাজের সময়','Prayer times'),L('করাচি পদ্ধতি (ফজর ও এশা ১৮°), আসর হানাফি; হিজরি: উম্মুল কুরা','Karachi method (Fajr and Isha 18°), Hanafi Asr; Hijri: Umm al-Qura'))}</div>
-    <p class="sub" style="font-size:12.5px" data-notr>${L('আপনার সব হিসাব শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না।','All your records stay only on this phone — nothing is sent anywhere.')} <a href="privacy.html" target="_blank" rel="noopener">${L('গোপনীয়তা নীতি ও দায়মুক্তি পড়ুন','Read the Privacy Policy & Disclaimer')}</a></p>`)}
+    <p class="sub" style="font-size:12.5px" data-notr>${L('সাইন ইন না করলে আপনার সব হিসাব শুধু এই ফোনেই থাকে। সাইন ইন করলে হিসাব (অবস্থান ছাড়া) আপনার অ্যাকাউন্টে সংরক্ষিত হয়।','Without sign-in, all your records stay only on this phone. If you sign in, your records (except location) are kept in your account.')} <a href="privacy.html" target="_blank" rel="noopener">${L('গোপনীয়তা নীতি ও দায়মুক্তি পড়ুন','Read the Privacy Policy & Disclaimer')}</a></p>`)}
   else if(k==='install')installApp();
 });
 $('dnBack').addEventListener('click',()=>show('settings'));
@@ -1404,9 +1422,10 @@ $('hmInstX').addEventListener('click',()=>{S.instHide=1;save();updInst()});
 updInst();
 
 /* ---------- first launch: consent + location permission ---------- */
-function onbShow(){if(S.consent&&S.consent.v===1)return;$('onb').hidden=false;document.documentElement.classList.add('onbon');
+function onbShow(){if(S.consent&&S.consent.v===1)return;$('onb').hidden=false;document.documentElement.classList.add('onbon');$('onbNote').textContent=L('অ্যাকাউন্ট ঐচ্ছিক · সাইন ইন না করলে সব তথ্য শুধু এই ফোনেই থাকে','Account optional · without sign-in all your data stays on this phone');
   $('onbCity').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');$('onbCity').value=CITIES.some(c=>c[0]===S.loc.city)?S.loc.city:'dhaka'}
-function onbDone(){$('onb').hidden=true;document.documentElement.classList.remove('onbon');show(S.view||'home')}
+function onbDone(){onbAuth()}
+function onbFinish(){$('onb').hidden=true;document.documentElement.classList.remove('onbon');show(S.view||'home')}
 $('onbAgree').addEventListener('change',e=>{$('onbGo').disabled=!e.target.checked});
 $('onbGo').addEventListener('click',()=>{if(!$('onbAgree').checked)return;S.consent={v:1,at:new Date().toISOString()};save();$('onb1').hidden=true;$('onb2').hidden=false});
 $('onbLoc').addEventListener('click',()=>{
@@ -1452,6 +1471,140 @@ function i18nStart(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang;if((isEN()?'en':'bn')===l)return;S.lang=l;save();location.reload()});
 
+/* ---------- account (Firebase): optional sign-in to keep tracker, bookmarks and settings safe across phones ---------- */
+const FBV='10.14.1',FB_CFG={apiKey:"AIzaSyAS4PVuSNlFeH5GRdUo5KrP8Q1KfgfdyQc",authDomain:"noor-7707a.firebaseapp.com",projectId:"noor-7707a",storageBucket:"noor-7707a.firebasestorage.app",messagingSenderId:"735250472929",appId:"1:735250472929:web:8c398cfdbbc2e2eccfbca0"};
+// Synced to the account: everything in the backup except the location (GPS coordinates never leave the phone)
+const SYNC_KEYS=BK_KEYS.filter(k=>k!=='loc');
+let FB=null,FBP=null,FBUSER=null,syncT=0,syncBusy=false,pulled=false;
+function fb(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;
+  const u=n=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}.js`;
+  FBP=Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]).then(([A,Au,F])=>{
+    const app=A.initializeApp(FB_CFG),auth=Au.getAuth(app),db=F.getFirestore(app);
+    FB={A,Au,F,app,auth,db};
+    Au.onAuthStateChanged(auth,async user=>{FBUSER=user;
+      if(user){S.acct={uid:user.uid,email:user.email||'',name:user.displayName||'',via:(user.providerData[0]||{}).providerId||'',syncAt:(S.acct&&S.acct.uid===user.uid)?S.acct.syncAt:0};pulled=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await syncPull();pulled=true}
+      else if(S.acct&&S.acct.uid){S.acct=null;save()}
+      acctRender();
+    });
+    return FB}).catch(e=>{FBP=null;throw e});
+  return FBP}
+function syncData(){const d={};SYNC_KEYS.forEach(k=>{if(S[k]!==undefined)d[k]=S[k]});return d}
+async function syncPush(force){if(!FB||!FBUSER||syncBusy||(!pulled&&!force))return;syncBusy=true;
+  try{const at=Date.now();await FB.F.setDoc(FB.F.doc(FB.db,'users',FBUSER.uid),{v:1,at,app:APPVER,data:JSON.stringify(syncData())});S.acct.syncAt=at;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}acctRender()}
+  catch(e){console.warn('sync push',e)}finally{syncBusy=false}}
+async function syncPull(){if(!FB||!FBUSER)return;
+  try{const snap=await FB.F.getDoc(FB.F.doc(FB.db,'users',FBUSER.uid));
+    if(!snap.exists()){await syncPush(1);return}
+    const r=snap.data();if(!r||!r.data||!(r.at>(S.acct.syncAt||0))){await syncPush(1);return}
+    // keep a copy of this phone's records before replacing them with the account's copy
+    if(!S.acct.syncAt){try{localStorage.setItem('noor-presync',makeCode())}catch(e){}}
+    const d=JSON.parse(r.data);SYNC_KEYS.forEach(k=>{if(d[k]!==undefined&&k!=='consent')S[k]=d[k]});S.acct.syncAt=r.at;
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    render();try{renderNamaz()}catch(e){}try{renderSettings()}catch(e){}
+    toast(L('অ্যাকাউন্ট থেকে আপনার হিসাব আনা হয়েছে','Your records were restored from your account'));
+  }catch(e){console.warn('sync pull',e)}}
+function syncSoon(){if(!FBUSER)return;clearTimeout(syncT);syncT=setTimeout(syncPush,4000)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&FBUSER&&syncT){clearTimeout(syncT);syncT=0;syncPush()}});
+
+function authErr(e){const c=(e&&e.code)||(e&&/import|fetch|module/i.test(String(e.message||e))?'auth/network-request-failed':'');const m={
+  'auth/invalid-email':['ইমেইল ঠিকানাটি সঠিক নয়','That email address is not valid'],
+  'auth/invalid-credential':['ইমেইল বা পাসওয়ার্ড ভুল','Wrong email or password'],
+  'auth/wrong-password':['ইমেইল বা পাসওয়ার্ড ভুল','Wrong email or password'],
+  'auth/user-not-found':['এই ইমেইলে কোনো অ্যাকাউন্ট নেই — নতুন অ্যাকাউন্ট খুলুন','No account with this email — create one'],
+  'auth/email-already-in-use':['এই ইমেইলে আগেই অ্যাকাউন্ট আছে — সাইন ইন করুন','An account already exists for this email — sign in instead'],
+  'auth/weak-password':['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন','Use a password of at least 6 characters'],
+  'auth/missing-password':['পাসওয়ার্ড লিখুন','Enter a password'],
+  'auth/too-many-requests':['অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন','Too many attempts — try again a little later'],
+  'auth/network-request-failed':['ইন্টারনেট সংযোগ নেই','No internet connection'],
+  'auth/popup-closed-by-user':['সাইন ইন বাতিল হয়েছে','Sign-in was cancelled'],
+  'auth/cancelled-popup-request':['সাইন ইন বাতিল হয়েছে','Sign-in was cancelled'],
+  'auth/popup-blocked':['পপআপ বন্ধ আছে — আবার চাপুন','The pop-up was blocked — tap again'],
+  'auth/unauthorized-domain':['সাইন ইন শুধু অ্যাপের মূল ঠিকানায় কাজ করে: moniirr11011.github.io/digital-tasbeeh','Sign-in works only at the app\'s own address: moniirr11011.github.io/digital-tasbeeh'],
+  'auth/requires-recent-login':['নিরাপত্তার জন্য আবার সাইন ইন করে তারপর চেষ্টা করুন','For security, sign in again and then retry'],
+  'auth/account-exists-with-different-credential':['এই ইমেইলে অন্যভাবে অ্যাকাউন্ট খোলা আছে — সেভাবে সাইন ইন করুন','This email already uses a different sign-in method — use that']}[c];
+  return m?L(m[0],m[1]):L('সমস্যা হয়েছে — আবার চেষ্টা করুন','Something went wrong — please try again')+(c?' ('+c+')':'')}
+
+/* the sign-in card — used on first launch and from Settings */
+function authCard(box,done){
+  const page=mode=>{box.innerHTML=mode==='email'?`
+    <div class="auf" data-notr>
+      <div class="seg aum"><button data-am="in" aria-pressed="true">${L('সাইন ইন','Sign in')}</button><button data-am="up" aria-pressed="false">${L('নতুন অ্যাকাউন্ট','Create account')}</button></div>
+      <input class="aui" id="auEm" type="email" autocomplete="email" inputmode="email" placeholder="${L('ইমেইল','Email')}">
+      <input class="aui" id="auPw" type="password" autocomplete="current-password" placeholder="${L('পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)','Password (at least 6 characters)')}">
+      <button class="onbb" id="auGo">${L('সাইন ইন','Sign in')}</button>
+      <button class="aulink" id="auFg">${L('পাসওয়ার্ড ভুলে গেছেন?','Forgot password?')}</button>
+      <p class="aumsg" id="auMsg"></p>
+      <button class="aulink" id="auBack">‹ ${L('অন্য উপায়ে সাইন ইন','Other sign-in options')}</button>
+    </div>`:`
+    <div class="auf" data-notr>
+      <button class="aub aue" data-ap="email"><span>✉️</span><b>${L('ইমেইল দিয়ে চালিয়ে যান','Continue with Email')}</b><em>${L('প্রস্তাবিত','Recommended')}</em></button>
+      <button class="aub" data-ap="google"><span><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><b>${L('Google দিয়ে চালিয়ে যান','Continue with Google')}</b></button>
+      <button class="aub" data-ap="fb" disabled><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span><b>${L('Facebook দিয়ে চালিয়ে যান','Continue with Facebook')}</b><em>${L('শীঘ্রই','Coming soon')}</em></button>
+      <p class="aumsg" id="auMsg"></p>
+    </div>`;
+    if(mode==='email'){let up=false;
+      const setM=v=>{up=v;box.querySelectorAll('[data-am]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.am==='up')===v));$('auGo').textContent=v?L('অ্যাকাউন্ট খুলুন','Create account'):L('সাইন ইন','Sign in');$('auPw').autocomplete=v?'new-password':'current-password';$('auFg').hidden=v};
+      box.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>setM(b.dataset.am==='up'));
+      $('auBack').onclick=()=>page('menu');
+      const msg=(t,ok)=>{$('auMsg').textContent=t;$('auMsg').classList.toggle('ok',!!ok)};
+      $('auGo').onclick=async()=>{const em=$('auEm').value.trim(),pw=$('auPw').value;if(!em){msg(L('ইমেইল লিখুন','Enter your email'));return}
+        $('auGo').disabled=true;msg(L('অপেক্ষা করুন…','Please wait…'),true);
+        try{const f=await fb();
+          if(up){const c=await f.Au.createUserWithEmailAndPassword(f.auth,em,pw);try{await f.Au.sendEmailVerification(c.user)}catch(x){}}
+          else await f.Au.signInWithEmailAndPassword(f.auth,em,pw);
+          toast(up?L('অ্যাকাউন্ট খোলা হয়েছে — যাচাইয়ের ইমেইল পাঠানো হয়েছে','Account created — a verification email was sent'):L('সাইন ইন হয়েছে','Signed in'));done&&done(true)}
+        catch(e){msg(authErr(e))}finally{const g=$('auGo');if(g)g.disabled=false}};
+      $('auFg').onclick=async()=>{const em=$('auEm').value.trim();if(!em){msg(L('আগে ইমেইল লিখুন, তারপর এখানে চাপুন','Type your email first, then tap here'));return}
+        try{const f=await fb();await f.Au.sendPasswordResetEmail(f.auth,em);msg(L('পাসওয়ার্ড বদলানোর লিংক ইমেইলে পাঠানো হয়েছে','A password reset link was sent to your email'),true)}catch(e){msg(authErr(e))}};
+      setTimeout(()=>$('auEm')&&$('auEm').focus(),60)}
+    else{box.querySelector('[data-ap="email"]').onclick=()=>page('email');
+      box.querySelector('[data-ap="google"]').onclick=async()=>{const m=$('auMsg');m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');
+        try{const f=await fb();const p=new f.Au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await f.Au.signInWithPopup(f.auth,p);toast(L('সাইন ইন হয়েছে','Signed in'));done&&done(true)}
+        catch(e){m.classList.remove('ok');m.textContent=authErr(e)}}}
+  };
+  page('menu');
+}
+
+/* first launch, step 3 — after consent and location */
+function onbAuth(){if(S.acct&&S.acct.uid||S.acctAsked){onbFinish();return}
+  $('onb2').hidden=true;$('onb3').hidden=false;
+  $('onb3').innerHTML=`<div class="onbart"><img class="onblogo" src="icon-512.png" alt="" width="110" height="110" style="width:110px;height:110px"></div>
+    <h2 class="onbt" data-notr>${L('আপনার হিসাব সুরক্ষিত রাখুন','Keep your progress safe')}</h2>
+    <p class="onbp" data-notr>${L('সাইন ইন করলে নামাজ ট্র্যাকার, বুকমার্ক ও সেটিংস আপনার অ্যাকাউন্টে থাকবে — ফোন বদলালেও হারাবে না।','Sign in and your prayer tracker, bookmarks and settings are kept in your account — nothing is lost if you change phones.')}</p>
+    <div id="onbAu" style="width:100%"></div>
+    <button class="aulink" id="onbSkip" data-notr>${L('পরে করব','Will do it later')}</button>
+    <p class="onbn" data-notr>${L('পরে সেটিংস › অ্যাকাউন্ট থেকে সাইন ইন করা যাবে','You can sign in later from Settings › Account')}</p>`;
+  authCard($('onbAu'),()=>onbFinish());
+  $('onbSkip').onclick=()=>{S.acctAsked=1;save();onbFinish()}}
+
+/* Settings › Account */
+function acctRender(){const e=$('stAcct');if(!e)return;
+  e.textContent=S.acct&&S.acct.uid?(S.acct.email||S.acct.name||L('সাইন ইন করা','Signed in')):L('সাইন ইন করা নেই','Not signed in')}
+function openAcct(){
+  if(!(S.acct&&S.acct.uid)){openSheet(L('অ্যাকাউন্ট','Account'),`<p class="sub" style="margin:0 0 10px" data-notr>${L('সাইন ইন করলে নামাজ ট্র্যাকার, যিকির গণনা, বুকমার্ক ও সেটিংস অ্যাকাউন্টে সংরক্ষিত থাকবে। আপনার অবস্থান (GPS) কখনো পাঠানো হয় না।','Sign in to keep your prayer tracker, dhikr counts, bookmarks and settings in your account. Your location (GPS) is never sent.')}</p><div id="acAu"></div>`);
+    authCard($('acAu'),()=>{$('qShX').click();setTimeout(openAcct,400)});return}
+  const a=S.acct,t=a.syncAt?new Date(a.syncAt).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'}):L('এখনো হয়নি','not yet');
+  openSheet(L('অ্যাকাউন্ট','Account'),`<div class="acbox" data-notr>
+    <div class="acid"><span>👤</span><div><b>${esc(a.name||a.email||'')}</b><small>${esc(a.email||'')}${a.via?' · '+esc(a.via==='password'?L('ইমেইল','Email'):a.via==='google.com'?'Google':a.via):''}</small></div></div>
+    <p class="sub" style="margin:8px 0">${L('শেষ সিঙ্ক','Last synced')}: <b id="acSync">${t}</b></p>
+    <div class="row" style="margin:0;justify-content:flex-start;flex-wrap:wrap;gap:8px"><button class="ib" id="acNow">🔄 ${L('এখনই সিঙ্ক করুন','Sync now')}</button><button class="ib" id="acOut">↩ ${L('সাইন আউট','Sign out')}</button></div>
+    <p class="aumsg" id="acMsg"></p>
+    <details class="acdel"><summary>${L('অ্যাকাউন্ট মুছে ফেলুন','Delete account')}</summary><p class="sub">${L('আপনার অ্যাকাউন্ট ও অনলাইনে রাখা সব হিসাব স্থায়ীভাবে মুছে যাবে। এই ফোনের হিসাব থেকে যাবে।','Your account and all records kept online will be permanently deleted. The records on this phone stay.')}</p><button class="ib acdb" id="acDel">🗑 ${L('স্থায়ীভাবে মুছুন','Delete permanently')}</button></details></div>`);
+  const msg=t=>$('acMsg').textContent=t;
+  fb().catch(()=>msg(L('ইন্টারনেট সংযোগ নেই','No internet connection')));
+  $('acNow').onclick=async()=>{msg(L('সিঙ্ক হচ্ছে…','Syncing…'));try{await fb();if(!FBUSER){msg(L('আবার সাইন ইন করুন','Please sign in again'));return}await syncPush();$('acSync').textContent=new Date(S.acct.syncAt).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'});msg(L('সিঙ্ক সম্পন্ন','Sync complete'))}catch(e){msg(authErr(e))}};
+  $('acOut').onclick=async()=>{try{const f=await fb();await syncPush();await f.Au.signOut(f.auth)}catch(e){}S.acct=null;save();acctRender();$('qShX').click();toast(L('সাইন আউট হয়েছে — হিসাব এই ফোনে থেকে গেছে','Signed out — your records stay on this phone'))};
+  $('acDel').onclick=async()=>{if(!confirmDel())return;msg(L('মুছে ফেলা হচ্ছে…','Deleting…'));
+    try{const f=await fb();if(!FBUSER)throw {code:'auth/requires-recent-login'};const u=FBUSER;
+      await f.F.deleteDoc(f.F.doc(f.db,'users',u.uid));await f.Au.deleteUser(u);S.acct=null;save();acctRender();$('qShX').click();toast(L('অ্যাকাউন্ট মুছে ফেলা হয়েছে','Account deleted'))}
+    catch(e){msg(authErr(e))}};
+}
+function confirmDel(){const b=$('acDel');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='⚠️ '+L('নিশ্চিত? আবার চাপুন','Sure? Tap again');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🗑 '+L('স্থায়ীভাবে মুছুন','Delete permanently')}},5000);return false}
+if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
+
+window.__sync=syncSoon;
+$('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
+Object.assign(I18N.en,{'অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;

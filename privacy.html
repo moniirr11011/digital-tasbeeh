@@ -29,14 +29,15 @@ a{color:#0b8a86}
 <header>
 <img src="icon-192.png" alt="" width="64" height="64" style="border-radius:16px;box-shadow:0 6px 16px rgba(30,130,200,.25)">
 <h1>গোপনীয়তা নীতি ও দায়মুক্তি</h1>
-<div class="sub">নূর (Noor) · কার্যকর: ৯ ডিসেম্বর ২০২৬</div>
+<div class="sub">নূর (Noor) · কার্যকর: ১০ ডিসেম্বর ২০২৬</div>
 </header>
 
 <div class="card">
 <h2>১. সংক্ষেপে</h2>
 <ul>
-<li>এই অ্যাপে কোনো অ্যাকাউন্ট, লগইন, বিজ্ঞাপন বা ব্যবহার-পরিসংখ্যান (analytics) নেই।</li>
-<li>আপনার সব তথ্য — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাত ক্যালকুলেটরে লেখা সংখ্যা, সেটিংস এবং আপনি অনুমতি দিলে অবস্থান — শুধু আপনার ফোনেই সংরক্ষিত থাকে। আমরা (ডেভেলপার) এসব তথ্য পাই না, দেখি না বা কোথাও পাঠাই না।</li>
+<li>এই অ্যাপে কোনো বিজ্ঞাপন বা ব্যবহার-পরিসংখ্যান (analytics) নেই। অ্যাকাউন্ট খোলা সম্পূর্ণ ঐচ্ছিক।</li>
+<li>সাইন ইন না করলে আপনার সব তথ্য — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাত ক্যালকুলেটরে লেখা সংখ্যা, সেটিংস এবং আপনি অনুমতি দিলে অবস্থান — শুধু আপনার ফোনেই সংরক্ষিত থাকে।</li>
+<li>সাইন ইন করলে কী সংরক্ষিত হয়, তা নিচে ৩ নম্বর অংশে লেখা আছে। আপনার অবস্থান কখনো পাঠানো হয় না।</li>
 </ul>
 
 <h2>২. অবস্থান (Location)</h2>
@@ -46,23 +47,32 @@ a{color:#0b8a86}
 <li>অনুমতি না দিলেও অ্যাপ চলবে — তখন তালিকা থেকে শহর বেছে নিতে পারবেন। অনুমতি যেকোনো সময় ফোনের সেটিংস থেকে বন্ধ করা যায়।</li>
 </ul>
 
-<h2>৩. ইন্টারনেট থেকে যা আসে</h2>
+<h2>৩. অ্যাকাউন্ট (ঐচ্ছিক)</h2>
+<ul>
+<li>সাইন ইন করতে পারেন ইমেইল ও পাসওয়ার্ড দিয়ে অথবা Google অ্যাকাউন্ট দিয়ে। সাইন ইন পরিচালনা করে Google-এর Firebase Authentication; আপনার পাসওয়ার্ড আমরা (ডেভেলপার) দেখতে পাই না।</li>
+<li>অ্যাকাউন্টে যা থাকে: আপনার ইমেইল ঠিকানা, নাম (Google দিয়ে সাইন ইন করলে), এবং অ্যাপের হিসাব — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাত ক্যালকুলেটরের সংখ্যা ও সেটিংস। অবস্থান (GPS) পাঠানো হয় না।</li>
+<li>এই হিসাব Google Cloud Firestore-এ (সার্ভার: মুম্বাই, asia-south1) রাখা হয়, যাতে ফোন বদলালেও তা হারিয়ে না যায়। নিরাপত্তা নিয়মের কারণে প্রত্যেক ব্যবহারকারী শুধু নিজের হিসাবই পড়তে বা বদলাতে পারেন।</li>
+<li>এই তথ্য বিক্রি বা অন্য কারো সাথে শেয়ার করা হয় না, বিজ্ঞাপনেও ব্যবহার করা হয় না। Google এটি তাদের নিজস্ব গোপনীয়তা নীতি অনুযায়ী সংরক্ষণ করে।</li>
+</ul>
+
+<h2>৪. ইন্টারনেট থেকে যা আসে</h2>
 <ul>
 <li>অ্যাপের ফাইল GitHub Pages (GitHub, Inc.) থেকে লোড হয়। অন্য যেকোনো ওয়েবসাইটের মতো তাদের সার্ভার আপনার IP ঠিকানার মতো সাধারণ প্রযুক্তিগত তথ্য পায়; তা GitHub-এর নিজস্ব গোপনীয়তা নীতি অনুযায়ী পরিচালিত হয়।</li>
 <li>কুরআন তিলাওয়াত শুনলে অডিও ফাইল cdn.islamic.network (alquran.cloud) থেকে সরাসরি চালানো হয়; তাদের সার্ভারও একইভাবে সাধারণ প্রযুক্তিগত তথ্য পায়।</li>
 <li>দান: অ্যাপে শুধু একটি বিকাশ নম্বর দেখানো হয়। লেনদেন পুরোপুরি বিকাশ অ্যাপে হয়; অ্যাপটি কোনো পেমেন্ট তথ্য গ্রহণ বা সংরক্ষণ করে না।</li>
 </ul>
 
-<h2>৪. আপনার তথ্য মুছে ফেলা</h2>
+<h2>৫. আপনার তথ্য মুছে ফেলা</h2>
 <ul>
-<li>অ্যাপ আনইনস্টল করলে বা ব্রাউজার/অ্যাপের ডেটা মুছলে সব তথ্য মুছে যায়।</li>
+<li>অ্যাপ আনইনস্টল করলে বা ব্রাউজার/অ্যাপের ডেটা মুছলে এই ফোনের সব তথ্য মুছে যায়।</li>
+<li>অ্যাকাউন্ট থাকলে: সেটিংস › অ্যাকাউন্ট ও সিঙ্ক › "অ্যাকাউন্ট মুছে ফেলুন" চাপলে আপনার অ্যাকাউন্ট ও অনলাইনে রাখা সব হিসাব স্থায়ীভাবে মুছে যায়।</li>
 <li>"ব্যাকআপ কোড" শুধু আপনি নিজে কপি করলে তৈরি হয় এবং আপনার কাছেই থাকে।</li>
 </ul>
 
-<h2>৫. শিশুদের গোপনীয়তা</h2>
-<p>অ্যাপটি সব বয়সের জন্য উপযোগী এবং কারো কাছ থেকেই ব্যক্তিগত তথ্য সংগ্রহ করে না।</p>
+<h2>৬. শিশুদের গোপনীয়তা</h2>
+<p>অ্যাপটি সব বয়সের জন্য উপযোগী। অ্যাকাউন্ট ছাড়াই পুরো অ্যাপ ব্যবহার করা যায়; ১৩ বছরের কম বয়সীরা অভিভাবকের অনুমতি ছাড়া অ্যাকাউন্ট খুলবে না।</p>
 
-<h2>৬. দায়মুক্তি (Disclaimer)</h2>
+<h2>৭. দায়মুক্তি (Disclaimer)</h2>
 <ul>
 <li><b>নামাজের সময়:</b> করাচি পদ্ধতি (ফজর ও এশা ১৮°) ও হানাফি আসর অনুযায়ী গাণিতিকভাবে হিসাব করা ওয়াক্ত শুরুর সময়। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।</li>
 <li><b>নফল ও নিষিদ্ধ সময়:</b> ≈ চিহ্নিত সময়গুলো আনুমানিক।</li>
@@ -73,11 +83,11 @@ a{color:#0b8a86}
 <li><b>দোয়া, আযকার ও ৯৯ নাম:</b> প্রতিটির সাথে মূল হাদিসের সূত্র দেওয়া আছে। ভুল চোখে পড়লে জানালে সংশোধন করা হবে।</li>
 </ul>
 
-<h2>৭. নীতির পরিবর্তন</h2>
+<h2>৮. নীতির পরিবর্তন</h2>
 <p>নতুন ফিচার যোগ হলে এই নীতি হালনাগাদ হতে পারে; পরিবর্তনের তারিখ উপরে দেখানো থাকবে।</p>
 
 <h2>Summary in English</h2>
-<p class="en">Noor has no accounts, ads or analytics. All your data (counts, prayer and fasting records, bookmarks, settings and, if you allow it, your location) is stored only on your device and is never sent to the developer. Location is used on the device only, to calculate prayer times and the Qibla direction; you can decline and choose a city instead. App files are served by GitHub Pages and Quran audio by cdn.islamic.network, which receive standard technical data such as your IP address under their own policies. Donations happen entirely inside the bKash app. Prayer times, Hijri dates, Qibla and the ≈ times are calculations and may differ from your local mosque.</p>
+<p class="en">Noor has no ads or analytics, and an account is optional. Without signing in, all your data (counts, prayer and fasting records, bookmarks, settings and, if you allow it, your location) stays only on your device. If you sign in (email/password or Google, handled by Google Firebase Authentication), your email, name (Google sign-in) and app records — but never your location — are stored in Google Cloud Firestore (Mumbai, asia-south1) so they survive a change of phone. Each user can read and change only their own records; the data is not sold, shared or used for ads. You can delete your account and all online records in Settings › Account & sync. Location is used on the device only, to calculate prayer times and the Qibla direction; you can decline and choose a city instead. App files are served by GitHub Pages and Quran audio by cdn.islamic.network, which receive standard technical data such as your IP address under their own policies. Donations happen entirely inside the bKash app. Prayer times, Hijri dates, Qibla and the ≈ times are calculations and may differ from your local mosque.</p>
 </div>
 <p style="text-align:center"><a class="back" href="./">‹ অ্যাপে ফিরে যান</a></p>
 </main>
