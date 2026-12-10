@@ -375,6 +375,42 @@ html:root:not(#z) .qsel button,html:root:not(#z) .qrec{color:var(--ink)}
 .wqline em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--c);color:#fff;vertical-align:middle}
 .pg{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:6px;overflow:hidden}.pg i{display:block;height:100%;background:var(--c);border-radius:3px}
 .wqk{width:32px;height:32px;border-radius:50%;border:2px solid var(--c);background:#fff;color:#fff;font-weight:800;cursor:pointer;flex:none}.wqk[aria-pressed="true"]{background:var(--c)}
+.wqtop{--pc:#0b8a86}
+.hfb{display:block;margin-bottom:4px;padding:6px 10px;border-radius:12px;background:#ffe9e9;color:#a1232a;font-size:13.5px;font-weight:600}
+.wqhero{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.wqring{position:relative;width:min(290px,80vw);aspect-ratio:1}
+.wqring::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 45%,transparent),transparent 70%);animation:wqBreath 4s ease-in-out infinite}
+@keyframes wqBreath{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.06);opacity:.95}}
+.wqring svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
+.wqring .trk{fill:none;stroke:rgba(255,255,255,.45);stroke-width:16}
+.wqring .arc{fill:none;stroke:var(--pc);stroke-width:16;stroke-linecap:round;transform:rotate(-90deg);transform-origin:120px 120px;transition:stroke-dasharray 1s linear,stroke-dashoffset 1s linear,stroke .6s;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pc) 70%,transparent))}
+.wqring .dotg{transform-origin:120px 120px;transition:transform 1s linear}
+.wqring .dot{fill:#fff;stroke:var(--pc);stroke-width:5}
+.wqring .halo{fill:var(--pc);transform-origin:120px 16px;transform-box:view-box;animation:wqHalo 1.6s ease-out infinite}
+@keyframes wqHalo{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.wqc2{position:absolute;inset:15%;border-radius:50%;background:rgba(255,255,255,.93);color:#10303a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 0 0 4px color-mix(in srgb,var(--pc) 22%,#fff)}
+.wqc2 .ic{font-size:26px;line-height:1;animation:wqBob 3s ease-in-out infinite}@keyframes wqBob{50%{transform:translateY(-3px)}}
+.wqc2 b{font-size:22px;color:color-mix(in srgb,var(--pc) 75%,#10303a);line-height:1.15;padding:0 8px}
+.wqclk{display:flex;align-items:baseline;font:800 34px/1.1 "Hind Siliguri",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.5px;color:#10303a}
+.wqclk span{display:inline-block;min-width:.62em;text-align:center}.wqclk i{font-style:normal;opacity:.45;padding:0 1px;animation:wqBlink 1s steps(1) infinite}
+@keyframes wqBlink{50%{opacity:.15}}
+.wqclk span.ch{animation:wqFlip .45s cubic-bezier(.2,.8,.3,1)}@keyframes wqFlip{0%{transform:translateY(-55%);opacity:0}100%{transform:none;opacity:1}}
+.wqc2 .ll{font-size:12.5px;color:#5a7882;padding:0 10px;line-height:1.3}
+.wqc2 em{font-style:normal;font-size:12.5px;margin-top:4px;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--pc) 16%,#fff);color:color-mix(in srgb,var(--pc) 70%,#10303a);font-weight:600}
+.wqtop.urgent .wqclk{color:#d9363e;animation:wqPulse 1s ease-in-out infinite}@keyframes wqPulse{50%{transform:scale(1.05)}}
+.wqnote{margin:0;max-width:340px;text-align:center;font-size:13.5px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.75);color:#7a1c20}
+.wqnx{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.wqnx .h{font-size:12.5px;opacity:.8}
+.wqnx .c{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.82);color:#10303a;font-size:13px;border-left:4px solid var(--c)}
+.wqnx .c.fb{background:#fff0f0;color:#9b1c22}
+.wqtop[data-k="forbid"]{color:#fff;background:linear-gradient(160deg,#f06a6f,#c9364a 60%,#9e2a4a)}
+.wqtop[data-k="forbid"] .wqpin{background:rgba(255,255,255,.22)}
+.wqtop[data-k="morning"]{background:linear-gradient(160deg,#fff3c9,#ffd98a)}
+.wqline li.fb{padding-top:6px;padding-bottom:6px}.wqline li.fb .tx b{font-size:13.5px;color:#c0392b;font-weight:600}.wqline li.fb .tx span{font-size:12.5px;color:#c0392b;opacity:.85}
+.wqline li.fb .dot{width:12px;height:12px;margin-top:-6px;left:6px;border-radius:3px;transform:rotate(45deg)}
+.wqline li.fb.on{background:linear-gradient(90deg,#ffe3e3,#fff)}
+.wqline .pg{height:5px;border-radius:9px;background:rgba(0,0,0,.08);margin-top:6px;overflow:hidden}.wqline .pg i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){.wqring::before,.wqring .halo,.wqc2 .ic,.wqclk i,.wqclk span.ch,.wqtop.urgent .wqclk{animation:none}}
 .wqchips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wqchips button{flex:1;min-height:44px;border-radius:14px;font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#e9fbf3;color:#10303a}.wqchips button+button{background:#fff1f1}
 /* first launch */
 html.onbon,html.onbon body{overflow:hidden}
@@ -542,7 +578,12 @@ html:root:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(
   <section class="view" id="v-namaz" hidden>
     <div class="wqtop" id="wqTop">
       <div class="wqhd"><button class="wqpin" id="wqLocB" aria-label="অবস্থান বদলান">📍 <b id="wqLoc"></b></button><span id="wqDate"></span></div>
-      <div class="wqdial"><div id="wqDial"></div><div class="wqc"><span class="l">এখন</span><b id="wqNow"></b><strong id="wqLeft"></strong><span id="wqLeftL"></span><em id="wqEnd"></em></div></div>
+      <div class="wqhero" data-notr>
+        <div class="wqring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="trk" cx="120" cy="120" r="104"/><circle class="arc" id="wqArc" cx="120" cy="120" r="104" pathLength="1000"/><g id="wqDotG" class="dotg"><circle class="halo" cx="120" cy="16" r="11"/><circle class="dot" cx="120" cy="16" r="9"/></g></svg>
+          <div class="wqc2"><span class="ic" id="wqIco"></span><b id="wqNow"></b><div class="wqclk" id="wqClk"></div><span class="ll" id="wqLeftL"></span><em id="wqEnd"></em></div></div>
+        <p class="wqnote" id="wqNote" hidden></p>
+        <div class="wqnx" id="wqNx"></div>
+      </div>
     </div>
     <div class="wqtiles"><div class="wqt seh"><span class="i">🌙</span><span class="l">সেহরির শেষ</span><b id="wqSeh"></b><small id="wqSehL"></small></div><div class="wqt ift"><span class="i">🌇</span><span class="l">ইফতার</span><b id="wqIft"></b><small id="wqIftL"></small></div></div>
     <div class="panel wqpanel"><h2>আজকের ওয়াক্ত</h2><ul class="wqline" id="wqLine"></ul>
@@ -730,7 +771,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=23;
+const APPVER=24;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -956,33 +997,63 @@ function dialSvg(T,now){
   return `<svg viewBox="0 0 300 300" aria-hidden="true">${s}</svg>`;
 }
 function curKey(now,T){if(now<T.fajr||now>=T.isha)return'isha';if(now<T.sunrise)return'fajr';if(now<T.dhuhr)return'sunrise';if(now<T.asr)return'dhuhr';if(now<T.maghrib)return'asr';return'maghrib'}
-let nzT=null;
-function nzPeriod(now,T){
-  if(now<T.fajr){const y=new Date(now);y.setDate(y.getDate()-1);return ['isha',timesFor(y).isha,T.fajr]}
-  if(now<T.sunrise)return ['fajr',T.fajr,T.sunrise];
-  if(now<T.dhuhr)return ['morning',T.sunrise,T.dhuhr];
-  if(now<T.asr)return ['dhuhr',T.dhuhr,T.asr];
-  if(now<T.maghrib)return ['asr',T.asr,T.maghrib];
-  if(now<T.isha)return ['maghrib',T.maghrib,T.isha];
-  const t=new Date(now);t.setDate(t.getDate()+1);return ['isha',T.isha,timesFor(t).fajr];
+/* ---------- Namaz screen: live countdown + day plan with the three forbidden times kept separate ---------- */
+// Forbidden (makruh) windows, Hanafi / Ahl-e-Sunnat: sunrise until ~20 min after, Dahwa-e-Kubra until Dhuhr begins,
+// and ~20 min before sunset until sunset (Bahar-e-Shariat vol. 3, citing Fatawa Razviyah vol. 2 p. 193).
+const FBM=20;
+const NZN={fajr:['ফজর','Fajr'],dhuhr:['যোহর','Dhuhr'],asr:['আসর','Asr'],maghrib:['মাগরিব','Maghrib'],isha:['এশা','Isha'],
+  morning:['ইশরাক ও চাশত','Ishraq & Chasht'],'fb-rise':['নিষিদ্ধ সময় · সূর্যোদয়','Forbidden · sunrise'],
+  'fb-zawal':['নিষিদ্ধ সময় · দুপুর','Forbidden · midday (zawal)'],'fb-set':['নিষিদ্ধ সময় · সূর্যাস্ত','Forbidden · sunset']};
+const nzName=k=>L(...NZN[k]);
+const NZC={fajr:'#5b7fd6',morning:'#f5b94a',dhuhr:'#f2b632',asr:'#f0843c',maghrib:'#e0607e',isha:'#34478f',fb:'#e5484d'};
+const nzCol=k=>k.startsWith('fb')?NZC.fb:NZC[k];
+const NZI={fajr:'🌤',morning:'🌅',dhuhr:'☀️',asr:'🌥',maghrib:'🌇',isha:'🌙',fb:'⛔'};
+const nzIco=k=>k.startsWith('fb')?NZI.fb:NZI[k];
+function dayPlan(d){
+  const T=timesFor(d),add=(x,m)=>new Date(x.getTime()+m*6e4),dkb=new Date(T.fajr.getTime()+(T.maghrib-T.fajr)/2);
+  const t=new Date(d);t.setDate(t.getDate()+1);const nf=timesFor(t).fajr;
+  return {T,dkb,nf,list:[['fajr',T.fajr,T.sunrise],['fb-rise',T.sunrise,add(T.sunrise,FBM)],['morning',add(T.sunrise,FBM),dkb],['fb-zawal',dkb,T.dhuhr],
+    ['dhuhr',T.dhuhr,T.asr],['asr',T.asr,add(T.maghrib,-FBM)],['fb-set',add(T.maghrib,-FBM),T.maghrib],['maghrib',T.maghrib,T.isha],['isha',T.isha,nf]]};
+}
+function curPeriod(now){
+  const P=dayPlan(now);
+  if(now<P.T.fajr){const y=new Date(now);y.setDate(y.getDate()-1);return {k:'isha',from:timesFor(y).isha,to:P.T.fajr,i:-1,P,up:P.list.slice(0,2)}}
+  const i=P.list.findIndex(([,a,b])=>now>=a&&now<b),[k,from,to]=P.list[i];
+  let up=P.list.slice(i+1,i+3);if(up.length<2){const t=new Date(now);t.setDate(t.getDate()+1);up=up.concat(dayPlan(t).list).slice(0,2)}
+  return {k,from,to,i,P,up};
 }
 const NZICO={fajr:'🌤',dhuhr:'☀️',asr:'🌥',maghrib:'🌇',isha:'🌙'};
 const POSS={fajr:'ফজরের',dhuhr:'যোহরের',asr:'আসরের',maghrib:'মাগরিবের',isha:'এশার'};
-const durTxt=ms=>{const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h?bn(h)+' ঘ ':'')+bn(m)+' মি'};
+const pad2=n=>String(n).padStart(2,'0');
+let nzT=null,nzPrev='';
 function renderNz(now,T){
-  const [k,from,to]=nzPeriod(now,T),dn=nmDay(today()),tom=new Date(now);tom.setDate(tom.getDate()+1);const T2=timesFor(tom);
+  const dn=nmDay(today()),tom=new Date(now);tom.setDate(tom.getDate()+1);const T2=timesFor(tom);
+  let C=curPeriod(now);
   $('wqLoc').textContent=S.loc.name;
   $('wqDate').textContent=now.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+' · '+hijStr(now).replace(' হিজরি','')+' · '+bangDate(now);
-  $('wqTop').dataset.k=k;
-  const rows=[['fajr',T.fajr,T.sunrise],['sunrise',T.sunrise,null],['dhuhr',T.dhuhr,T.asr],['asr',T.asr,T.maghrib],['maghrib',T.maghrib,T.isha],['isha',T.isha,T2.fajr]];
-  $('wqLine').innerHTML=rows.map(([p,a,b])=>{const f=FARD.includes(p),on=p===k||(p==='sunrise'&&k==='morning');
-    return `<li class="${on?'on':''}${f?'':' mk'}" style="--c:${WQC[p]}"><i class="dot"></i><div class="tx"><b>${nm(p)}${on&&f?' <em>এখন</em>':''}</b><span>${b?hm(a)+' – '+hm(b):hm(a)+' · যোহর পর্যন্ত নফলের সময়'}</span>${on&&f?'<div class="pg"><i id="wqPg"></i></div>':''}</div>${f?`<button class="wqk" data-p="${p}" aria-pressed="${!!dn[p]}" aria-label="${nm(p)} পড়েছি">${dn[p]?'✓':''}</button>`:''}</li>`}).join('');
-  const tick=()=>{const n=new Date();if(n>=to){renderNamaz();return}
-    $('wqDial').innerHTML=dialSvg(T,n);
-    $('wqNow').textContent=k==='morning'?'সূর্যোদয়ের পর':nm(k);
-    $('wqLeft').textContent=durTxt(to-n);$('wqLeftL').textContent=k==='morning'?'যোহর শুরু হতে বাকি':POSS[k]+' সময় বাকি';
-    $('wqEnd').textContent=(k==='morning'?'যোহর ':'শেষ ')+hm(to);
-    const pg=$('wqPg');if(pg)pg.style.width=Math.max(0,Math.min(100,(n-from)/(to-from)*100))+'%';
+  const fb=C.k.startsWith('fb');
+  $('wqTop').dataset.k=fb?'forbid':C.k;$('wqTop').style.setProperty('--pc',nzCol(C.k));
+  // today's list — the forbidden windows are their own rows
+  $('wqLine').innerHTML=C.P.list.map(([p,a,b],j)=>{const f=FARD.includes(p),isfb=p.startsWith('fb'),on=j===C.i;
+    return `<li class="${on?'on':''}${f?'':isfb?' fb':' mk'}" style="--c:${nzCol(p)}"><i class="dot"></i><div class="tx" data-notr><b>${isfb?'⛔ ':''}${nzName(p)}${on?' <em>'+L('এখন','now')+'</em>':''}</b><span>${hm(a)} – ${hm(b)}${p==='morning'?L(' · নফলের সময়',' · nafl time'):''}</span>${on?'<div class="pg"><i id="wqPg"></i></div>':''}</div>${f?`<button class="wqk" data-p="${p}" aria-pressed="${!!dn[p]}" aria-label="${nzName(p)} ${L('পড়েছি','prayed')}">${dn[p]?'✓':''}</button>`:''}</li>`}).join('');
+  // hero texts that stay the same for this period
+  $('wqIco').textContent=nzIco(C.k);
+  $('wqNow').textContent=fb?L('নিষিদ্ধ সময়','Forbidden time'):nzName(C.k);
+  $('wqLeftL').textContent=fb?L('এখন কোনো নামাজ শুরু করবেন না','Don’t start any salah now'):C.k==='morning'?L('নফলের সময় বাকি','left for nafl'):L(`${POSS[C.k]} সময় বাকি`,`left for ${NZN[C.k][1]}`);
+  $('wqEnd').textContent=C.k==='morning'?L('নিষিদ্ধ সময় শুরু ','forbidden from ')+hm(C.to):L('শেষ ','ends ')+hm(C.to);
+  $('wqNote').textContent=C.k==='fb-set'?L('আজকের আসর না পড়ে থাকলে এখনও পড়ে নিন — শুধু এটুকুর অনুমতি আছে','If today’s Asr is not yet prayed, pray it now — only that is allowed'):'';
+  $('wqNote').hidden=C.k!=='fb-set';
+  $('wqNx').innerHTML=`<span class="h">${L('এরপর','Up next')}</span>`+C.up.map(([p,a])=>`<span class="c${p.startsWith('fb')?' fb':''}" style="--c:${nzCol(p)}">${nzIco(p)} ${p.startsWith('fb')?L('নিষিদ্ধ','Forbidden'):nzName(p)} <b>${hm(a)}</b></span>`).join('');
+  nzPrev='';
+  const tick=()=>{const n=new Date();if(n>=C.to){renderNamaz();return}
+    const tot=C.to-C.from,el=Math.max(0,Math.min(1,(n-C.from)/tot)),s=Math.max(0,Math.ceil((C.to-n)/1000));
+    // ring drains as the time passes; dot sits at the leading edge
+    const arc=$('wqArc');arc.style.strokeDasharray=`${(1-el)*1000} 1000`;arc.style.strokeDashoffset=-el*1000;
+    $('wqDotG').style.transform=`rotate(${el*360}deg)`;
+    const str=pad2(Math.floor(s/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60);
+    $('wqClk').innerHTML=[...str].map((ch,j)=>ch===':'?'<i>:</i>':`<span class="${nzPrev&&nzPrev[j]!==ch?'ch':''}">${bn(ch)}</span>`).join('');nzPrev=str;
+    $('wqTop').classList.toggle('urgent',!fb&&C.k!=='morning'&&s<=15*60);
+    const pg=$('wqPg');if(pg)pg.style.width=(el*100)+'%';
     const sf=n<T.fajr?T.fajr:T2.fajr,ift=n<T.maghrib?T.maghrib:T2.maghrib;
     $('wqSeh').textContent=hm(sf);$('wqSehL').textContent='আর '+durTxt(sf-n);
     $('wqIft').textContent=hm(ift);$('wqIftL').textContent=(n<T.maghrib?'আজ · আর ':'আগামীকাল · আর ')+durTxt(ift-n);
@@ -990,23 +1061,24 @@ function renderNz(now,T){
   tick();clearInterval(nzT);nzT=setInterval(()=>{if($('v-namaz').hidden){clearInterval(nzT);return}tick()},1000);
   $('wqNafl').onclick=()=>naflSheet(T,T2);$('wqForb').onclick=()=>forbSheet(T);
 }
+const durTxt=ms=>{const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h?bn(h)+' ঘ ':'')+bn(m)+' মি'};
 function naflSheet(T,T2){
-  const night=T2.fajr-T.maghrib,last3=new Date(T.maghrib.getTime()+night*2/3),add=(d,m)=>new Date(d.getTime()+m*6e4);
+  const P=dayPlan(new Date()),night=T2.fajr-T.maghrib,last3=new Date(T.maghrib.getTime()+night*2/3),add=(d,m)=>new Date(d.getTime()+m*6e4);
   const row=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
   openSheet(L('নফল নামাজ','Nafl prayers'),`<div class="nzlist" data-notr>
-  ${row(L('ইশরাক','Ishraq'),L(`সূর্যোদয় ${hm(T.sunrise)}-এর প্রায় ১৫–২০ মিনিট পর থেকে (≈ ${hm(add(T.sunrise,20))})`,`From about 15–20 minutes after sunrise at ${hm(T.sunrise)} (≈ ${hm(add(T.sunrise,20))})`))}
-  ${row(L('চাশত (দুহা)','Chasht (Duha)'),L(`বেলা কিছুটা ওপরে ওঠার পর থেকে যাওয়ালের আগ পর্যন্ত (≈ ${hm(add(T.sunrise,20))} – ${hm(add(T.dhuhr,-10))})`,`Once the sun has risen a little, until before zawal (≈ ${hm(add(T.sunrise,20))} – ${hm(add(T.dhuhr,-10))})`))}
+  ${row(L('ইশরাক','Ishraq'),L(`সূর্যোদয়ের ২০ মিনিট পর থেকে (${hm(add(T.sunrise,FBM))})`,`From 20 minutes after sunrise (${hm(add(T.sunrise,FBM))})`))}
+  ${row(L('চাশত (দুহা)','Chasht (Duha)'),L(`বেলা কিছুটা ওপরে ওঠার পর থেকে যাওয়ালের নিষিদ্ধ সময়ের আগ পর্যন্ত (${hm(add(T.sunrise,FBM))} – ${hm(P.dkb)})`,`Once the sun has risen a little, until the midday forbidden time (${hm(add(T.sunrise,FBM))} – ${hm(P.dkb)})`))}
   ${row(L('আওয়াবীন','Awwabin'),L(`মাগরিবের ফরজ ও সুন্নাতের পর (মাগরিব শুরু ${hm(T.maghrib)})`,`After the fard and sunnah of Maghrib (Maghrib begins ${hm(T.maghrib)})`))}
   ${row(L('তাহাজ্জুদ','Tahajjud'),L(`এশার পর থেকে সুবহে সাদিকের আগ পর্যন্ত; রাতের শেষ তৃতীয়াংশ উত্তম (≈ ${hm(last3)} – ${hm(T2.fajr)})`,`After Isha until true dawn; the last third of the night is best (≈ ${hm(last3)} – ${hm(T2.fajr)})`))}</div>
-  <p class="sub" style="font-size:12.5px" data-notr>${L('≈ চিহ্নিত সময়গুলো আনুমানিক হিসাব। নিশ্চিত হতে স্থানীয় আলেম বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।','Times marked ≈ are estimates. To be sure, check with a local scholar or the Islamic Foundation timetable.')}</p>`);
+  <p class="sub" style="font-size:12.5px" data-notr>${L('সময়গুলো হিসাব করা; নিশ্চিত হতে স্থানীয় আলেম বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।','These are calculated times; to be sure, check with a local scholar or the Islamic Foundation timetable.')}</p>`);
 }
 function forbSheet(T){
-  const add=(d,m)=>new Date(d.getTime()+m*6e4),row=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
+  const P=dayPlan(new Date()),add=(d,m)=>new Date(d.getTime()+m*6e4),row=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
   openSheet(L('নিষিদ্ধ সময়','Forbidden times'),`<div class="nzlist fb" data-notr>
-  ${row(L('সূর্যোদয়ের সময়','At sunrise'),L(`${hm(T.sunrise)} থেকে সূর্য কিছুটা ওপরে ওঠা পর্যন্ত (≈ ${hm(add(T.sunrise,15))})`,`From ${hm(T.sunrise)} until the sun has risen a little (≈ ${hm(add(T.sunrise,15))})`))}
-  ${row(L('ঠিক দুপুর (যাওয়াল)','Midday (zawal)'),L(`সূর্য ঠিক মাথার ওপর থাকার সময় — যোহরের ওয়াক্ত শুরু ${hm(T.dhuhr)}-এর ঠিক আগে`,`When the sun is directly overhead — just before Dhuhr begins at ${hm(T.dhuhr)}`))}
-  ${row(L('সূর্যাস্তের সময়','At sunset'),L(`সূর্য হলুদ হয়ে অস্ত যাওয়া পর্যন্ত (≈ ${hm(add(T.maghrib,-15))} – ${hm(T.maghrib)})`,`From when the sun turns yellow until it sets (≈ ${hm(add(T.maghrib,-15))} – ${hm(T.maghrib)})`))}</div>
-  <p class="sub" style="font-size:12.5px" data-notr>${L('এই তিন সময়ে নামাজ পড়তে নিষেধ — সহিহ মুসলিম ৮৩১ (উকবা ইবনে আমির রা.)। ≈ চিহ্নিত সময়গুলো আনুমানিক; স্থানীয় আলেম বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নিন।','Praying at these three times is forbidden — Sahih Muslim 831 (Uqbah ibn Amir ra.). Times marked ≈ are estimates; check with a local scholar or the Islamic Foundation timetable.')}</p>`);
+  ${row(L('সূর্যোদয়ের সময়','At sunrise'),L(`${hm(T.sunrise)} – ${hm(add(T.sunrise,FBM))} (সূর্যোদয় থেকে প্রায় ২০ মিনিট)`,`${hm(T.sunrise)} – ${hm(add(T.sunrise,FBM))} (sunrise until about 20 minutes after)`))}
+  ${row(L('দুপুর (যাওয়াল)','Midday (zawal)'),L(`${hm(P.dkb)} – ${hm(T.dhuhr)} (দাহওয়ায়ে কুবরা থেকে যোহর শুরু পর্যন্ত)`,`${hm(P.dkb)} – ${hm(T.dhuhr)} (from Dahwa-e-Kubra until Dhuhr begins)`))}
+  ${row(L('সূর্যাস্তের সময়','At sunset'),L(`${hm(add(T.maghrib,-FBM))} – ${hm(T.maghrib)} (সূর্যাস্তের প্রায় ২০ মিনিট আগে থেকে)`,`${hm(add(T.maghrib,-FBM))} – ${hm(T.maghrib)} (from about 20 minutes before sunset)`))}</div>
+  <p class="sub" style="font-size:12.5px" data-notr>${L('এই তিন সময়ে নামাজ পড়তে নিষেধ — সহিহ মুসলিম ৮৩১। ২০ মিনিটের হিসাব: বাহারে শরীয়ত, খণ্ড ৩ (ফতোয়ায়ে রজভিয়া, খণ্ড ২, পৃ. ১৯৩ থেকে)। দাহওয়ায়ে কুবরা = সুবহে সাদিক ও সূর্যাস্তের ঠিক মাঝামাঝি। শুধু আজকের আসর না পড়ে থাকলে সূর্যাস্তের আগে পড়ে নেওয়া যায়।','Praying at these three times is forbidden — Sahih Muslim 831. The 20-minute rule: Bahar-e-Shariat vol. 3 (from Fatawa Razviyah vol. 2 p. 193). Dahwa-e-Kubra = exactly halfway between true dawn and sunset. Only today’s Asr, if not yet prayed, may still be prayed before sunset.')}</p>`);
 }
 $('wqLine').addEventListener('click',e=>{const b=e.target.closest('.wqk');if(!b)return;const p=b.dataset.p,was=!!nmDay(today())[p];toggleNm(today(),p);if(!was){buzz(30);if(FARD.every(x=>nmDay(today())[x]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
 $('wqLocB').addEventListener('click',()=>$('locPanel').scrollIntoView({behavior:'smooth',block:'start'}));
@@ -1237,7 +1309,7 @@ function renderHome(){
   let cur=null;if(isToday){for(const p of FARD)if(T[p]<=now)cur=p;if(cur==='fajr'&&now>=T.sunrise)cur=null}
   $('hmPray').innerHTML=PN.map(([p,n])=>{const f=FARD.includes(p);return `<li class="${p===cur?'now':''}"><span class="pi">${PICO[p]}</span><span class="pn">${n}${p===cur?' <em>এখন</em>':''}</span><span class="pt">${hm(T[p])}</span>${f&&!future?`<button class="pk" data-p="${p}" aria-pressed="${!!done[p]}" aria-label="${n} পড়েছি">${done[p]?'✓':''}</button>`:'<span class="pk ph"></span>'}</li>`}).join('');
   const nx=()=>{const n=new Date(),T0=timesFor(n);let nx=FARD.map(p=>[p,T0[p]]).find(x=>x[1]>n);if(!nx){const t=new Date(n);t.setDate(t.getDate()+1);nx=['fajr',timesFor(t).fajr]}const s=Math.max(0,Math.floor((nx[1]-n)/1000));
-    $('hmNext2').innerHTML='পরবর্তী ওয়াক্ত: <b>'+nm(nx[0])+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
+    const C=curPeriod(n);$('hmNext2').innerHTML=(C.k.startsWith('fb')?'<span class="hfb" data-notr>⛔ '+L('এখন নিষিদ্ধ সময় — ','Forbidden time now — until ')+hm(C.to)+L(' পর্যন্ত নামাজ শুরু করবেন না','; don’t start a salah')+'</span>':'')+'পরবর্তী ওয়াক্ত: <b>'+nm(nx[0])+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
   nx();clearInterval(hmTick);hmTick=setInterval(()=>{if($('v-home').hidden){clearInterval(hmTick);return}nx()},1000);
   $('hmGrid').innerHTML=GRID.map(([k,i,n])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('');
   dailyAyah();
