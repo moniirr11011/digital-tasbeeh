@@ -846,6 +846,19 @@ html:root:not(#z) .azcats button{padding:20px 18px 20px 20px;border:0;border-rad
 .sjt{font-size:14px;line-height:1.6;opacity:.92;margin:0 0 12px}.sjb{width:100%;height:46px;border:0;border-radius:14px;background:#fff;color:#3a2aa6;font:inherit;font-weight:800;cursor:pointer}
 .str[hidden]{display:none!important}
 
+/* hajj / halal / topics */
+.hj4 button{font-size:13.5px}
+.hjnote{margin:4px 0 12px;padding:12px 14px;border-radius:16px;background:#eef6ff;font-size:14px;line-height:1.6}
+.hjl{list-style:none;margin:0;padding:0;display:grid;gap:12px}.hjl li{display:flex;gap:12px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--sh)}
+.hjl .pic{font-size:36px;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#f2f7fa}
+.hjl b{font-size:16px}.hjl p{margin:4px 0;font-size:14.5px;line-height:1.65}.hjl small{color:var(--mute);font-size:12.5px;line-height:1.5}
+.ar2{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:right;font-size:21px;line-height:2;margin:6px 0!important}
+.hlq{width:100%;height:44px;margin:0 0 12px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;box-sizing:border-box}
+.hll{display:grid;gap:10px}.hli{padding:14px;border-radius:18px;background:#fff;box-shadow:var(--sh)}.hlh{display:flex;justify-content:space-between;align-items:center}.hlh b{font-size:16px}
+.hli .st{padding:2px 10px;border-radius:7px;font-size:12px;font-weight:800}.st.h{background:#e0f4ee;color:#0d7a55}.st.m{background:#fff1d6;color:#9a6400}.st.x{background:#ffe3e1;color:#b3261e}
+.hli p{margin:6px 0 2px;font-weight:700}.hli small{color:var(--mute);font-size:13px}
+.tph{margin:12px 2px 4px;font-size:22px}.tpa{margin-bottom:12px;padding:14px;border-radius:18px;background:#fff;box-shadow:var(--sh);font-size:15px;line-height:1.65}.tpa p{margin:6px 0 0}
+
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
 [data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
@@ -1279,6 +1292,15 @@ html:root[data-theme=dark]:not(#z) .azcats button{background:#181818}
 [data-theme=dark] .sjic{background:rgba(24,24,24,0.18)}
 [data-theme=dark] .sjq{background:rgba(24,24,24,0.12)}
 [data-theme=dark] .sjb{background:#181818;color:#9488e1}
+[data-theme=dark] .hjnote{background:#101b27}
+[data-theme=dark] .hjl li{background:#181818}
+[data-theme=dark] .hjl .pic{background:#161d21}
+[data-theme=dark] .hlq{background:#181818}
+[data-theme=dark] .hli{background:#181818}
+[data-theme=dark] .st.h{background:#1a2723;color:#50ecb7}
+[data-theme=dark] .st.m{background:#2d2413;color:#ffbb3d}
+[data-theme=dark] .st.x{background:#2a1311;color:#ea8680}
+[data-theme=dark] .tpa{background:#181818}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -1474,6 +1496,18 @@ html:root[data-theme=dark]:not(#z) .azcats button{background:#181818}
     <div class="qbar"><button class="ib bk" data-bkto>‹ ফিরে যান</button><span class="t">সংরক্ষিত</span><span style="width:44px"></span></div>
     <div id="svBody" data-notr></div>
   </section>
+  <section class="view" id="v-hajj" hidden>
+    <div class="qbar"><button class="ib bk" data-bkto>‹ ফিরে যান</button><span class="t">হজ, উমরা ও ঈদ</span><span style="width:44px"></span></div>
+    <div id="hjBody" data-notr></div>
+  </section>
+  <section class="view" id="v-halal" hidden>
+    <div class="qbar"><button class="ib bk" data-bkto>‹ ফিরে যান</button><span class="t">হালাল খাবার (ই-কোড)</span><span style="width:44px"></span></div>
+    <div id="hlBody" data-notr></div>
+  </section>
+  <section class="view" id="v-topics" hidden>
+    <div class="qbar"><button class="ib bk" data-bkto>‹ ফিরে যান</button><span class="t">কুরআন ও সুন্নাহ — বিষয়ভিত্তিক</span><span style="width:44px"></span></div>
+    <div id="tpBody" data-notr></div>
+  </section>
   <section class="view" id="v-names" hidden>
     <div class="qbar"><button class="ib" id="nmBack">‹ ফিরে যান</button><span class="t">আল্লাহর ৯৯ নাম</span><span style="width:44px"></span></div>
     <div class="panel nmintro"><div class="ar">إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا</div><p>“আল্লাহর নিরানব্বইটি নাম আছে — যে এগুলো গণনা (মুখস্থ) করবে, সে জান্নাতে প্রবেশ করবে।” — সহিহ বুখারি ২৭৩৬, সহিহ মুসলিম ২৬৭৭</p><p class="sub">নামের তালিকা ও আরবি: জামে তিরমিযী ৩৫০৭ (আবু হুরায়রা রা.)-এর মূল পাঠ থেকে হুবহু; ইংরেজি অর্থ: একই হাদিসের ইংরেজি অনুবাদ থেকে। ইমাম তিরমিযী এই বর্ণনাটিকে “গরীব” বলেছেন।</p></div>
@@ -1649,7 +1683,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=37;
+const APPVER=38;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1826,7 +1860,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua','salah','hadith','wudu','waqf','deen','saved'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={wudu:'home',waqf:'home',deen:'home',saved:'home',hadith:'home',azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',salah:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();if(v==='salah')renderSalah();if(v==='hadith')openHadith();if(v==='wudu')renderWudu();if(v==='waqf')renderWaqf();if(v==='deen')renderDeen();if(v==='saved')renderSaved();window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua','salah','hadith','wudu','waqf','deen','saved','hajj','halal','topics'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={hajj:'home',halal:'home',topics:'home',wudu:'home',waqf:'home',deen:'home',saved:'home',hadith:'home',azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',salah:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();if(v==='salah')renderSalah();if(v==='hadith')openHadith();if(v==='wudu')renderWudu();if(v==='waqf')renderWaqf();if(v==='deen')renderDeen();if(v==='saved')renderSaved();if(v==='hajj')renderHajj();if(v==='halal')renderHalal();if(v==='topics'){tpI=-1;renderTopics()}window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -3025,9 +3059,9 @@ function renderWaqf(){$('wqfBody').innerHTML=`<p class="hdsub">${L('কুরআ
   <div class="wqlist">${WAQF.map(([a,b,e,db,de,k])=>`<div class="wq ${k}"><span class="sg">${a}</span><span class="tx"><b>${L(b,e)}</b><small>${L(db,de)}</small></span></div>`).join('')}</div>
   <p class="qnote">${L('সূত্র: দক্ষিণ এশিয়ার মুসহাফের শেষে ছাপা “রুমূযুল আওকাফ” (থামার চিহ্নের তালিকা)। আরব দেশের মুসহাফে চিহ্ন কিছুটা আলাদা হতে পারে।','Source: the “Rumuz al-Awqaf” table printed at the end of South Asian mushafs. Mushafs printed in Arab countries can use slightly different signs.')}</p>`}
 /* Deen hub */
-const DEEN=[['ilm','জ্ঞান ও কুরআন','Knowledge & Quran',[['quran','📖','আল কুরআন','Al-Quran','১১৪ সূরা, অনুবাদ ও তাফসির','114 surahs, translation & tafsir'],['hadith','📚','হাদিস ও সুন্নাহ','Hadith & Sunnah','৬টি হাদিস গ্রন্থ','The six books'],['names','✨','আল্লাহর ৯৯ নাম','99 Names of Allah','অর্থসহ','With meanings'],['waqf','🛑','থামার নিয়ম','Stopping rules','কুরআনের ওয়াকফ চিহ্ন','Quran waqf signs']]],
- ['ibadah','ইবাদত ও আমল','Worship & practice',[['wudu','💧','ওযু শিক্ষা','Wudu guide','ধাপে ধাপে, ছবিসহ','Step by step'],['salah','🧎','নামাজ শিক্ষা','Learn to pray','নিয়ত ও রাকাত','Niyyah & rak’ah'],['azkar','🤲','দোয়া ও আযকার','Dua & azkar','হিসনুল মুসলিম','Hisnul Muslim'],['durood','💚','দরুদ শরীফ','Durood Sharif','গণনাসহ','With counter'],['tasbih','📿','তাসবিহ','Tasbih','ডিজিটাল গণনা','Digital counter'],['qaza','📋','কাযা নামাজ','Qaza prayers','হিসাব রাখুন','Keep track'],['jumua','🕌','জুমা','Jumu’ah','সুন্নাত চেকলিস্ট','Sunnah checklist'],['hashr','🌅','সূরা হাশর','Surah al-Hashr','শেষ ৩ আয়াত','Last 3 ayahs']]],
- ['tools','দৈনন্দিন টুল ও ক্যালকুলেটর','Daily tools & calculators',[['namaz','🕰','নামাজের সময়','Prayer times','আজকের ওয়াক্ত','Today’s times'],['qibla','🕋','কিবলা','Qibla','দিক নির্ণয়','Direction'],['cal','🗓','হিজরি ক্যালেন্ডার','Hijri calendar','দিবস ও রোজা','Days & fasting'],['zakat','🧮','যাকাত ক্যালকুলেটর','Zakat calculator','সোনা, রুপা ও সম্পদ','Gold, silver & wealth'],['khatam','📗','খতম পরিকল্পনা','Khatam planner','দৈনিক পড়ার লক্ষ্য','Daily reading goal']]],
+const DEEN=[['ilm','জ্ঞান ও কুরআন','Knowledge & Quran',[['quran','📖','আল কুরআন','Al-Quran','১১৪ সূরা, অনুবাদ ও তাফসির','114 surahs, translation & tafsir'],['hadith','📚','হাদিস ও সুন্নাহ','Hadith & Sunnah','৬টি হাদিস গ্রন্থ','The six books'],['names','✨','আল্লাহর ৯৯ নাম','99 Names of Allah','অর্থসহ','With meanings'],['waqf','🛑','থামার নিয়ম','Stopping rules','কুরআনের ওয়াকফ চিহ্ন','Quran waqf signs'],['topics','🗂','বিষয়ভিত্তিক গাইড','Topic guide','কুরআন ও সুন্নাহ','Quran & Sunnah']]],
+ ['ibadah','ইবাদত ও আমল','Worship & practice',[['wudu','💧','ওযু শিক্ষা','Wudu guide','ধাপে ধাপে, ছবিসহ','Step by step'],['salah','🧎','নামাজ শিক্ষা','Learn to pray','নিয়ত ও রাকাত','Niyyah & rak’ah'],['azkar','🤲','দোয়া ও আযকার','Dua & azkar','হিসনুল মুসলিম','Hisnul Muslim'],['durood','💚','দরুদ শরীফ','Durood Sharif','গণনাসহ','With counter'],['tasbih','📿','তাসবিহ','Tasbih','ডিজিটাল গণনা','Digital counter'],['qaza','📋','কাযা নামাজ','Qaza prayers','হিসাব রাখুন','Keep track'],['jumua','🕌','জুমা','Jumu’ah','সুন্নাত চেকলিস্ট','Sunnah checklist'],['hashr','🌅','সূরা হাশর','Surah al-Hashr','শেষ ৩ আয়াত','Last 3 ayahs'],['hajj','🕋','হজ, উমরা ও ঈদ','Hajj, Umrah & Eid','কুরবানিসহ','With Qurbani']]],
+ ['tools','দৈনন্দিন টুল ও ক্যালকুলেটর','Daily tools & calculators',[['namaz','🕰','নামাজের সময়','Prayer times','আজকের ওয়াক্ত','Today’s times'],['qibla','🧭','কিবলা','Qibla','দিক নির্ণয়','Direction'],['cal','🗓','হিজরি ক্যালেন্ডার','Hijri calendar','দিবস ও রোজা','Days & fasting'],['zakat','🧮','যাকাত ক্যালকুলেটর','Zakat calculator','সোনা, রুপা ও সম্পদ','Gold, silver & wealth'],['khatam','📗','খতম পরিকল্পনা','Khatam planner','দৈনিক পড়ার লক্ষ্য','Daily reading goal'],['halal','🍲','হালাল খাবার','Halal food','ই-কোড চেক','E-code checker']]],
  ['mine','আমার লাইব্রেরি','My library',[['saved','🔖','সংরক্ষিত','Saved items','আয়াত, হাদিস ও দোয়া','Ayahs, hadith & duas']]]];
 function renderDeen(){$('deBody').innerHTML=DEEN.map(([k,b,e,T])=>`<h3 class="deh">${L(b,e)}</h3><div class="degrid">${T.map(([g,i,nb,ne,sb,se])=>`<button data-dg="${g}"><b>${L(nb,ne)}</b><small>${L(sb,se)}</small><span class="pic">${i}</span></button>`).join('')}</div>`).join('');
   $('deBody').querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>deenGo(b.dataset.dg))}
@@ -3048,6 +3082,102 @@ async function renderSaved(){const B=$('svBody');const q=(S.qbm||[]),h=Object.ke
   B.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const [c,j]=b.dataset.ad.split('.').map(Number);azCat=c;azCh=AZ[c].ch.length>1?j:-1;show('azkar')});
   B.querySelectorAll('[data-hd]').forEach(b=>b.onclick=async()=>{const [bk,n]=b.dataset.hd.split(':');hdBook=bk;show('hadith');await hdIndex();const I=HDI[bk];const num=parseFloat(n);
     for(let i=0;i<I.s.length;i++){const x=I.s[i];if(num<x[2]||num>x[3])continue;for(let p=0;p*40<x[4];p++){const R=await getJSON(`hd/${bk}/${x[0]}_${p}.json`);if(R.some(r=>r[0]===num)){hdSec=i;hdPage=p+1;hdRows=R;await renderHdSec(num);return}}}})}
+
+
+/* ---------- Batch 3: Hajj, Umrah, Eid & Qurbani guide (Hanafi) ----------
+   Hadith numbers verified in the app's hadith data. Hanafi rulings: Mukhtasar al-Quduri (Kitab al-Hajj, Bab Salat al-Idayn, Kitab al-Udhiyah). */
+const HJ={
+ umrah:{bn:'উমরা',en:'Umrah',steps:[
+  ['🧥','ইহরাম বাঁধা','Enter ihram','মীকাতের আগে গোসল করুন; পুরুষ দুটি সেলাইবিহীন সাদা কাপড় পরুন। দুই রাকাত নামাজ পড়ে উমরার নিয়ত করুন এবং তালবিয়া পড়ুন।','Before the miqat, take a bath; men wear two unstitched white sheets. Pray two rak’ah, make the intention for Umrah and recite the talbiyah.','لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ','সহিহ বুখারি ১৫৪৯ (তালবিয়া); মুখতাসারুল কুদূরী','Sahih al-Bukhari 1549 (talbiyah); Mukhtasar al-Quduri'],
+  ['🕋','তাওয়াফ (৭ চক্কর)','Tawaf (7 rounds)','হাজরে আসওয়াদ থেকে শুরু করে কাবাকে বাম পাশে রেখে সাত চক্কর দিন। পুরুষদের জন্য প্রথম তিন চক্করে রমল (ছোট কদমে দ্রুত হাঁটা) সুন্নাত।','Starting at the Black Stone, walk seven rounds with the Ka‘bah on your left. For men, raml (brisk short steps) in the first three rounds is sunnah.','','সহিহ মুসলিম ১২১৮ (জাবির রাঃ-এর হাদিস)','Sahih Muslim 1218 (the hadith of Jabir)'],
+  ['🧎','মাকামে ইবরাহিমে দুই রাকাত','Two rak’ah at Maqam Ibrahim','তাওয়াফ শেষে মাকামে ইবরাহিমের পেছনে (ভিড় হলে মসজিদের যেকোনো স্থানে) দুই রাকাত নামাজ পড়ুন।','After tawaf, pray two rak’ah behind Maqam Ibrahim (anywhere in the mosque if crowded).','','সূরা বাকারা ২:১২৫; সহিহ মুসলিম ১২১৮','Surah al-Baqarah 2:125; Sahih Muslim 1218'],
+  ['💧','যমযমের পানি পান','Drink Zamzam','যমযমের পানি পান করুন ও দোয়া করুন।','Drink Zamzam water and make dua.','','সহিহ মুসলিম ১২১৮','Sahih Muslim 1218'],
+  ['⛰','সাফা-মারওয়ায় সাঈ (৭ বার)','Sa‘i between Safa and Marwah (7 times)','সাফা থেকে শুরু করে মারওয়ায় শেষ — মোট সাতবার যাতায়াত। সবুজ বাতির মাঝে পুরুষরা একটু দৌড়ে চলবেন।','Start at Safa and finish at Marwah — seven lengths in all. Between the green lights men walk a little faster.','','সূরা বাকারা ২:১৫৮; সহিহ মুসলিম ১২১৮','Surah al-Baqarah 2:158; Sahih Muslim 1218'],
+  ['💈','মাথা মুণ্ডানো বা চুল ছোট করা','Shave or shorten the hair','পুরুষদের মাথা মুণ্ডানো উত্তম, ছোট করাও জায়েয। নারীরা চুলের আগা থেকে আঙুলের এক কর পরিমাণ কাটবেন। এর মাধ্যমে উমরা শেষ ও ইহরাম খোলা।','For men shaving is better, shortening is allowed. Women cut a fingertip’s length from the ends. This completes the Umrah and ends ihram.','','সূরা ফাতহ ৪৮:২৭; মুখতাসারুল কুদূরী','Surah al-Fath 48:27; Mukhtasar al-Quduri']]},
+ hajj:{bn:'হজ',en:'Hajj',note:['হানাফি মাযহাবে হজের ফরজ ৩টি: ইহরাম, আরাফায় অবস্থান ও তাওয়াফে যিয়ারত। মুযদালিফায় অবস্থান, সাঈ, কংকর নিক্ষেপ, মাথা মুণ্ডানো ও বিদায়ী তাওয়াফ ওয়াজিব। (মুখতাসারুল কুদূরী)','In the Hanafi school Hajj has 3 fard parts: ihram, standing at Arafah and Tawaf az-Ziyarah. Staying at Muzdalifah, sa‘i, stoning, shaving and the farewell tawaf are wajib. (Mukhtasar al-Quduri)'],steps:[
+  ['⛺','৮ যিলহজ — মিনা','8 Dhul-Hijjah — Mina','হজের ইহরাম বেঁধে মিনায় যান; সেখানে যোহর থেকে পরদিন ফজর পর্যন্ত নামাজ পড়ুন।','Enter ihram for Hajj and go to Mina; pray there from Dhuhr until the next Fajr.','','সহিহ মুসলিম ১২১৮','Sahih Muslim 1218'],
+  ['🏔','৯ যিলহজ — আরাফা','9 Dhul-Hijjah — Arafah','দুপুরের পর থেকে সূর্যাস্ত পর্যন্ত আরাফায় অবস্থান করুন — এটিই হজের মূল (ফরজ)। বেশি বেশি দোয়া ও যিকির করুন।','Stand at Arafah from after midday until sunset — this is the heart of Hajj (fard). Make plenty of dua and dhikr.','','জামে তিরমিযী ৮৮৯ (“হজ হলো আরাফা”); মুখতাসারুল কুদূরী','Jami at-Tirmidhi 889 (“Hajj is Arafah”); Mukhtasar al-Quduri'],
+  ['🌙','মুযদালিফায় রাত','Night at Muzdalifah','সূর্যাস্তের পর মুযদালিফায় গিয়ে মাগরিব ও এশা একসাথে পড়ুন, রাত কাটান, ফজরের পর কিছুক্ষণ অবস্থান করুন (ওয়াজিব)। এখান থেকে কংকর সংগ্রহ করতে পারেন।','After sunset go to Muzdalifah, pray Maghrib and Isha together, spend the night and stand there for a while after Fajr (wajib). You can collect pebbles here.','','সহিহ মুসলিম ১২১৮; মুখতাসারুল কুদূরী','Sahih Muslim 1218; Mukhtasar al-Quduri'],
+  ['🪨','১০ যিলহজ — জামরাতুল আকাবা','10 Dhul-Hijjah — Jamrat al-Aqabah','বড় জামরায় সাতটি কংকর নিক্ষেপ করুন, প্রতিটির সাথে “আল্লাহু আকবার” বলুন।','Throw seven pebbles at the large jamrah, saying “Allahu akbar” with each.','','সহিহ মুসলিম ১২১৮','Sahih Muslim 1218'],
+  ['🐑','কুরবানি, তারপর মাথা মুণ্ডানো','Sacrifice, then shave','তামাত্তু ও কিরান হজকারীর জন্য কুরবানি ওয়াজিব। তারপর মাথা মুণ্ডান বা চুল ছোট করুন।','For tamattu‘ and qiran pilgrims the sacrifice is wajib. Then shave or shorten the hair.','','সূরা বাকারা ২:১৯৬; মুখতাসারুল কুদূরী','Surah al-Baqarah 2:196; Mukhtasar al-Quduri'],
+  ['🕋','তাওয়াফে যিয়ারত ও সাঈ','Tawaf az-Ziyarah and sa‘i','মক্কায় গিয়ে তাওয়াফে যিয়ারত (ফরজ) করুন — ১০ থেকে ১২ যিলহজের মধ্যে। তারপর সাঈ।','Go to Makkah for Tawaf az-Ziyarah (fard) — between the 10th and 12th of Dhul-Hijjah — then sa‘i.','','মুখতাসারুল কুদূরী','Mukhtasar al-Quduri'],
+  ['🪨','১১–১৩ যিলহজ — তিন জামরা','11–13 Dhul-Hijjah — the three jamarat','প্রতিদিন দুপুরের পর ছোট, মধ্যম ও বড় জামরায় সাতটি করে কংকর নিক্ষেপ করুন।','Each day after midday, throw seven pebbles at the small, middle and large jamrah, in that order.','','মুখতাসারুল কুদূরী','Mukhtasar al-Quduri'],
+  ['👋','বিদায়ী তাওয়াফ','Farewell tawaf','মক্কা ছাড়ার আগে বিদায়ী তাওয়াফ করুন (মক্কার বাইরের হাজিদের জন্য ওয়াজিব)।','Before leaving Makkah, do the farewell tawaf (wajib for pilgrims from outside Makkah).','','মুখতাসারুল কুদূরী','Mukhtasar al-Quduri']]},
+ eid:{bn:'ঈদ',en:'Eid',note:['হানাফি মাযহাবে ঈদের নামাজ ওয়াজিব। দুই রাকাত, আযান-ইকামত নেই; অতিরিক্ত ছয় তাকবির — প্রথম রাকাতে সানার পর কিরাতের আগে তিনটি, দ্বিতীয় রাকাতে কিরাতের পর রুকুর আগে তিনটি। নামাজের পর খুতবা। (মুখতাসারুল কুদূরী)','In the Hanafi school the Eid prayer is wajib. Two rak’ah with no azan or iqamah, and six extra takbirs — three in the first rak’ah after the thana and before the recitation, three in the second after the recitation and before ruku. The khutbah comes after the prayer. (Mukhtasar al-Quduri)'],steps:[
+  ['🚿','গোসল ও সুন্দর পোশাক','Bath and best clothes','গোসল করুন, সামর্থ্য অনুযায়ী সুন্দর পোশাক পরুন ও সুগন্ধি লাগান।','Take a bath, wear your best clothes and use perfume.','','মুখতাসারুল কুদূরী','Mukhtasar al-Quduri'],
+  ['🌴','ঈদুল ফিতরে খেজুর খেয়ে যাওয়া','Eat dates before Eid al-Fitr','ঈদুল ফিতরের নামাজে যাওয়ার আগে বেজোড় সংখ্যক খেজুর খান।','Before going to the Eid al-Fitr prayer, eat an odd number of dates.','','সহিহ বুখারি ৯৫৩','Sahih al-Bukhari 953'],
+  ['🍽','ঈদুল আযহায় নামাজের পর খাওয়া','Eat after the prayer on Eid al-Adha','ঈদুল আযহায় নামাজের আগে না খেয়ে নামাজের পর খান।','On Eid al-Adha, don’t eat until after the prayer.','','জামে তিরমিযী ৫৪২','Jami at-Tirmidhi 542'],
+  ['🤲','সদকাতুল ফিতর','Sadaqat al-Fitr','ঈদুল ফিতরের নামাজে যাওয়ার আগে সদকাতুল ফিতর আদায় করুন।','Pay Sadaqat al-Fitr before going to the Eid al-Fitr prayer.','','সহিহ বুখারি ১৫০৯','Sahih al-Bukhari 1509'],
+  ['🛣','ভিন্ন পথে ফেরা','Return by another route','এক পথে ঈদগাহে যান, অন্য পথে ফিরুন।','Go to the prayer by one route and come back by another.','','সহিহ বুখারি ৯৮৬','Sahih al-Bukhari 986'],
+  ['📢','তাকবিরে তাশরিক','Takbir at-Tashriq','৯ যিলহজ ফজর থেকে ১৩ যিলহজ আসর পর্যন্ত প্রতি ফরজ নামাজের পর একবার পড়ুন।','From Fajr on 9 Dhul-Hijjah to Asr on the 13th, say it once after every fard prayer.','اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ','হানাফি মাযহাব (সাহিবাইনের মত, যার ওপর ফতোয়া) — আল-হিদায়া','Hanafi school (the view of the two companions, on which the fatwa is given) — al-Hidayah']]},
+ qurbani:{bn:'কুরবানি',en:'Qurbani',note:['হানাফি মাযহাবে কুরবানি ওয়াজিব — প্রত্যেক প্রাপ্তবয়স্ক, সুস্থমস্তিষ্ক, মুকীম (মুসাফির নয়) মুসলিমের ওপর, যার কাছে কুরবানির দিনগুলোতে নিসাব পরিমাণ সম্পদ আছে। (মুখতাসারুল কুদূরী)','In the Hanafi school Qurbani is wajib on every adult, sane, resident (not travelling) Muslim who owns the nisab during the days of sacrifice. (Mukhtasar al-Quduri)'],steps:[
+  ['🕰','সময়','When','১০ যিলহজ ঈদের নামাজের পর থেকে ১২ যিলহজ সূর্যাস্ত পর্যন্ত। নামাজের আগে জবাই করলে তা কুরবানি হিসেবে গণ্য হয় না।','From after the Eid prayer on 10 Dhul-Hijjah until sunset on the 12th. An animal slaughtered before the prayer does not count as the sacrifice.','','সহিহ বুখারি ৫৫৪৬; মুখতাসারুল কুদূরী','Sahih al-Bukhari 5546; Mukhtasar al-Quduri'],
+  ['🐐','পশু ও বয়স','Animals and ages','ছাগল/ভেড়া/দুম্বা কমপক্ষে ১ বছর (ভেড়া-দুম্বা ৬ মাসের হলেও চলে যদি দেখতে ১ বছরের মতো হয়); গরু/মহিষ ২ বছর; উট ৫ বছর।','Goat/sheep at least 1 year (a sheep of 6 months is enough if it looks like a one-year-old); cow/buffalo 2 years; camel 5 years.','','মুখতাসারুল কুদূরী, কিতাবুল উযহিয়া','Mukhtasar al-Quduri, Kitab al-Udhiyah'],
+  ['👨‍👩‍👧','ভাগে কুরবানি','Sharing','গরু, মহিষ বা উট সর্বোচ্চ সাতজন মিলে কুরবানি দেওয়া যায়; ছাগল-ভেড়া একজনের।','A cow, buffalo or camel can be shared by up to seven people; a goat or sheep is for one.','','সহিহ মুসলিম ১৩১৮','Sahih Muslim 1318'],
+  ['🚫','যে পশু চলবে না','Animals that are not allowed','অন্ধ, এক চোখ স্পষ্ট কানা, স্পষ্ট খোঁড়া (কুরবানির স্থানে হেঁটে যেতে পারে না), অত্যন্ত দুর্বল, বা কান/লেজের এক-তৃতীয়াংশের বেশি কাটা।','Blind, clearly blind in one eye, clearly lame (cannot walk to the place of slaughter), very weak, or with more than a third of the ear or tail cut off.','','মুখতাসারুল কুদূরী, কিতাবুল উযহিয়া','Mukhtasar al-Quduri, Kitab al-Udhiyah'],
+  ['🔪','জবাইয়ের সময়','At the time of slaughter','কিবলামুখী করে, ধারালো ছুরিতে “বিসমিল্লাহি আল্লাহু আকবার” বলে জবাই করুন। নিজ হাতে জবাই করা উত্তম।','Face the animal towards the qiblah and slaughter with a sharp knife, saying “Bismillahi Allahu akbar”. Doing it with your own hand is best.','بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ','সহিহ মুসলিম ১৯৬৬ (নবীজি ﷺ নিজ হাতে জবাই করেছেন, আল্লাহর নাম নিয়েছেন ও তাকবির বলেছেন)','Sahih Muslim 1966 (the Prophet ﷺ slaughtered with his own hand, saying Allah’s name and takbir)'],
+  ['🥩','গোশত বণ্টন','Sharing the meat','নিজে খাওয়া, আত্মীয়-বন্ধুদের দেওয়া ও গরিবদের দান — তিন ভাগ করা মুস্তাহাব; গরিবদের ভাগ এক-তৃতীয়াংশের কম না হওয়া উত্তম।','Eat some, give some to relatives and friends, and give some to the poor — dividing it in three is recommended; it is best that the poor get no less than a third.','','মুখতাসারুল কুদূরী, কিতাবুল উযহিয়া','Mukhtasar al-Quduri, Kitab al-Udhiyah']]}};
+let hjTab='umrah';
+function renderHajj(){const T=HJ[hjTab];
+  $('hjBody').innerHTML=`<div class="wdtabs hj4">${Object.keys(HJ).map(k=>`<button data-hj="${k}" aria-pressed="${k===hjTab}">${L(HJ[k].bn,HJ[k].en)}</button>`).join('')}</div>
+   ${T.note?`<div class="hjnote">ℹ️ ${L(T.note[0],T.note[1])}</div>`:''}
+   <ol class="hjl">${T.steps.map(([p,b,e,db,de,ar,rb,re],i)=>`<li><span class="pic">${p}</span><div><b>${bn(i+1)}. ${L(b,e)}</b><p>${L(db,de)}</p>${ar?`<p class="ar2">${ar}</p>`:''}<small>📚 ${L(rb,re)}</small></div></li>`).join('')}</ol>
+   <p class="qnote">${L('হানাফি মাযহাব অনুযায়ী সংক্ষিপ্ত নির্দেশিকা। হজ-উমরার আগে আপনার কাফেলার আলেমের কাছ থেকে বিস্তারিত জেনে নিন।','A short guide according to the Hanafi school. Before Hajj or Umrah, learn the details from your group’s scholar.')}</p>`;
+  $('hjBody').querySelectorAll('[data-hj]').forEach(b=>b.onclick=()=>{hjTab=b.dataset.hj;renderHajj()})}
+/* ---------- Halal food codes ----------
+   Status follows a stated rule, not a fatwa: plant, mineral, synthetic or microbial origin = halal; may come from animals = doubtful (check for a halal mark);
+   from pig, non-zabiha animals or insects = haram unless halal-certified. Basis: Quran 2:173 and 5:3; in the Hanafi school insects other than locusts are not eaten (al-Hidayah, Kitab adh-Dhaba'ih). */
+const HAL=[
+ ['h','E100','Curcumin','turmeric root'],['h','E140','Chlorophyll','green plants'],['h','E150a','Plain caramel','heated sugar'],['h','E160a','Beta-carotene','carrots, plants or synthetic'],['h','E162','Beetroot red','beetroot'],['h','E163','Anthocyanins','fruit and vegetable skins'],
+ ['h','E170','Calcium carbonate','mineral (chalk)'],['h','E200','Sorbic acid','synthetic'],['h','E202','Potassium sorbate','synthetic'],['h','E211','Sodium benzoate','synthetic'],['h','E220','Sulphur dioxide','synthetic'],['h','E250','Sodium nitrite','synthetic (mineral salt)'],
+ ['h','E290','Carbon dioxide','gas'],['h','E296','Malic acid','fruit or synthetic'],['h','E300','Ascorbic acid (vitamin C)','synthetic or fruit'],['h','E330','Citric acid','fermentation of sugar'],['h','E331','Sodium citrates','from citric acid'],
+ ['h','E401','Sodium alginate','seaweed'],['h','E406','Agar','seaweed'],['h','E407','Carrageenan','seaweed'],['h','E410','Locust bean gum','carob seeds'],['h','E412','Guar gum','guar beans'],['h','E414','Gum arabic','acacia tree sap'],['h','E415','Xanthan gum','bacterial fermentation of sugar'],
+ ['h','E440','Pectin','fruit (apple, citrus)'],['h','E460','Cellulose','plant fibre'],['h','E500','Sodium carbonates (baking soda)','mineral'],['h','E508','Potassium chloride','mineral'],['h','E950','Acesulfame K','synthetic'],['h','E951','Aspartame','synthetic'],['h','E955','Sucralose','synthetic (from sugar)'],['h','E967','Xylitol','plant (birch, corn)'],
+ ['m','E322','Lecithin','usually soya or sunflower, sometimes egg — check the label'],['m','E422','Glycerol (glycerin)','vegetable oil or animal fat'],['m','E470','Salts of fatty acids','vegetable or animal fat'],['m','E471','Mono- and diglycerides','vegetable or animal fat'],['m','E472','Esters of mono- and diglycerides','vegetable or animal fat'],
+ ['m','E481','Sodium stearoyl lactylate','vegetable or animal fat'],['m','E491','Sorbitan monostearate','vegetable or animal fat'],['m','E570','Stearic acid','vegetable or animal fat'],['m','E572','Magnesium stearate','vegetable or animal fat'],
+ ['m','E627','Disodium guanylate','fish/meat or fermentation'],['m','E631','Disodium inosinate','meat/fish or fermentation'],['m','E635','Disodium ribonucleotides','meat/fish or fermentation'],['m','E904','Shellac','resin secreted by the lac insect'],['m','E920','L-cysteine','feathers, hair or fermentation'],
+ ['x','E120','Cochineal / Carmine','crushed cochineal insects'],['x','E441','Gelatin','pig or cattle skin and bones — halal only if certified from halal-slaughtered cattle or fish'],['x','E542','Edible bone phosphate','animal bones — halal only if certified']];
+let halTab='h';
+function renderHalal(){const lab={h:['হালাল','Halal'],m:['সন্দেহজনক (মাশবুহ)','Doubtful (mushbooh)'],x:['হারাম','Haram']};
+  $('hlBody').innerHTML=`<div class="wdtabs">${['h','m','x'].map(k=>`<button data-hl="${k}" aria-pressed="${k===halTab}">${L(lab[k][0],lab[k][1])}</button>`).join('')}</div>
+   <div class="hjnote">${{h:L('উদ্ভিদ, খনিজ, কৃত্রিম বা জীবাণু-গাঁজন থেকে তৈরি — হালাল।','Made from plants, minerals, synthetically or by fermentation — halal.'),m:L('উদ্ভিদ বা প্রাণী — দুই উৎস থেকেই আসতে পারে। প্যাকেটে হালাল চিহ্ন বা “ভেজিটেবল” লেখা দেখে নিন।','Can come from either plants or animals. Look for a halal mark or the word “vegetable” on the pack.'),x:L('শূকর, হালালভাবে জবাই না করা প্রাণী বা পোকামাকড় থেকে তৈরি — হালাল সনদ না থাকলে হারাম।','Made from pig, animals not slaughtered the halal way, or insects — haram unless halal-certified.')}[halTab]}</div>
+   <input class="hlq" id="hlQ" placeholder="${L('কোড খুঁজুন (যেমন E471)','Search a code (e.g. E471)')}">
+   <div class="hll" id="hlL"></div>
+   <p class="qnote">${L('এটি ফতোয়া নয়: প্রতিটি উপাদানের সাধারণ উৎস ও একটি নির্দিষ্ট নিয়ম অনুযায়ী সাজানো — কুরআন ২:১৭৩ ও ৫:৩; হানাফি মাযহাবে টিড্ডি ছাড়া পোকামাকড় খাওয়া হয় না (আল-হিদায়া)। প্রস্তুতকারক উৎস বদলাতে পারে — সম্ভব হলে হালাল সনদযুক্ত পণ্য নিন।','This is not a fatwa: each additive is sorted by its usual source using a fixed rule — Quran 2:173 and 5:3; in the Hanafi school insects other than locusts are not eaten (al-Hidayah). Makers can change their sources — buy halal-certified products where you can.')}</p>`;
+  const draw=()=>{const q=($('hlQ').value||'').trim().toUpperCase().replace(/\s/g,''),list=q?HAL.filter(x=>x[1].replace(/\s/g,'').includes(q)||x[2].toUpperCase().includes(q)):HAL.filter(x=>x[0]===halTab);
+    $('hlL').innerHTML=list.map(([s,c,n,o])=>`<div class="hli"><div class="hlh"><b>${c}</b><span class="st ${s}">${L(lab[s][0],lab[s][1])}</span></div><p>${n}</p><small>${L('উৎস: ','Source: ')}${o}</small></div>`).join('')||`<p class="sub">${L('পাওয়া যায়নি','Not found')}</p>`};
+  draw();$('hlQ').oninput=draw;$('hlBody').querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{halTab=b.dataset.hl;renderHalal()})}
+/* ---------- Topic guide: ayahs come from the app's Quran data; hadith from the hadith data (numbers verified) ---------- */
+const TOPICS=[
+ ['🕌','নামাজ','Prayer',['2:43','2:238','20:14','29:45'],[['bukhari','8'],['bukhari','528'],['muslim','233']]],
+ ['🌙','রোজা','Fasting',['2:183','2:185','97:1','97:3'],[['bukhari','38'],['bukhari','1904'],['bukhari','1903']]],
+ ['💰','যাকাত ও দান','Zakat & charity',['9:60','9:103','2:261','2:274'],[['muslim','2588'],['bukhari','1509']]],
+ ['🕋','হজ ও উমরা','Hajj & Umrah',['3:97','2:196','22:27','2:158'],[['bukhari','1521'],['bukhari','1773'],['tirmidhi','889']]],
+ ['☪️','ইসলাম ও ঈমানের স্তম্ভ','Pillars of Islam & faith',['2:285','4:136','2:177'],[['bukhari','8'],['muslim','8']]],
+ ['👨‍👩‍👧','বাবা-মা ও পরিবার','Parents & family',['17:23','17:24','31:14','4:36'],[['bukhari','5971']]],
+ ['💍','বিয়ে','Marriage',['30:21','4:1','24:32'],[['bukhari','5066'],['bukhari','5090']]],
+ ['🧕','নারী ও তাদের অধিকার','Women & their rights',['4:19','33:35','16:97'],[['tirmidhi','1162'],['tirmidhi','3895'],['bukhari','5186']]],
+ ['🌿','উত্তম চরিত্র','Good character',['68:4','3:134','49:11','49:12'],[['bukhari','6035'],['tirmidhi','1162']]],
+ ['🤲','তাওবা ও আল্লাহর রহমত','Repentance & mercy',['39:53','66:8','25:70'],[['bukhari','6309']]],
+ ['🌱','ধৈর্য ও শোকর','Patience & gratitude',['2:153','2:155','2:156','2:157','14:7'],[['muslim','2999']]],
+ ['🤝','সততা ও আমানত','Honesty & trust',['9:119','4:58','33:70'],[['bukhari','6094'],['bukhari','33']]]];
+let tpI=-1;
+async function renderTopics(){const B=$('tpBody');
+  if(tpI<0){B.innerHTML=`<p class="hdsub">${L('বিষয়ভিত্তিক কুরআনের আয়াত ও হাদিস','Quran ayahs and hadith by theme')}</p><div class="azcats">${TOPICS.map(([i,b,e,A,H],k)=>`<button data-tp="${k}"><span class="tx"><b>${L(b,e)}</b><small>${L(`${bn(A.length)} আয়াত · ${bn(H.length)} হাদিস`,`${A.length} ayahs · ${H.length} hadith`)}</small></span><span class="pic">${i}</span></button>`).join('')}</div>`;
+    B.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{tpI=+b.dataset.tp;renderTopics();scrollTo(0,0)});return}
+  const [ic,tb,te,A,H]=TOPICS[tpI];B.innerHTML=`<button class="ib" id="tpUp">‹ ${L('সব বিষয়','All topics')}</button><h2 class="tph">${ic} ${L(tb,te)}</h2><p class="sub" style="text-align:center">${L('লোড হচ্ছে…','Loading…')}</p>`;
+  $('tpUp').onclick=()=>{tpI=-1;renderTopics()};
+  try{if(!QURAN)await loadQuran()}catch(e){}
+  const tr=(S.lang==='bn'?(S.qtr||[]).find(k=>k!=='kanz'&&TRS[k]):null)||'kanz',trN=tr==='kanz'?L(TRS.kanz.n,'Kanzul Iman — Imam Ahmed Raza Khan (English)'):TRS[tr].n;
+  const ay=[];for(const r of A){const [s,a]=r.split(':').map(Number);let t='';try{t=(await getJSON(`tr/${tr}/${s}.json`))[a-1]}catch(e){}ay.push(`<div class="tpa"><div class="kfr"><span class="gr">${L('সূরা ','Surah ')}${QURAN?esc(QURAN[s-1][1]):''} ${bn(s)}:${bn(a)}</span><button class="lnk" data-sa="${s}:${a}">${L('পড়ুন ›','Read ›')}</button></div>${QURAN?`<p class="ar2">${esc(QURAN[s-1][4][a-1])}</p>`:''}${t?`<p>${esc(t)}</p>`:''}</div>`)}
+  const hd=[];for(const [b,n] of H){let r=null;try{await hdIndex();const I=HDI[b];for(const x of I.s){if(+n<Math.floor(x[5])||+n>=Math.floor(x[6])+1)continue;for(let p=0;p*40<x[4]&&!r;p++){const R=await getJSON(`hd/${b}/${x[0]}_${p}.json`);r=R.find(q=>String(q[1]).split('.')[0]===n)}if(r)break}}catch(e){}
+    if(r){const t=S.lang==='en'?(r[4]||r[3]):(r[3]||r[4]);hd.push(`<div class="tpa"><div class="kfr"><span class="gr">${hdName(b)} ${bn(n)}</span></div><p>${esc(t)}</p></div>`)}}
+  if(tpI<0)return;
+  B.innerHTML=`<button class="ib" id="tpUp">‹ ${L('সব বিষয়','All topics')}</button><h2 class="tph">${ic} ${L(tb,te)}</h2>
+   <h3 class="deh">${L('কুরআন','Quran')}</h3>${ay.join('')}<h3 class="deh">${L('হাদিস','Hadith')}</h3>${hd.join('')||`<p class="sub">${L('হাদিস লোড করা যায়নি — ইন্টারনেট চালু রাখুন।','Could not load the hadith — check the internet.')}</p>`}
+   <p class="qnote">${L(`আয়াতের অনুবাদ: ${trN}। হাদিস: অ্যাপের হাদিস লাইব্রেরি থেকে (hadith-api)। প্রতিটি নম্বর মিলিয়ে দেখা হয়েছে।`,`Ayah translation: ${trN}. Hadith: from the app’s hadith library (hadith-api); each number was checked.`)}</p>`;
+  $('tpUp').onclick=()=>{tpI=-1;renderTopics()};
+  B.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const [s,a]=b.dataset.sa.split(':').map(Number);show('quran');setTimeout(()=>openSurah(s,{a}),80)})}
 
 /* Surah al-Kahf sheet (Friday) */
 const M854={ar:'خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ فِيهِ خُلِقَ آدَمُ وَفِيهِ أُدْخِلَ الْجَنَّةَ وَفِيهِ أُخْرِجَ مِنْهَا وَلاَ تَقُومُ السَّاعَةُ إِلاَّ فِي يَوْمِ الْجُمُعَةِ',
@@ -3365,7 +3495,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'হজ, উমরা ও ঈদ':'Hajj, Umrah & Eid','হালাল খাবার (ই-কোড)':'Halal food (E-codes)','কুরআন ও সুন্নাহ — বিষয়ভিত্তিক':'Quran & Sunnah — by topic','ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
