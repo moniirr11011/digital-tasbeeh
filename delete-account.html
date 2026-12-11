@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অ্যাকাউন্ট মুছুন / Delete account — নূর (Noor)</title>
+<style>
+@font-face{font-family:"Hind Siliguri";src:url(fonts/hind-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hind Siliguri";src:url(fonts/hind-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 "Hind Siliguri",system-ui,sans-serif;color:#10303a;background:linear-gradient(180deg,#d4f1fc,#f6fbfd 320px) fixed,#f6fbfd}
+main{max-width:620px;margin:0 auto;padding:20px 16px 48px}h1{color:#0b8a86;text-align:center;margin:10px 0}h2{font-size:18px;color:#076c68;margin:0 0 6px}
+.card{background:#fff;border:1px solid rgba(14,128,140,.16);border-radius:18px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,130,200,.13);margin-top:14px}
+.en{color:#41606a;font-size:14.5px}input{width:100%;padding:11px 12px;border:1px solid #bcd;border-radius:12px;font:inherit;margin:4px 0}
+button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.g{background:#fff;border:1px solid #bcd}.p{background:#0b8a86;color:#fff}.d{background:#c0392b;color:#fff}#msg{font-weight:700;margin-top:10px}a{color:#0b8a86}
+</style>
+</head>
+<body><main>
+<h1>নূর (Noor) — অ্যাকাউন্ট মুছুন</h1>
+<p class="en" style="text-align:center">Noor — request deletion of your account and data</p>
+
+<div class="card"><h2>কী মুছে যাবে / What is deleted</h2>
+<p>আপনার নূর অ্যাকাউন্ট (ইমেইল, নাম) এবং অনলাইনে রাখা সব হিসাব — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাতের সংখ্যা ও সেটিংস — স্থায়ীভাবে ও সঙ্গে সঙ্গে মুছে যায়। কিছুই রেখে দেওয়া হয় না।</p>
+<p class="en">Your Noor account (email, name) and all data synced online — dhikr counts, prayer and fasting records, bookmarks, zakat figures and settings — are deleted permanently and immediately. Nothing is retained.</p></div>
+
+<div class="card"><h2>অ্যাপের ভেতর থেকে / Inside the app</h2>
+<p>সেটিংস → অ্যাকাউন্ট ও সিঙ্ক → “অ্যাকাউন্ট মুছে ফেলুন”।</p>
+<p class="en">Settings → Account &amp; sync → “Delete account”.</p></div>
+
+<div class="card"><h2>এখানে মুছুন / Delete here</h2>
+<p>যে উপায়ে অ্যাপে সাইন ইন করেছিলেন, সেভাবে সাইন ইন করুন, তারপর মুছুন। <span class="en">Sign in the same way you did in the app, then delete.</span></p>
+<button class="g" id="gIn">Google দিয়ে সাইন ইন / Sign in with Google</button>
+<div style="margin-top:10px"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password / পাসওয়ার্ড" autocomplete="current-password"><button class="p" id="eIn">ইমেইল দিয়ে সাইন ইন / Sign in</button></div>
+<div id="who" hidden style="margin-top:12px"><p>সাইন ইন: <b id="whoE"></b></p><button class="d" id="del">স্থায়ীভাবে মুছে ফেলুন / Delete permanently</button></div>
+<p id="msg"></p></div>
+
+<div class="card"><p>সমস্যা হলে যোগাযোগ / Help: <a href="https://github.com/moniirr11011/digital-tasbeeh/issues">github.com/moniirr11011/digital-tasbeeh/issues</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy policy</a></p></div>
+</main>
+<script type="module">
+const V='10.14.1',CFG={apiKey:"AIzaSyAS4PVuSNlFeH5GRdUo5KrP8Q1KfgfdyQc",authDomain:"noor-7707a.firebaseapp.com",projectId:"noor-7707a",storageBucket:"noor-7707a.firebasestorage.app",messagingSenderId:"735250472929",appId:"1:735250472929:web:8c398cfdbbc2e2eccfbca0"};
+const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
+const [A,Au,F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+const app=A.initializeApp(CFG),auth=Au.getAuth(app),db=F.getFirestore(app);
+Au.onAuthStateChanged(auth,u=>{$('who').hidden=!u;if(u)$('whoE').textContent=u.email||u.uid});
+$('gIn').onclick=async()=>{try{await Au.signInWithPopup(auth,new Au.GoogleAuthProvider());msg('')}catch(e){msg('সাইন ইন হয়নি / Sign-in failed: '+e.code)}};
+$('eIn').onclick=async()=>{try{await Au.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);msg('')}catch(e){msg('ইমেইল বা পাসওয়ার্ড ভুল / Wrong email or password')}};
+$('del').onclick=async()=>{const u=auth.currentUser;if(!u)return;if(!confirm('অ্যাকাউন্ট ও সব অনলাইন হিসাব স্থায়ীভাবে মুছে যাবে। নিশ্চিত? / This permanently deletes your account and online data. Continue?'))return;
+  try{await F.deleteDoc(F.doc(db,'users',u.uid));await Au.deleteUser(u);$('who').hidden=true;msg('✓ অ্যাকাউন্ট মুছে ফেলা হয়েছে / Account deleted.')}
+  catch(e){msg(e.code==='auth/requires-recent-login'?'নিরাপত্তার জন্য আবার সাইন ইন করে চেষ্টা করুন / Please sign in again and retry.':'মোছা যায়নি / Could not delete: '+(e.code||e.message))}};
+</script>
+</body></html>

@@ -712,6 +712,34 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 .hqb:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.hquote::after{animation:none}}
 .slsteps>li{display:block;padding:14px 16px;border-top:1px solid var(--line)}.slb ul{list-style:disc}.slb ul li{display:list-item;border:0;padding:0}.slpre li{justify-content:flex-start}
+
+/* ===== reminders popup ===== */
+.rmov{position:fixed;inset:0;z-index:90;background:rgba(6,40,44,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:rmF .25s ease}
+.rmov[hidden]{display:none!important}
+@keyframes rmF{from{opacity:0}}@keyframes rmU{from{transform:translateY(40px);opacity:0}}
+.rmcard{width:min(520px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:rmU .35s cubic-bezier(.2,.9,.3,1.2)}
+.rmhead{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:16px;color:#fff;background:linear-gradient(135deg,#13b3a6,#0b6f6b)}
+.rmhead.hs{background:linear-gradient(135deg,#f6c453,#e8873a 60%,#c2410c)}
+.rmhead.pre-fajr{background:linear-gradient(135deg,#6b7bd6,#f29a76)}.rmhead.pre-asr{background:linear-gradient(135deg,#f0a43a,#d9762b)}.rmhead.pre-maghrib{background:linear-gradient(135deg,#e2725b,#7a3d8c)}.rmhead.pre-isha{background:linear-gradient(135deg,#243b6b,#0f1d3a)}
+.rmhead>div{flex:1;min-width:0}.rmhead small{display:block;opacity:.9;font-size:13px}.rmhead b{display:block;font-size:19px;line-height:1.3}
+.rmic{font-size:30px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;animation:rmP 2s ease-in-out infinite}@keyframes rmP{50%{transform:scale(1.08)}}
+.rmcd{text-align:center;background:rgba(255,255,255,.2);border-radius:14px;padding:6px 10px}.rmcd b{font-size:20px;font-variant-numeric:tabular-nums}.rmcd small{font-size:11px}
+.rmx{border:0;background:rgba(255,255,255,.25);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.rmbody{padding:14px 16px 4px}.rmbody h3{margin:0 0 8px;font-size:16px;color:#0b6f6b}
+.rmbody blockquote{margin:0;padding:12px 14px;border-left:4px solid #e8a23a;background:#fff8e8;border-radius:12px;font-size:15.5px;line-height:1.65;color:#3a2a10}
+.rmsrc{display:block;margin:6px 2px 8px;color:#a8701a;font-size:12.5px;font-weight:700}
+.rmtip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#e9fbf4;color:#0b6f6b;font-size:14px}
+.rmstep{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700;color:#7a4a00}.rmstep span{width:24px;height:24px;border-radius:50%;background:#f6c453;display:grid;place-items:center;font-size:13px}
+.rmtaw,.rmay{padding:10px 12px;border-radius:14px;background:#fffaf0;border:1px solid #f4dfa8;margin-bottom:8px}
+.rmtaw .ar,.rmay .ar{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:right;font-size:23px;line-height:2.1;margin:0;color:#0b5e5a}
+.rmtaw .pr{margin:2px 0 0;color:#0b6f6b;font-weight:600;font-size:14.5px}.rmay .tr{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:#3b4a4f}
+.rmwhy{margin:10px 0;border-radius:14px;background:#f6f9fa;padding:2px 12px}.rmwhy summary{cursor:pointer;padding:10px 0;font-weight:700;color:#0b6f6b}.rmgr{font-size:13px;color:#5a6a70;line-height:1.6;margin:6px 0}
+.rmbtns{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px 16px;background:linear-gradient(transparent,#fff 30%)}
+.rmb{flex:1;border:0;border-radius:999px;padding:12px 14px;font:inherit;font-weight:700;font-size:14.5px;background:#eef6f6;color:#0b6f6b;cursor:pointer}.rmb.main{background:linear-gradient(135deg,#13b3a6,#0b8a86);color:#fff;box-shadow:0 6px 16px rgba(11,138,134,.35)}
+.rmbody>.rmplay{display:block;width:100%;margin:6px 0}
+html.rmon{overflow:hidden}
+.play [data-st="donate"],.play #v-donate{display:none!important}
+@media (prefers-reduced-motion:reduce){.rmov,.rmcard,.rmic{animation:none}}
 </style>
 </head>
 <body>
@@ -923,6 +951,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
     </div>
     <div class="stgrp"><div class="sth">আযান</div>
       <button class="str" data-st="azan"><span>🕌 আযান ও নোটিফিকেশন</span><em id="stAzan"></em><i>›</i></button>
+      <button class="str" data-st="rmd"><span>⏰ মনে করিয়ে দেওয়া</span><em id="stRmd" data-notr></em><i>›</i></button>
     </div>
     <div class="stgrp"><div class="sth">তাসবিহ</div>
       <div class="str nb"><span>🔊 শব্দ</span><button class="tgl" data-st="snd" id="stSnd"></button></div>
@@ -1016,6 +1045,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
   </div>
   <div class="onbs" id="onb3" hidden></div>
 </div>
+<div class="rmov" id="rmOv" hidden data-notr></div>
 <div class="azov" id="azOv" hidden data-notr role="dialog" aria-modal="true" aria-labelledby="azName">
   <div class="azscene" id="azScene"></div><div class="azshade"></div>
   <div class="azin">
@@ -1035,7 +1065,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=31;
+const APPVER=32;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1546,7 +1576,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -1564,7 +1594,7 @@ const gregStr=d=>d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:
 /* ---------- Home ---------- */
 let hmOff=0,hmTick=null;
 const PICO={fajr:'🌄',sunrise:'🌅',dhuhr:'☀️',asr:'🌤',maghrib:'🌇',isha:'🌙'};
-const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['salah','🧎','নামাজ শিক্ষা'],['qaza','📋','কাযা নামাজ'],['events','🌟','ইসলামিক দিবস'],['khatam','📗','খতম পরিকল্পনা'],['durood','💚','দরুদ শরীফ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['zakat','🧮','যাকাত ক্যালকুলেটর'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
+const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['salah','🧎','নামাজ শিক্ষা'],['qaza','📋','কাযা নামাজ'],['events','🌟','ইসলামিক দিবস'],['khatam','📗','খতম পরিকল্পনা'],['durood','💚','দরুদ শরীফ'],['hashr','🌅','সূরা হাশর (শেষ ৩ আয়াত)'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['zakat','🧮','যাকাত ক্যালকুলেটর'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
 function renderHome(){
   if($('v-home').hidden)return;
   const day=new Date();day.setDate(day.getDate()+hmOff);
@@ -1601,6 +1631,7 @@ $('hmGrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');i
   if(k==='azkar'){azCat=-1;azCh=-1}
   if(k==='dua'){S.cat='dua';const L=list();if(L.length)S.cur=L[0].id;S.seq=null;save();render();show('tasbih')}
   else if(k==='fast')show('cal');
+  else if(k==='hashr')rmHashr(true);
   else if(k==='events'){show('cal');setTimeout(()=>$('idPanel').scrollIntoView({behavior:'smooth',block:'start'}),80)}
   else if(k==='khatam'){show('quran');setTimeout(()=>{if(!$('qReadView').hidden)closeSurah();setTimeout(()=>$('qKhBox').scrollIntoView({behavior:'smooth',block:'center'}),120)},120)}
   else show(k)});
@@ -1700,14 +1731,15 @@ function renderSettings(){
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
   $('stFs').textContent=bn(S.qfs||26);$('stSnd').setAttribute('aria-pressed',!!S.snd);$('stVib').setAttribute('aria-pressed',!!S.vib);$('stGoal').textContent=bn(S.goal);
   $('stRing').setAttribute('aria-pressed',S.tstyle!=='beads');$('stBeads').setAttribute('aria-pressed',S.tstyle==='beads');
-  $('stVer').textContent=L('নূর · সংস্করণ ','Noor · version ')+bn(APPVER);acctRender();$('stAzan').textContent=azLabel();
+  $('stVer').textContent=L('নূর · সংস্করণ ','Noor · version ')+bn(APPVER);acctRender();$('stAzan').textContent=azLabel();$('stRmd').textContent=rmLabel();
 }
 $('v-settings').addEventListener('click',async e=>{
   const h=e.target.closest('[data-hadj2]');if(h){S.hadj=+h.dataset.hadj2;save();renderSettings();return}
   const b=e.target.closest('[data-st]');if(!b)return;const k=b.dataset.st;
-  if(k==='donate')show('donate');
+  if(k==='donate'){if(!PLAY)show('donate')}
   else if(k==='acct')openAcct();
   else if(k==='azan')openAzan();
+  else if(k==='rmd')openRmd();
   else if(k==='loc'){show('namaz');setTimeout(()=>$('locPanel').scrollIntoView({block:'start'}),60)}
   else if(k==='rec'||k==='tr'||k==='tf'){if(!QURAN)try{await loadQuran()}catch(x){}$({rec:'qSelRec',tr:'qSelTr',tf:'qSelTf'}[k]).click()}
   else if(k==='fs-'||k==='fs+'){S.qfs=Math.max(18,Math.min(44,(S.qfs||26)+(k==='fs+'?2:-2)));save();renderSettings()}
@@ -2116,6 +2148,77 @@ function renderSalah(tab){tab=tab||$('slBody').dataset.tab||'steps';$('slBody').
     $('slStage').onclick=()=>{clearInterval(SLT);go((i+1)%fr.length)}}
 }
 
+const RMH={"fajr": {"b": "যে ব্যক্তি ফজরের সালাত আদায় করল সে মহান আল্লাহর রক্ষণাবেক্ষণের অন্তর্ভুক্ত হলো।", "e": "He who prayed the morning prayer (in congregation) he is in fact under the protection of Allah.", "rb": "সহিহ মুসলিম ৬৫৭", "re": "Sahih Muslim 657"}, "dhuhr": {"b": "বলতো যদি তোমাদের কারো বাড়ির সামনে একটি নদী থাকে, আর সে তাতে প্রত্যহ পাঁচবার গোসল করে, তাহলে কি তার দেহে কোন ময়লা থাকবে? তারা বললেন, তার দেহে কোনোরূপ ময়লা বাকী থাকবে না। আল্লাহর রাসূল সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বললেনঃ এ হলো পাঁচ ওয়াক্ত সালাতের উদাহরণ। এর মাধ্যমে আল্লাহ্ তা‘আলা (বান্দার) গুনাহসমূহ মিটিয়ে দেন।", "e": "If there was a river at the door of anyone of you and he took a bath in it five times a day would you notice any dirt on him?\" They said, \"Not a trace of dirt would be left.\" The Prophet (ﷺ) added, \"That is the example of the five prayers with which Allah blots out (annuls) evil deeds", "rb": "সহিহ বুখারি ৫২৮", "re": "Sahih al-Bukhari 528"}, "asr": {"b": "যে ব্যক্তি দুই শীতের (ফজর ও ‘আসরের) সালাত আদায় করবে, সে জান্নাতে প্রবেশ করবে।", "e": "Whoever prays the two cool prayers (`Asr and Fajr) will go to Paradise", "rb": "সহিহ বুখারি ৫৭৪", "re": "Sahih al-Bukhari 574"}, "maghrib": {"b": "কোন্ ‘আমল আল্লাহর নিকট অধিক প্রিয়? তিনি বললেন, ‘যথা সময়ে সালাত আদায় করা।", "e": "\"Which deed is the dearest to Allah?\" He replied, \"To offer the prayers at their early stated fixed times.\"", "rb": "সহিহ বুখারি ৫২৭", "re": "Sahih al-Bukhari 527"}, "isha": {"b": "যে ব্যক্তি জামা'আতের সাথে ইশার সালাত আদায় করল সে যেন অর্ধেক রাত পর্যন্ত সালাত আদায় করল। আর যে ব্যক্তি ফজরের সালাত জামাআতের সাথে আদায় করল সে যেন সারা রাত জেগে সালাত আদায় করল।", "e": "He who observed the 'Isha' prayer in congregation, it was as if he prayed up to midnight, and he who prayed the morning prayer in congregation, it was as if he prayed the whole night", "rb": "সহিহ মুসলিম ৬৫৬", "re": "Sahih Muslim 656"}, "jumua": {"b": "যে ব্যক্তি গোসল করে জুমুআর সালাতে আসল, অতঃপর সাধ্যমত (সুন্নাত) সালাত আদায় করল, অতঃপর ইমামের খুতবাহ শেষ হওয়া পর্যন্ত নীরব থাকল, অতঃপর ইমামের সাথে (জুমুআর) সালাত আদায় করল, এতে তার দু' জুমুআর মধ্যকার দিনসমূহের এবং আরো তিন দিনের পাপ ক্ষমা করে দেয়া হয়।", "e": "He who took a bath and then came for Jumu'a prayer and then prayed what was fixed for him, then kept silence till the Imam finished the sermon, and then prayed along with him, his sins between that time and the next Friday would be forgiven, and even of three days more", "rb": "সহিহ মুসলিম ৮৫৭", "re": "Sahih Muslim 857"}, "hashr": {"b": "যে ব্যক্তি সকালে উপস্থিত হয়ে তিনবার \"আউযু বিল্লাহিস সামীঈল আলীমি মিনাশ শাইতানির রাজীম\" তারপর সুরা আল হাশরের শেষের তিন আয়াত পাঠ করবে, আল্লাহ তা'আলা তার জন্য সত্তর হাজার ফিরিশতা নিয়োজিত করবেন। তারা সন্ধ্যা পর্যন্ত তার জন্য দু'আ করতে থাকবেন। সে ঐ দিন ইন্তেকাল করলে তার শহীদী মৃত্যু হবে। যে ব্যক্তি সন্ধ্যায় এরূপ পাঠ করবে, সেও একই রকম গৌরবের অধিকারী হবে।", "e": "Whoever says three times when he gets up in the morning: 'A'udhu Billahis-Sami Al-'Alim Min Ash-Shaitanir-Rajim' and he recites three Ayat from the end of Surah Al-Hashr - Allah appoints seventy-thousand angels who say Salat upon him until the evening. If he dies on that day, he dies a martyr, and whoever reaches the evening, he holds the same status", "gb": "যঈফ, তা’লীকুর রাগীব (২/২২৫) আবূ ঈসা বলেনঃ এ হাদীসটি গারীব।"}};
+/* ---------- Reminders: before each prayer (with its virtue) + Surah al-Hashr last 3 ayahs morning & evening ---------- */
+// hadith texts copied verbatim from the Bangla/English editions in fawazahmed0/hadith-api (same source as the daily hadith)
+RMH.dhuhr.e='"'+RMH.dhuhr.e+'."';
+const RM_TAW={ar:'أَعُوذُ بِاللهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ',pr:'আউযু বিল্লাহিস সামীঈল আলীমি মিনাশ শাইতানির রাজীম'};
+function rmCfg(){return Object.assign({pre:true,min:10,hashr:true},S.rm||{})}
+let rmAud=null,rmT=0;
+function rmStopAud(){if(rmAud){try{rmAud.pause()}catch(e){}rmAud=null}document.querySelectorAll('.rmplay').forEach(b=>b.textContent='▶ '+L('তিলাওয়াত শুনুন','Listen'))}
+function rmClose(){rmStopAud();clearInterval(rmT);const o=$('rmOv');if(o){o.hidden=true;o.innerHTML=''}document.documentElement.classList.remove('rmon')}
+function rmOpen(html,cls){const o=$('rmOv');o.className='rmov '+(cls||'');o.innerHTML='<div class="rmcard" role="dialog" aria-modal="true">'+html+'</div>';o.hidden=false;document.documentElement.classList.add('rmon');
+  o.onclick=e=>{if(e.target===o)rmClose()};o.querySelectorAll('[data-rmx]').forEach(b=>b.onclick=rmClose)}
+const rmBusy=()=>!$('azOv').hidden||!$('onb').hidden||!$('rmOv').hidden;
+/* --- before the prayer --- */
+function rmPre(p,at,test){const jm=p==='dhuhr'&&isFri(),h=RMH[jm?'jumua':p],nm=nzName(p);
+  rmOpen(`<div class="rmhead pre-${p}"><span class="rmic">🕌</span><div><small>${L('নামাজের প্রস্তুতি','Get ready to pray')}</small><b>${esc(nm)}</b></div><div class="rmcd" id="rmCd"></div></div>
+    <div class="rmbody"><h3>✨ ${L('এই নামাজের ফজিলত','Why this prayer matters')}</h3>
+      <blockquote>${esc(L(h.b,h.e))}</blockquote><small class="rmsrc">${L(h.rb,h.re)}</small>
+      <p class="rmtip">💧 ${L('এখনই ওযু করে নিন — আযানের পর দেরি না করে নামাজে দাঁড়ান।','Make wudu now so you are ready when the azan is called.')}</p></div>
+    <div class="rmbtns"><button class="rmb main" data-rmx>✓ ${L('ঠিক আছে','OK')}</button></div>`,'pre');
+  const tick=()=>{const s=Math.max(0,Math.round((at-new Date())/1000));const e=$('rmCd');if(!e)return;e.innerHTML=s>0?`<b>${bn(Math.floor(s/60))}:${bn(String(s%60).padStart(2,'0'))}</b><small>${L('আযান বাকি','to azan')}</small>`:`<b>${L('এখন','Now')}</b>`};
+  tick();clearInterval(rmT);rmT=setInterval(tick,1000);buzz([200,100,200]);
+  if(!test&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker.ready.then(r=>r.showNotification(L(`${bn(rmCfg().min)} মিনিট পর ${nm}`,`${nm} in ${rmCfg().min} minutes`),{body:L(h.b,h.e).slice(0,160)+' — '+L(h.rb,h.re),icon:'icon-192.png',tag:'pre-'+p})).catch(()=>{})}}
+/* --- Surah al-Hashr 59:22-24 --- */
+async function rmHashr(manual,when){
+  try{await loadQuran()}catch(e){toast(L('কুরআন লোড হয়নি — ইন্টারনেট দেখুন','Could not load the Quran — check the connection'));return}
+  let tb=[],te=[];try{[tb,te]=await Promise.all([getJSON('tr/mkhan/59.json'),getJSON('tr/kanz/59.json')])}catch(e){}
+  const ay=[22,23,24].map(a=>({a,ar:QURAN[58][4][a-1],t:S.lang==='bn'?(tb[a-1]||''):(te[a-1]||'')})),h=RMH.hashr;
+  const ttl=when==='m'?L('সকালের আমল','Morning recitation'):when==='e'?L('সন্ধ্যার আমল','Evening recitation'):L('সকাল-সন্ধ্যার আমল','Morning & evening recitation');
+  rmOpen(`<div class="rmhead hs"><span class="rmic">${when==='e'?'🌙':'🌅'}</span><div><small>${ttl}</small><b>${L('সূরা হাশর — শেষ তিন আয়াত','Surah al-Hashr — last three ayahs')}</b></div><button class="rmx" data-rmx aria-label="close">✕</button></div>
+    <div class="rmbody">
+      <p class="rmstep"><span>${bn(1)}</span>${L('প্রথমে ৩ বার পড়ুন:','First say 3 times:')}</p>
+      <div class="rmtaw"><p class="ar">${RM_TAW.ar}</p><p class="pr">${L(RM_TAW.pr,"A'udhu Billahis-Sami Al-'Alim Min Ash-Shaitanir-Rajim")}</p></div>
+      <p class="rmstep"><span>${bn(2)}</span>${L('তারপর সূরা হাশরের ২২–২৪ নং আয়াত:','Then Surah al-Hashr, ayahs 22–24:')}</p>
+      ${ay.map(x=>`<div class="rmay"><p class="ar">${esc(x.ar)} <span class="hqan">${ad(x.a)}</span></p>${x.t?`<p class="tr">${esc(x.t)}</p>`:''}</div>`).join('')}
+      <small class="rmsrc">${L('অনুবাদ: মাওলানা মুহিউদ্দীন খান (Tanzil)','Translation: Kanzul Iman (Tanzil, en.ahmedraza)')}</small>
+      <button class="rmb rmplay">▶ ${L('তিলাওয়াত শুনুন','Listen')}</button>
+      <details class="rmwhy" ${manual?'open':''}><summary>📜 ${L('কখন ও কেন পড়বেন — হাদিস','When and why — the hadith')}</summary>
+        <blockquote>${esc(L(h.b,h.e))}</blockquote>
+        <small class="rmsrc">${L('সুনানে তিরমিযী ২৯২২ (মা‘কিল ইবনে ইয়াসার রা.)','Jami‘ at-Tirmidhi 2922 (Ma‘qil ibn Yasar)')}</small>
+        <p class="rmgr">${L('সনদের মান: ইমাম তিরমিযী (রহ.) হাদিসটিকে “গারীব” বলেছেন; পরবর্তী মুহাদ্দিসগণ (যেমন আহমদ শাকির, আলবানী) একে যঈফ বলেছেন। ফজিলতের আমলে দুর্বল হাদিস অনুযায়ী আমল করা জায়েজ — আলেমদের এই মত ইমাম নববী (রহ.) আল-আযকারের ভূমিকায় উল্লেখ করেছেন।','Grading: Imam at-Tirmidhi called it “gharib”; later hadith scholars (e.g. Ahmad Shakir, al-Albani) graded it weak (da‘if). Acting on a weak hadith for virtuous deeds is permitted — Imam an-Nawawi records this view of the scholars in the introduction of al-Adhkar.')}</p>
+        <p class="rmgr">${L('অ্যাপে সকালের মনে করানো আসে ফজরের পর (যোহরের আগে পর্যন্ত), সন্ধ্যারটি মাগরিবের পর।','The app reminds you after Fajr (until Dhuhr) and after Maghrib.')}</p></details></div>
+    <div class="rmbtns"><button class="rmb" id="rmFull">📖 ${L('পুরো সূরা','Full surah')}</button><button class="rmb main" id="rmDone">✓ ${L('পড়েছি','I recited it')}</button></div>`,'hs');
+  $('rmFull').onclick=()=>{rmClose();show('quran');setTimeout(()=>openSurah(59,{a:22}),150)};
+  $('rmDone').onclick=()=>{if(when){S.hs=S.hs||{};S.hs[dk(new Date())+'-'+when]=2;save()}rmClose();toast(L('আলহামদুলিল্লাহ ✓','Alhamdulillah ✓'));try{confetti()}catch(e){}};
+  const pb=$('rmOv').querySelector('.rmplay');pb.onclick=()=>{if(rmAud){rmStopAud();return}let i=0;const nxt=()=>{if(i>2){rmStopAud();return}rmAud=new Audio(ayUrl(59,22+i));i++;rmAud.onended=nxt;rmAud.play().catch(()=>{rmStopAud();toast(L('অডিও চালানো যায়নি','Could not play audio'))})};pb.textContent='⏸ '+L('থামান','Stop');nxt()}}
+/* --- scheduler --- */
+function rmCheck(){if(!(S.consent&&S.consent.v===1)||!S.loc)return;const c=rmCfg(),n=new Date();let T;try{T=timesFor(n)}catch(e){return}
+  if(c.pre){for(const p of FARD){const at=T[p],k=dk(n)+'-'+p,lead=c.min*60000;if(n>=at-lead&&n<at-20000&&S.rmLast!==k){if(rmBusy())return;S.rmLast=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}rmPre(p,at);return}}}
+  if(c.hashr&&!rmBusy()&&!document.hidden){const w=n>=T.fajr&&n<T.dhuhr?'m':n>=T.maghrib&&n.getDate()===T.maghrib.getDate()?'e':'';if(w){S.hs=S.hs||{};const k=dk(n)+'-'+w;if(!S.hs[k]){S.hs[k]=1;const ks=Object.keys(S.hs).sort();while(ks.length>8)delete S.hs[ks.shift()];save();rmHashr(false,w)}}}}
+setInterval(rmCheck,15000);setTimeout(rmCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(rmCheck,800)});
+function rmLabel(){const c=rmCfg();return [c.pre?L(`নামাজের ${bn(c.min)} মিনিট আগে`,`${c.min} min before`):'',c.hashr?L('সূরা হাশর','al-Hashr'):''].filter(Boolean).join(' · ')||L('বন্ধ','Off')}
+function openRmd(){const c=rmCfg();
+  openSheet(L('মনে করিয়ে দেওয়া','Reminders'),`<div class="azset" data-notr>
+    <div class="str nb"><span>⏰ ${L('প্রতি নামাজের আগে মনে করান','Remind me before each prayer')}</span><button class="tgl" id="rmPreOn" aria-pressed="${c.pre}"></button></div>
+    <p class="sub" style="margin:4px 0 8px">${L('আযানের আগে একটি কার্ড আসবে — সেই নামাজের ফজিলতের একটি হাদিস (বুখারি/মুসলিম) সহ।','A card appears before the azan, with a hadith (Bukhari/Muslim) on that prayer’s virtue.')}</p>
+    <div class="azp">${[5,10,15,20].map(m=>`<button data-rmm="${m}" aria-pressed="${c.min===m}">${L(bn(m)+' মিনিট',m+' min')}</button>`).join('')}</div>
+    <div class="str nb" style="margin-top:12px"><span>🌅 ${L('সকাল-সন্ধ্যায় সূরা হাশরের শেষ ৩ আয়াত','Surah al-Hashr last 3 ayahs, morning & evening')}</span><button class="tgl" id="rmHsOn" aria-pressed="${c.hashr}"></button></div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:flex-start"><button class="ib" id="rmTry1">▶ ${L('নামাজের কার্ড দেখুন','Preview prayer card')}</button><button class="ib" id="rmTry2">▶ ${L('সূরা হাশর দেখুন','Preview al-Hashr')}</button></div>
+    ${'Notification' in window&&Notification.permission!=='granted'?`<button class="ib" id="rmNotif" style="margin-top:8px">🔔 ${L('অ্যাপ পেছনে থাকলেও নোটিফিকেশন দিন','Also notify when the app is in the background')}</button>`:''}
+    <p class="sub" style="font-size:12.5px;margin-top:10px">${L('ওয়েব সংস্করণে অ্যাপ খোলা বা পেছনে চালু থাকলে মনে করানো কাজ করে; ফোন পুরো বন্ধ থাকলে নয়।','In the web version reminders work while the app is open or in the background, not when it is fully closed.')}</p></div>`);
+  const put=f=>{S.rm=Object.assign(rmCfg(),f);save();renderSettings()};
+  $('rmPreOn').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({pre:v})};
+  $('rmHsOn').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({hashr:v})};
+  document.querySelectorAll('[data-rmm]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rmm]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({min:+b.dataset.rmm})});
+  $('rmTry1').onclick=()=>{closeSheet();const n=new Date(),T=timesFor(n),p=FARD.find(q=>T[q]>n)||'fajr';rmPre(p,T[p]>n?T[p]:new Date(+n+rmCfg().min*60000),true)};
+  $('rmTry2').onclick=()=>{closeSheet();rmHashr(true)};
+  if($('rmNotif'))$('rmNotif').onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){$('rmNotif').remove();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications on'))}}catch(e){}}}
+/* --- Play Store build: no in-app donation link (Play Payments policy) --- */
+const PLAY=(()=>{try{if(document.referrer.startsWith('android-app://')||/[?&]play=1/.test(location.search))localStorage.setItem('noor-play','1');return localStorage.getItem('noor-play')==='1'}catch(e){return false}})();
+if(PLAY){document.documentElement.classList.add('play')}
+
 /* ---------- Jumu'ah: Friday's Dhuhr becomes Jumu'ah; a Friday page with its sunnahs (shown from Thursday Maghrib to Friday Maghrib) ---------- */
 const isFri=(d=new Date())=>d.getDay()===5;
 function jmWin(now=new Date()){const T=timesFor(now);
@@ -2262,7 +2365,7 @@ async function azPlay(p){const c=azCfg();azStopSound();
   if(c.snd==='file'){try{const b=await azFile();if(b){azAudio=new Audio(URL.createObjectURL(b));await azAudio.play();return true}}catch(e){if(e&&e.name==='NotAllowedError')return false}}
   const ok=azChime();if(ok){let n=0;azChimeT=setInterval(()=>{if(++n>=2){clearInterval(azChimeT);azChimeT=0}azChime()},4200)}return ok}
 function azStopSound(){if(azAudio){azAudio.pause();if(azAudio.src.startsWith('blob:'))try{URL.revokeObjectURL(azAudio.src)}catch(e){}azAudio=null}clearInterval(azChimeT);azChimeT=0}
-async function azShow(p,at,test){$('azOv').dataset.p=p;$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
+async function azShow(p,at,test){if(typeof rmClose==='function')rmClose();$('azOv').dataset.p=p;$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
   {const c=azCfg();let bg=c.bg&&SCENES[c.bg]?c.bg:SCN_KEYS[Math.random()*SCN_KEYS.length|0];if(p==='dhuhr'&&isFri()&&(!c.bg||c.bg==='rotate'))bg='jumua';else if(!c.bg||c.bg==='rotate'){const pref={fajr:['dawn','night'],dhuhr:['day'],asr:['day','dawn'],maghrib:['sunset'],isha:['night','lantern']}[p];if(Math.random()<.6)bg=pref[Math.random()*pref.length|0]}
    $('azScene').innerHTML=sceneSVG(bg,'az',1);$('azOv').style.background=GROUND[bg];$('azOv').classList.toggle('dk',!!SCENES[bg].dark);}
   $('azTtl').textContent=L('আযান','Azan')+(test?' · '+L('পরীক্ষা','test'):'');{const t=hm(at).split(' ');$('azTime').innerHTML=esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':'');}$('azSub').textContent=L('নামাজের সময় হয়েছে','It’s time to pray');
@@ -2445,7 +2548,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
