@@ -738,7 +738,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 .rmb{flex:1;border:0;border-radius:999px;padding:12px 14px;font:inherit;font-weight:700;font-size:14.5px;background:#eef6f6;color:#0b6f6b;cursor:pointer}.rmb.main{background:linear-gradient(135deg,#13b3a6,#0b8a86);color:#fff;box-shadow:0 6px 16px rgba(11,138,134,.35)}
 .rmbody>.rmplay{display:block;width:100%;margin:6px 0}
 html.rmon{overflow:hidden}
-.play [data-st="donate"],.play #v-donate{display:none!important}
+.play [data-st="donate"],.play #v-donate,.play [data-st="install"],.play #hmInst{display:none!important}
 @media (prefers-reduced-motion:reduce){.rmov,.rmcard,.rmic{animation:none}}
 
 .zklive{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:#eef9f6;border:1px solid #cfeeea;font-size:13.5px}.zklive>span{flex:1 1 180px;color:#0b6f6b;font-weight:600}.zklive small{flex-basis:100%;color:#5a7882;font-size:12px;line-height:1.5}
@@ -1810,7 +1810,7 @@ let instEvt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;updInst()});
 window.addEventListener('appinstalled',()=>{instEvt=null;S.instDone=1;save();updInst();toast(L('নূর ইনস্টল হয়েছে','Noor is installed'))});
-function updInst(){$('hmInst').hidden=isStandalone()||!!S.instHide||!!S.instDone}
+function updInst(){let pl=false;try{pl=localStorage.getItem('noor-play')==='1'||document.referrer.startsWith('android-app://')}catch(e){}$('hmInst').hidden=pl||isStandalone()||!!S.instHide||!!S.instDone}
 async function installApp(){
   if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
