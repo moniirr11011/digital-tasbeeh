@@ -740,6 +740,8 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 html.rmon{overflow:hidden}
 .play [data-st="donate"],.play #v-donate{display:none!important}
 @media (prefers-reduced-motion:reduce){.rmov,.rmcard,.rmic{animation:none}}
+
+.zklive{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:#eef9f6;border:1px solid #cfeeea;font-size:13.5px}.zklive>span{flex:1 1 180px;color:#0b6f6b;font-weight:600}.zklive small{flex-basis:100%;color:#5a7882;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -975,6 +977,7 @@ html.rmon{overflow:hidden}
     <div class="zkres" id="zkRes"></div>
     <div class="panel zk"><h2>১. সোনা ও রুপার আজকের দর</h2>
       <p class="sub" style="margin:0 0 8px">বাজুসের (বাংলাদেশ জুয়েলার্স সমিতি) আজকের দর লিখুন — প্রতি ভরি (১ ভরি = ১১.৬৬৪ গ্রাম)।</p>
+      <div class="zklive" id="zkLiveBox" data-notr></div>
       <label>২২ ক্যারেট সোনা, প্রতি ভরি (৳)<input type="number" inputmode="decimal" min="0" data-zk="gp"></label>
       <label>রুপা, প্রতি ভরি (৳)<input type="number" inputmode="decimal" min="0" data-zk="sp"></label>
       <div class="zkseg"><span>নিসাব ধরা হবে</span><div class="seg"><button data-nis="silver">রুপা (৫২.৫ ভরি)</button><button data-nis="gold">সোনা (৭.৫ ভরি)</button></div></div>
@@ -1065,7 +1068,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=32;
+const APPVER=33;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1768,7 +1771,23 @@ $('dnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 /* ---------- Zakat calculator (Hanafi) ---------- */
 const ZK_KEYS=['gp','sp','cash','sav','gw','sw','inv','biz','recv','oth','debt'];
 const tk=n=>'৳ '+bn(Math.round(n).toLocaleString('en-IN'));
-function openZakat(){S.zk=S.zk||{nis:'silver'};document.querySelectorAll('[data-zk]').forEach(i=>{const v=S.zk[i.dataset.zk];i.value=v||v===0?v:''});calcZakat()}
+function openZakat(){S.zk=S.zk||{nis:'silver'};document.querySelectorAll('[data-zk]').forEach(i=>{const v=S.zk[i.dataset.zk];i.value=v||v===0?v:''});calcZakat();zkLiveUI();if(!S.zk.liveAt||Date.now()-S.zk.liveAt>3*3600e3)zkLive()}
+// live rate: international spot price (api.gold-api.com, USD per troy ounce) x USD→BDT (open.er-api.com), converted to taka per vori (11.664 g)
+const ZK_VORI=11.664/31.1034768;
+function zkLiveUI(st){const z=S.zk||{},e=$("zkLiveBox");if(!e)return;
+  e.innerHTML=(st==='load'?`<span>⏳ ${L('আজকের দর আনা হচ্ছে…','Fetching today’s rate…')}</span>`:st==='err'?`<span>⚠️ ${L('লাইভ দর আনা যায়নি — ইন্টারনেট দেখুন বা নিজে লিখুন।','Could not fetch the live rate — check the connection or type it yourself.')}</span>`
+   :z.liveAt?`<span>📡 ${L('লাইভ দর','Live rate')}: ${new Date(z.liveAt).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · 1 USD = ৳${bn((z.fx||0).toFixed(2))}</span>`:'')
+   +`<button class="ib" id="zkLiveB">🔄 ${L('আজকের দর আনুন','Get today’s rate')}</button>`
+   +`<small>${L('আন্তর্জাতিক স্পট দর (gold-api.com) ও ডলার রেট (ExchangeRate-API, exchangerate-api.com) থেকে হিসাব: রুপা খাঁটি, সোনা ২২ ক্যারেট = ২৪ ক্যারেটের ২২/২৪। বাজুসের দোকান-দরের সঙ্গে পার্থক্য থাকতে পারে — চাইলে ঘরে নিজে দর লিখুন, তখন আর বদলাবে না।','Worked out from the international spot price (gold-api.com) and the dollar rate (ExchangeRate-API, exchangerate-api.com): pure silver; 22-carat gold = 22/24 of 24-carat. Local BAJUS shop rates can differ — type your own rate in the box and it will not be overwritten.')}</small>`;
+  $('zkLiveB').onclick=()=>zkLive(true)}
+async function zkLive(force){zkLiveUI('load');const j=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+  try{const [ag,au,fx]=await Promise.all([j('https://api.gold-api.com/price/XAG'),j('https://api.gold-api.com/price/XAU'),j('https://open.er-api.com/v6/latest/USD')]);
+    const bdt=fx&&fx.rates&&fx.rates.BDT,xag=+ag.price,xau=+au.price;if(!(bdt>0&&xag>0&&xau>0))throw new Error('bad');
+    const z=S.zk=S.zk||{nis:'silver'},man=z.man||{};
+    if(force||!man.sp)z.sp=Math.round(xag*ZK_VORI*bdt);if(force||!man.gp)z.gp=Math.round(xau*ZK_VORI*bdt*22/24);
+    if(force)z.man={};z.liveAt=Date.now();z.fx=bdt;save();
+    document.querySelectorAll('[data-zk]').forEach(i=>{if(i.dataset.zk==='sp'||i.dataset.zk==='gp')i.value=z[i.dataset.zk]});calcZakat();zkLiveUI()}
+  catch(e){zkLiveUI('err')}}
 function calcZakat(){
   const z=S.zk||{},v=k=>Math.max(0,parseFloat(z[k])||0),nis=z.nis==='gold'?'gold':'silver';
   document.querySelectorAll('[data-nis]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nis===nis));
@@ -1781,7 +1800,7 @@ function calcZakat(){
   $('zkRows').innerHTML=`<div><span>মোট সম্পদ</span><b>${tk(assets)}</b></div><div><span>বাদ (ঋণ)</span><b>− ${tk(v('debt'))}</b></div><div><span>নিট যাকাতযোগ্য সম্পদ</span><b>${tk(net)}</b></div><div><span>নিসাব (${nis==='gold'?'৭.৫ ভরি সোনা':'৫২.৫ ভরি রুপা'})</span><b>${price?tk(nisab):'—'}</b></div>`;
   $('zkRes').innerHTML=h;
 }
-$('v-zakat').addEventListener('input',e=>{const i=e.target.closest('[data-zk]');if(!i)return;S.zk=S.zk||{nis:'silver'};S.zk[i.dataset.zk]=i.value;save();calcZakat()});
+$('v-zakat').addEventListener('input',e=>{const i=e.target.closest('[data-zk]');if(!i)return;S.zk=S.zk||{nis:'silver'};S.zk[i.dataset.zk]=i.value;if(i.dataset.zk==='sp'||i.dataset.zk==='gp'){S.zk.man=S.zk.man||{};S.zk.man[i.dataset.zk]=1}save();calcZakat()});
 $('v-zakat').addEventListener('click',e=>{const b=e.target.closest('[data-nis]');if(b){S.zk=S.zk||{};S.zk.nis=b.dataset.nis;save();calcZakat()}});
 $('zkClear').addEventListener('click',()=>{const n=(S.zk||{}).nis||'silver',gp=(S.zk||{}).gp,sp=(S.zk||{}).sp;S.zk={nis:n,gp,sp};save();openZakat();toast('সম্পদের ঘরগুলো মোছা হয়েছে (দর রাখা হয়েছে)')});
 $('zkBack').addEventListener('click',()=>show('home'));
