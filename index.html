@@ -669,6 +669,49 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 .jmord li.fd{background:#fff6dc}.jmord li.fd::before{background:#c99a2e}.jmord li span{font-size:13px;color:var(--mute)}
 .jmwho p{margin:0;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.hjm,.hjm::after,.hjm .ic,.jmsp i,.jmar,.jmhero h2,.jmcd{animation:none!important}}
+
+/* ===== learn to pray ===== */
+.sltab{display:flex;margin:10px 0}.sltab button{flex:1}
+.slplay{text-align:center}.slstage{position:relative;width:min(260px,70vw);aspect-ratio:120/116;margin:0 auto;cursor:pointer}
+.slfr{position:absolute;inset:0;opacity:0;transform:scale(.94);transition:opacity .5s,transform .5s}.slfr.on{opacity:1;transform:none}.slfr svg{width:100%;height:100%}
+.slcap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.slcap b{font-size:16px;color:#0b8a86}
+.slpre ul{margin:0}
+.slsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.slh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.slh .n{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#13b3a6,#0b8a86);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.slh b{font-size:17px}
+.slb{display:flex;gap:12px;align-items:flex-start}.slb .pz{width:112px;flex:none;border-radius:14px;box-shadow:0 4px 12px rgba(30,130,200,.12)}
+.slb ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px;line-height:1.55}
+@media (max-width:360px){.slb{flex-direction:column;align-items:center}}
+.sx{margin-top:10px;padding:10px 12px;border-radius:14px;background:#f2fbfb;border:1px solid #cfeeea}
+.sx .ar,.sln .ar{font:400 23px/1.95 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:0 0 4px;color:#10303a}
+.sx .pr,.sln .pr{margin:0 0 4px;color:#0b6f6b;font-size:14.5px;line-height:1.6}.sx .mn{margin:0;font-size:14px;line-height:1.6}.sx small{display:block;margin-top:4px;color:#0b8a86;font-size:12px;font-weight:600}
+.slnote p{margin:0 0 8px;line-height:1.6}.slim{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}.slim input{width:20px;height:20px;accent-color:#0b8a86;flex:none;margin-top:2px}
+.slgrp h3{margin:14px 4px 6px;font-size:15px;color:#0b8a86}
+.sln{padding:0;overflow:hidden}.sln summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;cursor:pointer}.sln summary::-webkit-details-marker{display:none}
+.sln summary i{font-style:normal;font-size:20px;color:var(--mute);transition:transform .25s}.sln[open] summary i{transform:rotate(90deg)}
+.sln>p,.sln>small{margin:0 14px 8px;display:block}.sln .mn.big{font-size:15.5px;line-height:1.6;padding:10px 12px;margin:0 14px 8px;border-radius:12px;background:#eef9f3}.sln[open]{box-shadow:0 8px 22px rgba(11,138,134,.15)}
+.sltbl{overflow-x:auto}.sltbl table{width:100%;border-collapse:separate;border-spacing:4px;font-size:14px}.sltbl th{text-align:left;padding:6px;color:#0b6f6b}.sltbl td{padding:8px 6px;border-radius:10px;background:#f2f6f8;text-align:center}
+.sltbl td.f{background:#fff1cf;font-weight:800;color:#8a5a12}.sltbl td.s{background:#e3f6f2}.sltbl td.g{background:#eef2f6;color:#5a7882}
+.pzglow{animation:pzG 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pzG{50%{transform:scale(1.35);opacity:.4}}
+.pz-salam .pzturn{animation:pzT 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes pzT{0%,10%{transform:none}25%,40%{transform:rotate(18deg)}60%,75%{transform:rotate(-18deg)}90%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pzglow,.pz-salam .pzturn,.slfr{animation:none!important;transition:none}}
+
+/* ===== ayah of the day (bright) ===== */
+.panel.hquote{position:relative;overflow:hidden;text-align:center;padding:20px 16px 16px;border:1.5px solid #f1d38a;
+  background:radial-gradient(120% 80% at 50% 0%,#fffaf0 0%,#fff3d6 45%,#e9fbf4 100%);box-shadow:0 10px 26px rgba(217,164,65,.22)}
+.hquote::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);transform:translateX(-100%);animation:shine 6s ease-in-out 1.5s infinite;pointer-events:none}
+.hqorn{position:absolute;left:50%;top:0;width:min(320px,92%);transform:translateX(-50%);pointer-events:none}
+.hqtop{position:relative;margin:6px 0 6px}
+.hqbadge{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#f6c453,#e8a23a);color:#5a3500;font-weight:800;font-size:13.5px;letter-spacing:.3px;box-shadow:0 4px 12px rgba(232,162,58,.35)}
+.hqar{position:relative;font-family:"Amiri Quran",Amiri,serif;font-size:26px;line-height:2.15;direction:rtl;color:#0b5e5a;margin:4px 2px}
+.hqan{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:50%;background:#fff;border:2px solid #e8a23a;color:#b06d00;font-size:15px;line-height:1;vertical-align:middle}
+.hqen{position:relative;margin:6px 4px 2px;font-size:15px;line-height:1.6;color:#3b4a4f;font-style:italic}
+.hqsrc{display:block;color:#a87a2a;font-size:11.5px;margin-bottom:4px}
+.hqbtns{position:relative;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hqb{border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#0b6f6b;box-shadow:0 2px 8px rgba(11,111,107,.15);cursor:pointer}
+.hqb.hqread{background:linear-gradient(135deg,#13b3a6,#0b8a86);color:#fff}
+.hqb:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.hquote::after{animation:none}}
+.slsteps>li{display:block;padding:14px 16px;border-top:1px solid var(--line)}.slb ul{list-style:disc}.slb ul li{display:list-item;border:0;padding:0}.slpre li{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -788,6 +831,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
       <p class="sub" style="margin:8px 0 0">ঘরে চাপ দিয়ে আগের দিনের নামাজও চিহ্নিত করতে পারবেন।</p>
     </div>
     <button class="panel nzqz" id="nzQz" data-notr></button>
+    <button class="panel nzqz" id="nzSl" data-notr></button>
   </section>
 
   <section class="view" id="v-qibla" hidden>
@@ -837,6 +881,10 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
   <section class="view" id="v-qaza" hidden>
     <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">কাযা নামাজ</span><span style="width:44px"></span></div>
     <div id="qzBody" data-notr></div>
+  </section>
+  <section class="view" id="v-salah" hidden>
+    <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">নামাজ শিক্ষা</span><span style="width:44px"></span></div>
+    <div id="slBody" data-notr></div>
   </section>
   <section class="view" id="v-jumua" hidden>
     <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">জুমা মোবারক</span><span style="width:44px"></span></div>
@@ -987,7 +1035,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=30;
+const APPVER=31;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1161,7 +1209,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua','salah'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',salah:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();if(v==='salah')renderSalah();window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -1320,7 +1368,7 @@ function renderNamaz(){
   let wk=0,rows='<div class="nlab"><span></span>'+FARD.map(p=>`<span><i>${NZICO[p]}</i>${nm(p)}</span>`).join('')+'<span></span></div>';
   for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const key=dk(x),dd=nmDay(key),c=FARD.filter(p=>dd[p]).length;wk+=c;
     rows+=`<div class="ncol${i===0?' td':''}${c===5?' full':''}"><span class="dh"><b>${i===0?'আজ':x.toLocaleDateString(LOC(),{weekday:'short'})}</b><small>${x.toLocaleDateString(LOC(),{day:'numeric'})}</small></span>`+FARD.map(p=>`<button data-day="${key}" data-p="${p}" aria-pressed="${!!dd[p]}" aria-label="${nm(p)} ${key}"></button>`).join('')+`<span class="df">${c===5?'★':bn(c)+'/৫'}</span></div>`}
-  $('ngrid').innerHTML=rows;{const q=S.qaza&&S.qaza.t,l=q?QZ.reduce((a,k)=>a+qzLeft(k),0):0;$('nzQz').innerHTML=`<span>📋</span><span class="tx"><b>${L('কাযা নামাজ','Qaza prayers')}</b><small>${q?L(`${bn(l)}টি বাকি`,`${l} left`):L('ছুটে যাওয়া নামাজের হিসাব রাখুন','Keep count of missed prayers')}</small></span><i>›</i>`;$('nzQz').onclick=()=>show('qaza')}$('nWeek').textContent=bn(wk)+'/৩৫';
+  $('ngrid').innerHTML=rows;{const q=S.qaza&&S.qaza.t,l=q?QZ.reduce((a,k)=>a+qzLeft(k),0):0;$('nzQz').innerHTML=`<span>📋</span><span class="tx"><b>${L('কাযা নামাজ','Qaza prayers')}</b><small>${q?L(`${bn(l)}টি বাকি`,`${l} left`):L('ছুটে যাওয়া নামাজের হিসাব রাখুন','Keep count of missed prayers')}</small></span><i>›</i>`;$('nzQz').onclick=()=>show('qaza');$('nzSl').innerHTML=`<span>🧎</span><span class="tx"><b>${L('নামাজ শিক্ষা ও নিয়ত','Learn to pray & niyyat')}</b><small>${L('ছবিসহ ধাপে ধাপে হানাফি নিয়ম','Step-by-step Hanafi method with pictures')}</small></span><i>›</i>`;$('nzSl').onclick=()=>show('salah')}$('nWeek').textContent=bn(wk)+'/৩৫';
 }
 $('times').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const was=!!nmDay(today())[b.dataset.p];toggleNm(today(),b.dataset.p);if(!was){buzz(30);if(FARD.every(p=>nmDay(today())[p]))celebrate('আলহামদুলিল্লাহ! আজকের পাঁচ ওয়াক্ত সম্পূর্ণ')}});
 $('ngrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggleNm(b.dataset.day,b.dataset.p)});
@@ -1516,7 +1564,7 @@ const gregStr=d=>d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:
 /* ---------- Home ---------- */
 let hmOff=0,hmTick=null;
 const PICO={fajr:'🌄',sunrise:'🌅',dhuhr:'☀️',asr:'🌤',maghrib:'🌇',isha:'🌙'};
-const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['qaza','📋','কাযা নামাজ'],['events','🌟','ইসলামিক দিবস'],['khatam','📗','খতম পরিকল্পনা'],['durood','💚','দরুদ শরীফ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['zakat','🧮','যাকাত ক্যালকুলেটর'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
+const GRID=[['quran','📖','আল কুরআন'],['tasbih','📿','তাসবিহ'],['azkar','🤲','আযকার'],['dua','🕋','দোয়া ও দরুদ'],['salah','🧎','নামাজ শিক্ষা'],['qaza','📋','কাযা নামাজ'],['events','🌟','ইসলামিক দিবস'],['khatam','📗','খতম পরিকল্পনা'],['durood','💚','দরুদ শরীফ'],['names','✨','আল্লাহর ৯৯ নাম'],['cal','🗓','ক্যালেন্ডার'],['fast','🌙','রোজা ট্র্যাকার'],['namaz','🕌','নামাজের সময়'],['qibla','🧭','কিবলা'],['zakat','🧮','যাকাত ক্যালকুলেটর'],['donate','💝','দান করুন'],['settings','⚙️','সেটিংস']];
 function renderHome(){
   if($('v-home').hidden)return;
   const day=new Date();day.setDate(day.getDate()+hmOff);
@@ -1535,7 +1583,11 @@ async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
     let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
     const ar=QURAN[s-1][4][a-1];let en='';try{en=(await getJSON('tr/kanz/'+s+'.json'))[a-1]}catch(e){}
-    $('hmQuote').innerHTML='<h2>আজকের আয়াত</h2><div class="ar">'+esc(ar)+' <span class="an">﴿'+ad(a)+'﴾</span></div>'+(en?'<p class="en">'+esc(en)+'</p>':'')+'<button class="chip sm" data-sa="'+s+':'+a+'">সূরা '+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+' — পড়ুন ›</button> <button class="chip sm" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button>';
+    $('hmQuote').innerHTML='<svg class="hqorn" viewBox="0 0 200 60" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="1.4" opacity=".75"><path d="M0 58 Q100 -18 200 58"/><path d="M18 58 Q100 0 182 58" opacity=".6"/></g><g fill="#f4c25b"><circle cx="100" cy="12" r="3.2"/><circle cx="62" cy="22" r="1.8"/><circle cx="138" cy="22" r="1.8"/></g></svg>'
+      +'<div class="hqtop"><span class="hqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+' ✦</span></div>'
+      +'<div class="hqar">'+esc(ar)+' <span class="hqan">'+ad(a)+'</span></div>'
+      +(en?'<p class="hqen">“'+esc(en)+'”</p><small class="hqsrc" data-notr>'+L('অনুবাদ: কানযুল ঈমান (ইংরেজি)','Translation: Kanzul Iman')+'</small>':'')
+      +'<div class="hqbtns"><button class="hqb hqread" data-sa="'+s+':'+a+'">📖 সূরা '+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+' — পড়ুন ›</button><button class="hqb" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button></div>';
     $('hqShare').onclick=e=>{e.stopPropagation();shareImg({title:L('আজকের আয়াত','Ayah of the day'),ar,txt:en,ref:L('সূরা ','Surah ')+QURAN[s-1][1]+' '+bn(s)+':'+bn(a)})};
   }catch(e){$('hmQuote').hidden=true}
 }
@@ -1948,6 +2000,122 @@ function confetti(n=110){if(RM())return;const c=document.createElement('canvas')
   const t0=performance.now();(function f(t){const e=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-e/1900);x.fillStyle=p.c;if(p.s){x.beginPath();x.arc(0,0,p.r*.6,0,7);x.fill()}else x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(e<1900)requestAnimationFrame(f);else c.remove()})(t0)}
 function countUp(root){if(RM())return;(root||document).querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,t0=performance.now(),D=700;(function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=bn(v);if(k<1)requestAnimationFrame(f)})(t0)})}
 
+/* ---------- prayer positions: original faceless figures, side view facing the Qibla (right) ---------- */
+const PZ={kurta:'#0e9488',pant:'#2f4a5a',skin:'#e7b68a',cap:'#ffffff'};
+const pl=(pts,w,c)=>`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const headR=(x,y,dir)=>`<circle cx="${x}" cy="${y}" r="9" fill="${PZ.skin}"/><path d="${dir==='down'?`M${x-9} ${y} a9 9 0 0 0 0 0`:''}M${x-9.2} ${y-1}a9.2 9.2 0 0 1 18.4 0z" fill="${PZ.cap}" stroke="#d7e6ea" stroke-width="1" transform="rotate(${dir==='right'?90:dir==='down'?150:dir==='tl'?-14:dir==='tr'?14:0} ${x} ${y})"/>`;
+const MAT=`<rect x="14" y="104" width="92" height="7" rx="3" fill="#b8323a"/><rect x="16" y="105.5" width="88" height="4" rx="2" fill="none" stroke="#f2c14e" stroke-width="1"/>`;
+const PZKAABA=`<g transform="translate(108 86)"><rect width="11" height="18" rx="1" fill="#1f2328"/><rect y="4" width="11" height="2.4" fill="#e3b341"/></g>`;
+const SKIRT=(x,y,w)=>`<path d="M${x-w/2} ${y}h${w}l3 13h${-w-6}z" fill="${PZ.kurta}"/>`;
+const POSE={
+ takbir:()=>`${MAT}${pl('53,76 50,104',10,PZ.pant)}${pl('67,76 70,104',10,PZ.pant)}${SKIRT(60,70,22)}${pl('60,38 60,76',22,PZ.kurta)}${pl('50,42 41,52 46,26',7,PZ.kurta)}${pl('70,42 79,52 74,26',7,PZ.kurta)}<circle cx="46" cy="25" r="4" fill="${PZ.skin}"/><circle cx="74" cy="25" r="4" fill="${PZ.skin}"/>${headR(60,24,'up')}`,
+ qiyam:()=>`${MAT}${PZKAABA}${pl('56,76 55,104',10,PZ.pant)}${pl('60,76 63,104',10,PZ.pant)}${pl('55,104 63,104',4,PZ.pant)}${SKIRT(58,70,20)}${pl('58,38 58,78',18,PZ.kurta)}${pl('60,42 63,58 71,64',7,PZ.kurta)}<circle cx="72" cy="64" r="4" fill="${PZ.skin}"/>${headR(60,24,'up')}`,
+ ruku:()=>`${MAT}${PZKAABA}${pl('52,72 52,104',10,PZ.pant)}${pl('56,72 58,104',10,PZ.pant)}${pl('52,104 60,104',4,PZ.pant)}<path d="M44 62h16l2 16h-20z" fill="${PZ.kurta}"/>${pl('54,64 90,62',17,PZ.kurta)}${pl('86,65 60,86',7,PZ.kurta)}<circle cx="58" cy="87" r="4" fill="${PZ.skin}"/>${headR(101,62,'right')}`,
+ qawmah:()=>`${MAT}${PZKAABA}${pl('56,76 55,104',10,PZ.pant)}${pl('60,76 63,104',10,PZ.pant)}${pl('55,104 63,104',4,PZ.pant)}${SKIRT(58,70,20)}${pl('58,38 58,78',18,PZ.kurta)}${pl('61,42 63,72',7,PZ.kurta)}<circle cx="63" cy="74" r="4" fill="${PZ.skin}"/>${headR(60,24,'up')}`,
+ sajdah:()=>`${MAT}${PZKAABA}${pl('54,102 30,103',9,PZ.pant)}${pl('30,103 27,95',4,PZ.pant)}${pl('54,102 46,80',10,PZ.pant)}<path d="M38 74l14 2-2 14-14-4z" fill="${PZ.kurta}"/>${pl('46,80 77,93',16,PZ.kurta)}${pl('75,91 69,97 82,103',6,PZ.kurta)}<circle cx="84" cy="103" r="3.5" fill="${PZ.skin}"/>${headR(89,96,'down')}`,
+ jalsah:()=>`${MAT}${PZKAABA}${pl('70,102 40,103',9,PZ.pant)}${pl('37,103 35,94',4,PZ.pant)}${pl('44,94 70,100',11,PZ.pant)}<path d="M36 86h18l4 12h-24z" fill="${PZ.kurta}"/>${pl('47,93 51,56',17,PZ.kurta)}${pl('53,62 60,80 67,92',7,PZ.kurta)}<circle cx="68" cy="93" r="4" fill="${PZ.skin}"/>${headR(53,43,'tr')}`,
+ qadah:()=>`${MAT}${PZKAABA}${pl('70,102 40,103',9,PZ.pant)}${pl('37,103 35,94',4,PZ.pant)}${pl('44,94 70,100',11,PZ.pant)}<path d="M36 86h18l4 12h-24z" fill="${PZ.kurta}"/>${pl('47,93 51,56',17,PZ.kurta)}${pl('53,62 60,80 67,92',7,PZ.kurta)}<circle cx="68" cy="93" r="4" fill="${PZ.skin}"/>${pl('70,91 78,86',2.6,PZ.skin)}<circle class="pzglow" cx="79" cy="85.5" r="5" fill="none" stroke="#f2c14e" stroke-width="1.5"/>${headR(53,43,'tr')}`,
+ salam:()=>`${MAT}${pl('47,98 32,103',10,PZ.pant)}${pl('73,98 88,103',10,PZ.pant)}<path d="M44 86h32l5 14h-42z" fill="${PZ.kurta}"/>${pl('60,94 60,58',20,PZ.kurta)}${pl('51,62 46,82 52,94',7,PZ.kurta)}${pl('69,62 74,82 68,94',7,PZ.kurta)}<g class="pzturn">${headR(60,44,'up')}</g>
+   <path d="M74 30q12 4 14 16" fill="none" stroke="#0b8a86" stroke-width="2.4" stroke-dasharray="3 3" marker-end="url(#pzA)"/><path d="M46 30q-12 4-14 16" fill="none" stroke="#c99a2e" stroke-width="2.4" stroke-dasharray="3 3" marker-end="url(#pzB)"/>
+   <text x="92" y="30" font-size="10" font-weight="700" fill="#0b8a86">1</text><text x="24" y="30" font-size="10" font-weight="700" fill="#c99a2e">2</text>`};
+function poseSVG(k){return `<svg class="pz pz-${k}" viewBox="0 0 120 116" role="img" aria-hidden="true"><defs><marker id="pzA" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#0b8a86"/></marker><marker id="pzB" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#c99a2e"/></marker><radialGradient id="pzBg"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f4f8"/></radialGradient></defs><rect width="120" height="116" rx="14" fill="url(#pzBg)"/>${POSE[k]()}</svg>`}
+
+/* ---------- Learn to pray (Hanafi): steps with pictures, niyyat, rak'ah table ---------- */
+// Arabic of every recited text comes from Hisnul Muslim (azkar data) with its reference; the Hanafi qunut wording follows the Hanafi books.
+const SX={
+ thana:{ar:'سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ, وَتَبارَكَ اسْمُكَ, وَتَعَالَى جَدُّكَ, وَلاَ إِلَهَ غَيْرُكَ',pr:'সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুকা',mb:'হে আল্লাহ! আপনি পবিত্র, সকল প্রশংসা আপনার; আপনার নাম বরকতময়, আপনার মহিমা সুউচ্চ, আপনি ছাড়া কোনো উপাস্য নেই।',me:'Glory be to You, O Allah, and praise; blessed is Your name, exalted is Your majesty, and there is no god but You.',r:'আবু দাউদ, তিরমিযী (হিসনুল মুসলিম)',re:'Abu Dawud, at-Tirmidhi (Hisnul Muslim)'},
+ taawwuz:{ar:'أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ',pr:'আউযু বিল্লাহি মিনাশ শাইতানির রাজীম',mb:'বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় চাই।',me:'I seek refuge in Allah from the accursed Satan.'},
+ ruku:{ar:'سُبْحانَ رَبِّيَ الْعَظِيمِ',pr:'সুবহানা রাব্বিয়াল আযীম (৩ বার)',mb:'আমার মহান রব পবিত্র।',me:'Glory be to my Lord, the Magnificent. (3 times)',r:'আবু দাউদ, তিরমিযী (হিসনুল মুসলিম)',re:'Abu Dawud, at-Tirmidhi (Hisnul Muslim)'},
+ sami:{ar:'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ',pr:'সামিআল্লাহু লিমান হামিদাহ',mb:'যে আল্লাহর প্রশংসা করে, আল্লাহ তা শোনেন।',me:'Allah hears the one who praises Him.',r:'সহিহ বুখারি (হিসনুল মুসলিম)',re:'Sahih al-Bukhari (Hisnul Muslim)'},
+ hamd:{ar:'رَبَّنَا وَلَكَ الْحَمْدُ',pr:'রাব্বানা ওয়া লাকাল হামদ',mb:'হে আমাদের রব! সকল প্রশংসা আপনার।',me:'Our Lord, and to You belongs all praise.',r:'সহিহ বুখারি (হিসনুল মুসলিম)',re:'Sahih al-Bukhari (Hisnul Muslim)'},
+ sujud:{ar:'سُبْحَانَ رَبِّيَ الأَعْلَى',pr:'সুবহানা রাব্বিয়াল আ‘লা (৩ বার)',mb:'আমার সর্বোচ্চ রব পবিত্র।',me:'Glory be to my Lord, the Most High. (3 times)',r:'আবু দাউদ, তিরমিযী (হিসনুল মুসলিম)',re:'Abu Dawud, at-Tirmidhi (Hisnul Muslim)'},
+ jalsah:{ar:'رَبِّ اغْفِرْ لِي, رَبِّ اغْفِرْ لِي',pr:'রাব্বিগফিরলী, রাব্বিগফিরলী',mb:'হে আমার রব! আমাকে ক্ষমা করুন।',me:'My Lord, forgive me. My Lord, forgive me.',r:'আবু দাউদ (হিসনুল মুসলিম)',re:'Abu Dawud (Hisnul Muslim)'},
+ tashahhud:{ar:'التَّحِيَّاتُ لِلَّهِ, وَالصَّلَواتُ, وَالطَّيِّباتُ, السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ, السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسولُهُ',pr:'আত্তাহিয়্যাতু লিল্লাহি ওয়াস সালাওয়াতু ওয়াত তাইয়্যিবাতু, আসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ, আসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন। আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহ।',mb:'সকল সম্মান, সালাত ও পবিত্রতা আল্লাহর জন্য। হে নবী! আপনার উপর সালাম, আল্লাহর রহমত ও বরকত। আমাদের উপর এবং আল্লাহর নেক বান্দাদের উপর সালাম। আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মাদ ﷺ তাঁর বান্দা ও রাসূল।',me:'All greetings, prayers and good things are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and that Muhammad is His servant and Messenger.',r:'সহিহ বুখারি, সহিহ মুসলিম (হিসনুল মুসলিম)',re:'Sahih al-Bukhari, Sahih Muslim (Hisnul Muslim)'},
+ durood:{ar:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ, وَعَلَى آلِ مُحَمَّدٍ, كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ, وَعَلَى آلِ إِبْرَاهِيمَ, إِنَّكَ حَمِيدٌ مَجِيدٌ, اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ, كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ, إِنَّكَ حَمِيدٌ مَجِيدٌ',pr:'আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিও ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিও ওয়া আলা আলি মুহাম্মাদ, কামা বারাকতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ।',mb:'হে আল্লাহ! মুহাম্মাদ ﷺ ও তাঁর পরিবারের উপর রহমত বর্ষণ করুন, যেমন ইবরাহীম (আ.) ও তাঁর পরিবারের উপর করেছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত। হে আল্লাহ! মুহাম্মাদ ﷺ ও তাঁর পরিবারের উপর বরকত দিন, যেমন ইবরাহীম (আ.) ও তাঁর পরিবারের উপর দিয়েছেন; নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।',me:'O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.',r:'সহিহ বুখারি (হিসনুল মুসলিম)',re:'Sahih al-Bukhari (Hisnul Muslim)'},
+ dua:{ar:'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً, وَلاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ, فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي, إِنَّكَ أَنْتَ الغَفورُ الرَّحيمُ',pr:'আল্লাহুম্মা ইন্নী যালামতু নাফসী যুলমান কাসীরা, ওয়ালা ইয়াগফিরুয যুনূবা ইল্লা আনতা, ফাগফিরলী মাগফিরাতাম মিন ইনদিকা ওয়ারহামনী, ইন্নাকা আনতাল গাফূরুর রাহীম।',mb:'হে আল্লাহ! আমি নিজের উপর অনেক জুলুম করেছি, আর আপনি ছাড়া কেউ গুনাহ মাফ করতে পারে না। তাই আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং দয়া করুন; নিশ্চয়ই আপনি ক্ষমাশীল, পরম দয়ালু।',me:'O Allah, I have wronged myself greatly and none forgives sins but You, so forgive me with forgiveness from You and have mercy on me; You are the Forgiving, the Merciful.',r:'সহিহ বুখারি, সহিহ মুসলিম (হিসনুল মুসলিম)',re:'Sahih al-Bukhari, Sahih Muslim (Hisnul Muslim)'},
+ salam:{ar:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ',pr:'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ',mb:'আপনাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।',me:'Peace be upon you and the mercy of Allah.',r:'ডানে ও বামে সালাম: সহিহ মুসলিম ৫৮২',re:'Salam to the right and left: Sahih Muslim 582'},
+ qunut:{ar:'اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ',pr:'আল্লাহুম্মা ইন্না নাসতাঈনুকা ওয়া নাসতাগফিরুকা ওয়া নু’মিনু বিকা ওয়া নাতাওয়াক্কালু আলাইকা ওয়া নুসনী আলাইকাল খাইর, ওয়া নাশকুরুকা ওয়ালা নাকফুরুকা ওয়া নাখলাউ ওয়া নাতরুকু মাই ইয়াফজুরুক। আল্লাহুম্মা ইয়্যাকা না’বুদু ওয়া লাকা নুসাল্লী ওয়া নাসজুদু ওয়া ইলাইকা নাস‘আ ওয়া নাহফিদু ওয়া নারজূ রাহমাতাকা ওয়া নাখশা আযাবাকা ইন্না আযাবাকা বিল কুফফারি মুলহিক।',mb:'হে আল্লাহ! আমরা আপনার সাহায্য চাই, ক্ষমা চাই, আপনার উপর ঈমান আনি ও ভরসা করি, আপনার উত্তম প্রশংসা করি, কৃতজ্ঞ হই, অকৃতজ্ঞ হই না; যে আপনার অবাধ্য হয় তাকে আমরা ত্যাগ করি। হে আল্লাহ! আমরা শুধু আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই ছুটে যাই; আপনার রহমতের আশা করি ও আযাবকে ভয় করি — নিশ্চয়ই আপনার আযাব কাফিরদের ঘিরে ধরবে।',me:'O Allah, we seek Your help and forgiveness, believe in You and rely on You, praise You with all good, thank You and are not ungrateful, and we abandon whoever disobeys You. O Allah, You alone we worship; to You we pray and prostrate, to You we hasten; we hope for Your mercy and fear Your punishment — Your punishment will surely reach the disbelievers.',r:'হানাফি কিতাবের শব্দে; মূল: হযরত উমর (রা.)-এর কুনুত, সুনানে কুবরা বায়হাকি',re:'Wording of the Hanafi books; origin: the qunut of Umar (ra), al-Bayhaqi’s Sunan al-Kubra'}};
+function sxCard(k){const x=SX[k];return `<div class="sx"><p class="ar">${x.ar}</p><p class="pr">${x.pr}</p><p class="mn">${L(x.mb,x.me)}</p>${x.r?`<small>${L(x.r,x.re)}</small>`:''}</div>`}
+const STEPS=[
+ {p:'takbir',bn:'নিয়ত ও তাকবিরে তাহরিমা',en:'Niyyah and the opening takbir',b:['মনে মনে নিয়ত করুন কোন নামাজ পড়ছেন (নিচে “নিয়ত” দেখুন)।','পুরুষ: দুই হাত কানের লতি পর্যন্ত তুলুন, হাতের তালু কিবলার দিকে। নারী: কাঁধ পর্যন্ত, হাত চাদরের ভেতরে রেখে।','বলুন: “আল্লাহু আকবার”।'],e:['Make the intention in your heart for the prayer you are praying (see “Niyyat” below).','Men: raise both hands to the earlobes, palms facing the Qibla. Women: to the shoulders, hands kept under the shawl.','Say: “Allahu Akbar”.']},
+ {p:'qiyam',bn:'কিয়াম ও সানা',en:'Standing and the thana',b:['পুরুষ: নাভির নিচে ডান হাত বাম হাতের উপর রেখে বাঁধুন। নারী: বুকের উপর ডান হাতের তালু বাম হাতের উপর রাখুন।','দৃষ্টি সিজদার জায়গায় রাখুন, তারপর নিচের সানা পড়ুন।'],e:['Men: fold the right hand over the left below the navel. Women: place the right palm over the left hand on the chest.','Keep your eyes on the place of sajdah and recite the thana below.'],t:['thana']},
+ {p:'qiyam',bn:'কিরাত — সূরা ফাতিহা ও আরেকটি সূরা',en:'Recitation — al-Fatiha and another surah',b:['আউযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা পড়ুন; শেষে নিচু স্বরে “আমীন” বলুন।','তারপর অন্তত একটি ছোট সূরা বা তিন আয়াত পড়ুন (যেমন সূরা ইখলাস)।','ফরজের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা; সুন্নাত, নফল ও বিতরের সব রাকাতে ফাতিহার সাথে সূরা মেলাতে হয়।'],e:['Say a‘udhu billah and bismillah, recite al-Fatiha and say “Amin” softly at the end.','Then recite at least one short surah or three verses (such as al-Ikhlas).','In the 3rd and 4th rak‘ah of a fard prayer recite only al-Fatiha; in every rak‘ah of sunnah, nafl and witr add a surah.'],t:['taawwuz'],q:1},
+ {p:'ruku',bn:'রুকু',en:'Ruku (bowing)',b:['“আল্লাহু আকবার” বলে রুকুতে যান।','পিঠ ও মাথা সমান রাখুন; আঙুল ছড়িয়ে হাঁটু ধরুন (পুরুষ)। নারী অল্প ঝুঁকবেন, আঙুল মিলিয়ে হাঁটুর উপর রাখবেন।','অন্তত ৩ বার পড়ুন:'],e:['Say “Allahu Akbar” and bow.','Keep the back and head level and grasp the knees with fingers spread (men). Women bow a little less and rest joined fingers on the knees.','Say at least 3 times:'],t:['ruku']},
+ {p:'qawmah',bn:'কওমা — রুকু থেকে সোজা দাঁড়ানো',en:'Qawmah — rising from ruku',b:['উঠতে উঠতে বলুন “সামিআল্লাহু লিমান হামিদাহ” (ইমাম ও একা নামাজি)।','সম্পূর্ণ সোজা হয়ে দাঁড়িয়ে বলুন “রাব্বানা ওয়া লাকাল হামদ” (মুক্তাদি শুধু এটি বলবেন)।'],e:['While rising say “Sami‘Allahu liman hamidah” (imam and someone praying alone).','Stand fully straight and say “Rabbana wa lakal hamd” (a follower says only this).'],t:['sami','hamd']},
+ {p:'sajdah',bn:'সিজদা',en:'Sajdah (prostration)',b:['“আল্লাহু আকবার” বলে প্রথমে হাঁটু, তারপর হাত, তারপর নাক ও কপাল মাটিতে রাখুন।','পুরুষ: বাহু পাঁজর থেকে ও পেট উরু থেকে আলাদা রাখুন, কনুই মাটিতে নয়। নারী: শরীর গুটিয়ে, বাহু শরীরের সাথে মিলিয়ে রাখবেন।','পায়ের আঙুল কিবলামুখী রাখুন এবং অন্তত ৩ বার পড়ুন:'],e:['Say “Allahu Akbar” and place first the knees, then the hands, then the nose and forehead on the ground.','Men: keep the arms away from the sides and the stomach away from the thighs, elbows off the ground. Women: keep the body compact, arms close to the body.','Point the toes towards the Qibla and say at least 3 times:'],t:['sujud']},
+ {p:'jalsah',bn:'জলসা — দুই সিজদার মাঝে বসা',en:'Jalsah — sitting between the two sajdahs',b:['“আল্লাহু আকবার” বলে বাম পা বিছিয়ে তার উপর বসুন, ডান পা খাড়া রাখুন, হাত উরুর উপর।','স্থির হয়ে কিছুক্ষণ বসুন (চাইলে নিচের দোয়া পড়ুন), তারপর “আল্লাহু আকবার” বলে দ্বিতীয় সিজদা করুন।'],e:['Say “Allahu Akbar”, sit on the left foot with the right foot upright and hands on the thighs.','Sit still for a moment (you may say the dua below), then say “Allahu Akbar” and make the second sajdah.'],t:['jalsah']},
+ {p:'qiyam',bn:'দ্বিতীয় রাকাত',en:'The second rak‘ah',b:['দ্বিতীয় সিজদার পর “আল্লাহু আকবার” বলে সোজা দাঁড়িয়ে যান।','এবার সানা ও আউযুবিল্লাহ নেই — বিসমিল্লাহ, সূরা ফাতিহা ও আরেকটি সূরা পড়ে আগের মতো রুকু ও দুই সিজদা করুন।'],e:['After the second sajdah say “Allahu Akbar” and stand up.','No thana or a‘udhu billah now — say bismillah, recite al-Fatiha and a surah, then ruku and two sajdahs as before.']},
+ {p:'qadah',bn:'বৈঠক — তাশাহহুদ',en:'Sitting — the tashahhud',b:['দ্বিতীয় রাকাতের দুই সিজদার পর জলসার মতো বসে তাশাহহুদ (আত্তাহিয়্যাতু) পড়ুন।','নামাজ ৩ বা ৪ রাকাতের হলে তাশাহহুদের পর “আল্লাহু আকবার” বলে দাঁড়িয়ে বাকি রাকাত পড়ুন।','নারী: দুই পা ডান দিকে বের করে বাম নিতম্বের উপর বসবেন।'],e:['After the two sajdahs of the 2nd rak‘ah sit as in jalsah and recite the tashahhud (at-tahiyyat).','In a 3 or 4 rak‘ah prayer stand up after the tashahhud with “Allahu Akbar” for the remaining rak‘ahs.','Women: sit on the left hip with both feet brought out to the right.'],t:['tashahhud']},
+ {p:'qadah',bn:'শেষ বৈঠক — দরুদ ও দোয়া',en:'The final sitting — durood and dua',b:['শেষ রাকাতে তাশাহহুদের পর দরুদে ইবরাহীম পড়ুন, তারপর দোয়া।'],e:['In the last rak‘ah, after the tashahhud, recite Durood-e-Ibrahimi and then a dua.'],t:['durood','dua']},
+ {p:'salam',bn:'সালাম ফেরানো',en:'Ending with salam',b:['প্রথমে ডান দিকে মুখ ফিরিয়ে, তারপর বাম দিকে ফিরিয়ে বলুন:'],e:['Turn your face first to the right and then to the left, saying:'],t:['salam']}];
+// niyyat — customary Arabic wording used in Bangladesh, built from fixed parts
+const NR={2:['رَكْعَتَيْ','রাক‘আতাই','দুই','two'],3:['ثَلَاثَ رَكَعَاتِ','সালাসা রাক‘আতি','তিন','three'],4:['أَرْبَعَ رَكَعَاتِ','আরবা‘আ রাক‘আতি','চার','four']};
+const NT={fard:['فَرْضُ اللّٰهِ تَعَالٰى','ফারদুল্লাহি তা‘আলা','ফরজ','fard'],sunnah:['سُنَّةُ رَسُولِ اللّٰهِ تَعَالٰى','সুন্নাতু রাসূলিল্লাহি তা‘আলা','সুন্নাত','sunnah'],wajib:['وَاجِبُ اللّٰهِ تَعَالٰى','ওয়াজিবুল্লাহি তা‘আলা','ওয়াজিব','wajib'],nafl:['نَفْلًا','নাফলান','নফল','nafl']};
+const NP={fajr:['صَلَاةِ الْفَجْرِ','সালাতিল ফাজরি','ফজরের','Fajr'],dhuhr:['صَلَاةِ الظُّهْرِ','সালাতিয যুহরি','যোহরের','Dhuhr'],asr:['صَلَاةِ الْعَصْرِ','সালাতিল আসরি','আসরের','Asr'],maghrib:['صَلَاةِ الْمَغْرِبِ','সালাতিল মাগরিবি','মাগরিবের','Maghrib'],isha:['صَلَاةِ الْعِشَاءِ','সালাতিল ইশা-ই','এশার','Isha'],witr:['صَلَاةِ الْوِتْرِ','সালাতিল বিতরি','বিতরের','Witr'],jumua:['صَلَاةِ الْجُمُعَةِ','সালাতিল জুমু‘আতি','জুমার','Jumu’ah'],
+ tarawih:['صَلَاةِ التَّرَاوِيحِ','সালাতিত তারাবীহ','তারাবীহর','Taraweeh'],tahajjud:['صَلَاةِ التَّهَجُّدِ','সালাতিত তাহাজ্জুদি','তাহাজ্জুদের','Tahajjud'],ishraq:['صَلَاةِ الْإِشْرَاقِ','সালাতিল ইশরাকি','ইশরাকের','Ishraq'],duha:['صَلَاةِ الضُّحٰى','সালাতিদ দুহা','চাশতের','Chasht (Duha)'],awwabin:['صَلَاةِ الْأَوَّابِينَ','সালাতিল আওয়াবীন','আওয়াবীনের','Awwabin'],wudu:['تَحِيَّةِ الْوُضُوءِ','তাহিয়্যাতিল উযূ','তাহিয়্যাতুল উযুর','Tahiyyat al-Wudu'],masjid:['تَحِيَّةِ الْمَسْجِدِ','তাহিয়্যাতিল মাসজিদ','তাহিয়্যাতুল মসজিদের','Tahiyyat al-Masjid'],fitr:['صَلَاةِ عِيدِ الْفِطْرِ','সালাতি ঈদিল ফিতরি','ঈদুল ফিতরের','Eid al-Fitr'],adha:['صَلَاةِ عِيدِ الْأَضْحٰى','সালাতি ঈদিল আযহা','ঈদুল আযহার','Eid al-Adha']};
+const NIY=[
+ {g:['পাঁচ ওয়াক্ত','The five daily prayers'],it:[['fajr',2,'sunnah'],['fajr',2,'fard'],['dhuhr',4,'sunnah'],['dhuhr',4,'fard'],['dhuhr',2,'sunnah'],['asr',4,'sunnah'],['asr',4,'fard'],['maghrib',3,'fard'],['maghrib',2,'sunnah'],['isha',4,'sunnah'],['isha',4,'fard'],['isha',2,'sunnah'],['witr',3,'wajib']]},
+ {g:['জুমা','Jumu’ah'],it:[['jumua',4,'sunnah','qabl'],['jumua',2,'fard','imam'],['jumua',4,'sunnah','bad'],['jumua',2,'sunnah']]},
+ {g:['দুই ঈদ','The two Eids'],it:[['fitr',2,'wajib','eid'],['adha',2,'wajib','eid']]},
+ {g:['জানাযা','Janazah'],it:[['janazah']]},
+ {g:['রমজান ও নফল','Ramadan and nafl'],it:[['tarawih',2,'sunnah'],['tahajjud',2,'nafl'],['ishraq',2,'nafl'],['duha',2,'nafl'],['awwabin',2,'nafl'],['wudu',2,'nafl'],['masjid',2,'nafl']]},
+ {g:['কাযা নামাজ','Qaza (make-up)'],it:[['dhuhr',4,'fard','qaza']]}];
+let NIMAM=false;
+function niyText(it){
+  const [p,n,t,x]=it,KB=['مُتَوَجِّهًا إِلٰى جِهَةِ الْكَعْبَةِ الشَّرِيفَةِ اللّٰهُ أَكْبَرُ','মুতাওয়াজ্জিহান ইলা জিহাতিল কা‘বাতিশ শারীফাতি, আল্লাহু আকবার'],IM=['اِقْتَدَيْتُ بِهٰذَا الْإِمَامِ','ইকতাদাইতু বিহাযাল ইমাম'];
+  if(p==='janazah'){return {t:L('জানাযার নামাজ (৪ তাকবির, ফরজে কিফায়া)','Janazah prayer (4 takbirs, fard kifayah)'),ar:'نَوَيْتُ أَنْ أُؤَدِّيَ لِلّٰهِ تَعَالٰى أَرْبَعَ تَكْبِيرَاتِ صَلَاةِ الْجَنَازَةِ فَرْضُ الْكِفَايَةِ، اَلثَّنَاءُ لِلّٰهِ تَعَالٰى، وَالصَّلَاةُ عَلَى النَّبِيِّ، وَالدُّعَاءُ لِهٰذَا الْمَيِّتِ، '+IM[0]+'، '+KB[0],pr:'নাওয়াইতু আন উআদ্দিয়া লিল্লাহি তা‘আলা আরবা‘আ তাকবীরাতি সালাতিল জানাযাতি ফারদুল কিফায়াতি, আসসানাউ লিল্লাহি তা‘আলা, ওয়াস সালাতু আলান নাবিয়্যি, ওয়াদ দু‘আউ লিহাযাল মাইয়্যিতি, '+IM[1]+', '+KB[1],mb:'আমি কিবলামুখী হয়ে এই ইমামের পেছনে আল্লাহর উদ্দেশে জানাযার চার তাকবিরের ফরজে কিফায়া নামাজের নিয়ত করছি — সানা আল্লাহর জন্য, দরুদ নবী ﷺ-এর জন্য, দোয়া এই মৃত ব্যক্তির জন্য। আল্লাহু আকবার।',me:'Facing the Qibla, behind this imam, I intend the four-takbir Janazah prayer (fard kifayah) for Allah — the praise for Allah, the durood for the Prophet ﷺ and the dua for this deceased. Allahu Akbar.',note:L('মৃত ব্যক্তি নারী হলে “লিহাযাল মাইয়্যিতি”-র স্থলে “লিহাযিহিল মাইয়্যিতাতি” (لِهٰذِهِ الْمَيِّتَةِ) বলুন।','If the deceased is a woman, say “li-hadhihil mayyitah” (لِهٰذِهِ الْمَيِّتَةِ) instead.')}}
+  const im=x==='imam'||x==='eid'||(NIMAM&&(t==='fard'||p==='witr'||p==='tarawih')&&x!=='qaza'),eid=x==='eid',qz=x==='qaza',P=NP[p],R=NR[n],T=NT[t];
+  const pAr=qz?P[0]+' الْفَائِتَةِ':P[0],pPr=qz?P[1]+'ল ফায়িতাতি':P[1];
+  const ar=`نَوَيْتُ أَنْ أُصَلِّيَ لِلّٰهِ تَعَالٰى ${R[0]} ${pAr}${eid?' مَعَ سِتِّ تَكْبِيرَاتٍ':''} ${T[0]}${im?'، '+IM[0]:''}، ${KB[0]}`;
+  const pr=`নাওয়াইতু আন উসাল্লিয়া লিল্লাহি তা‘আলা ${R[1]} ${pPr}${eid?' মা‘আ সিত্তি তাকবীরাতিন':''} ${T[1]}${im?', '+IM[1]:''}, ${KB[1]}`;
+  const ttl=L(`${P[2]} ${R[2]} রাকাত ${T[2]}${x==='qabl'?' (কাবলাল জুমা)':x==='bad'?' (বা‘দাল জুমা)':''}${qz?' — কাযা':''}`,`${P[3]} — ${n} rak‘ah ${T[3]}${x==='qabl'?' (before)':x==='bad'?' (after)':''}${qz?' — qaza':''}`);
+  const mb=`আমি কিবলামুখী হয়ে ${im?'এই ইমামের পেছনে ':''}আল্লাহর উদ্দেশে ${qz?'কাযা হয়ে যাওয়া ':''}${P[2]} ${R[2]} রাকাত ${T[2]} নামাজ${eid?' ছয় তাকবিরের সাথে':''} আদায়ের নিয়ত করছি। আল্লাহু আকবার।`;
+  const me=`Facing the Qibla${im?', behind this imam':''}, I intend to pray ${R[3]} rak‘ah ${T[3]} of ${qz?'my missed ':''}${P[3]}${eid?' with six extra takbirs':''} for Allah. Allahu Akbar.`;
+  const note=qz?L('অনেক কাযা থাকলে অন্তত নিয়তে রাখুন যে এটি কাযা এবং কোন নামাজের (যেমন যোহর)।','If you have many, at least intend that it is a make-up and which prayer it is (e.g. Dhuhr).'):eid?L('ঈদের নামাজ ইমামের সাথে জামাতে পড়তে হয়।','The Eid prayer is prayed in congregation behind an imam.'):'';
+  return {t:ttl,ar,pr,mb,me,note}}
+let SLT=0;
+function renderSalah(tab){tab=tab||$('slBody').dataset.tab||'steps';$('slBody').dataset.tab=tab;
+  const segs=`<div class="seg sltab">${[['steps',L('ধাপে ধাপে','Step by step')],['niyyat',L('নিয়ত','Niyyat')],['rakah',L('রাকাত সংখ্যা','Rak‘ah count')]].map(([k,t])=>`<button data-sl="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>`;
+  let h='';
+  if(tab==='steps'){
+    h=`<div class="panel slplay"><div class="slstage" id="slStage">${['takbir','qiyam','ruku','qawmah','sajdah','jalsah','sajdah','qadah','salam'].map((k,i)=>`<div class="slfr${i?'':' on'}">${poseSVG(k)}</div>`).join('')}</div>
+        <div class="slcap"><b id="slCap"></b><button class="ib" id="slPlay">▶ ${L('এক রাকাত দেখুন','Watch one rak‘ah')}</button></div></div>
+      <div class="panel slpre"><h2>${L('নামাজের আগে যা জরুরি','Before you pray')}</h2><ul>
+        <li><span>${L('অজু থাকা এবং শরীর, কাপড় ও জায়গা পবিত্র হওয়া','Wudu, and a clean body, clothes and place')}</span></li>
+        <li><span>${L('সতর ঢাকা (পুরুষ: নাভি থেকে হাঁটু; নারী: মুখ, হাতের কবজি ও পায়ের পাতা ছাড়া পুরো শরীর)','Covering the awrah (men: navel to knee; women: all except the face, hands and feet)')}</span></li>
+        <li><span>${L('কিবলামুখী হওয়া ও নামাজের ওয়াক্ত হওয়া','Facing the Qibla, and the prayer’s time having begun')}</span></li>
+        <li><span>${L('নিয়ত করা','Making the niyyah')}</span></li></ul></div>
+      <ol class="slsteps">${STEPS.map((s,i)=>`<li class="panel"><div class="slh"><span class="n">${bn(i+1)}</span><b>${L(s.bn,s.en)}</b></div><div class="slb">${poseSVG(s.p)}<ul>${(S.lang==='bn'?s.b:s.e).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        ${s.q?`<div class="row" style="margin:8px 0 0;gap:8px;justify-content:flex-start;flex-wrap:wrap"><button class="ib" data-sura="1">📖 ${L('সূরা ফাতিহা','Surah al-Fatiha')}</button><button class="ib" data-sura="112">📖 ${L('সূরা ইখলাস','Surah al-Ikhlas')}</button></div>`:''}${(s.t||[]).map(sxCard).join('')}</li>`).join('')}</ol>
+      <div class="panel"><h2>${L('বিতর নামাজ (৩ রাকাত, ওয়াজিব)','Witr (3 rak‘ah, wajib)')}</h2><p class="sub">${L('মাগরিবের মতো দুই রাকাত পড়ে তাশাহহুদের পর দাঁড়ান। তৃতীয় রাকাতে ফাতিহা ও সূরার পর “আল্লাহু আকবার” বলে কান পর্যন্ত হাত তুলে আবার বাঁধুন এবং দোয়া কুনুত পড়ুন, তারপর রুকুতে যান।','Pray two rak‘ahs as in Maghrib and stand after the tashahhud. In the third, after al-Fatiha and a surah, say “Allahu Akbar”, raise the hands to the ears, fold them again and recite Dua-e-Qunut, then go into ruku.')}</p>${sxCard('qunut')}</div>
+      <div class="panel slsrc"><small>${L('পদ্ধতি: হানাফি ফিকহ — রদ্দুল মুহতার (নারী-পুরুষের পার্থক্য সহ)। দোয়ার আরবি পাঠ: হিসনুল মুসলিম। ছবিগুলো নূরের জন্য নিজস্বভাবে আঁকা।','Method: Hanafi fiqh — Radd al-Muhtar (including the differences for women). Arabic of the duas: Hisnul Muslim. The pictures are drawn originally for Noor.')}</small></div>`;
+  }else if(tab==='niyyat'){
+    h=`<div class="panel slnote"><p>${L('নিয়ত হলো অন্তরের সংকল্প — মনে মনে জানা যে কোন নামাজ পড়ছেন, এটুকুই জরুরি। মুখে বলা মুস্তাহাব (ফতোয়ায়ে রজভিয়া), এবং বাংলাসহ যেকোনো ভাষায় বলা যায়। নিচের আরবি শব্দগুলো বাংলাদেশে প্রচলিত রূপ — এগুলো হাদিসের বাক্য নয়।','The niyyah is the resolve of the heart — knowing which prayer you are praying is what is required. Saying it aloud is mustahab (Fatawa Razaviyyah) and may be said in any language, including Bangla. The Arabic below is the wording customary in Bangladesh — it is not a hadith text.')}</p>
+      <label class="slim"><input type="checkbox" id="slImam" ${NIMAM?'checked':''}> ${L('ইমামের পেছনে জামাতে পড়ছি (“ইকতাদাইতু বিহাযাল ইমাম” যোগ হবে)','Praying behind an imam (adds “iqtadaytu bi hadhal imam”)')}</label></div>
+      ${NIY.map(g=>`<div class="slgrp"><h3>${L(g.g[0],g.g[1])}</h3>${g.it.map(it=>{const x=niyText(it);return `<details class="panel sln"><summary><b>${x.t}</b><i>›</i></summary><p class="mn big">${L(x.mb,x.me)}</p><p class="ar">${x.ar}</p><p class="pr">${x.pr}</p>${x.note?`<small class="sub">${x.note}</small>`:''}</details>`}).join('')}</div>`).join('')}`;
+  }else{
+    const row=(n,a)=>`<tr><th>${n}</th>${a.map(c=>`<td class="${c[1]||''}">${c[0]}</td>`).join('')}</tr>`,S2=L('সুন্নাত','Sunnah'),F=L('ফরজ','Fard'),W=L('ওয়াজিব','Wajib'),G=L('সুন্নাত*','Sunnah*');
+    h=`<div class="panel"><h2>${L('প্রতি ওয়াক্তের রাকাত (হানাফি)','Rak‘ahs of each prayer (Hanafi)')}</h2><div class="sltbl"><table>
+      <tr><th></th><th>${L('আগে','Before')}</th><th>${L('ফরজ','Fard')}</th><th>${L('পরে','After')}</th></tr>
+      ${row(L('ফজর','Fajr'),[[bn(2)+' '+S2,'s'],[bn(2),'f'],['—']])}
+      ${row(L('যোহর','Dhuhr'),[[bn(4)+' '+S2,'s'],[bn(4),'f'],[bn(2)+' '+S2,'s']])}
+      ${row(L('আসর','Asr'),[[bn(4)+' '+G,'g'],[bn(4),'f'],['—']])}
+      ${row(L('মাগরিব','Maghrib'),[['—'],[bn(3),'f'],[bn(2)+' '+S2,'s']])}
+      ${row(L('এশা','Isha'),[[bn(4)+' '+G,'g'],[bn(4),'f'],[bn(2)+' '+S2+' + '+bn(3)+' '+W+' ('+L('বিতর','Witr')+')','s']])}
+      ${row(L('জুমা','Jumu’ah'),[[bn(4)+' '+S2,'s'],[bn(2),'f'],[bn(4)+' + '+bn(2)+' '+S2,'s']])}
+      </table></div>
+      <p class="sub" style="font-size:12.5px">${L('* গাইরে মুয়াক্কাদা (পড়লে সওয়াব, ছাড়লে গুনাহ নেই)। ফজরের আগে ২ ও যোহরের আগে ৪ রাকাত নবী ﷺ কখনো ছাড়তেন না (সহিহ বুখারি ১১৮২); যোহর, মাগরিব ও এশার পরে ২ রাকাত (সহিহ বুখারি ১১৬৯)। দিনে-রাতে ১২ রাকাত সুন্নাতে জান্নাতে ঘর (সহিহ মুসলিম ৭২৮)। জুমার ক্রম: সহিহ মুসলিম ৮৮১ ও রদ্দুল মুহতার।','* Ghayr mu’akkadah (rewarded if prayed, no sin if left). The Prophet ﷺ never left 2 before Fajr and 4 before Dhuhr (Sahih al-Bukhari 1182); 2 after Dhuhr, Maghrib and Isha (Sahih al-Bukhari 1169). Twelve sunnah rak‘ahs a day earn a house in Paradise (Sahih Muslim 728). Jumu’ah: Sahih Muslim 881 and Radd al-Muhtar.')}</p></div>`;
+  }
+  $('slBody').innerHTML=segs+h;
+  $('slBody').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>renderSalah(b.dataset.sl));
+  $('slBody').querySelectorAll('[data-sura]').forEach(b=>b.onclick=()=>{show('quran');setTimeout(()=>openSurah(+b.dataset.sura),150)});
+  if($('slImam'))$('slImam').onchange=e=>{NIMAM=e.target.checked;renderSalah('niyyat')};
+  if(tab==='steps'){const caps=[L('তাকবির','Takbir'),L('কিয়াম','Qiyam'),L('রুকু','Ruku'),L('কওমা','Qawmah'),L('সিজদা','Sajdah'),L('জলসা','Jalsah'),L('দ্বিতীয় সিজদা','2nd sajdah'),L('বৈঠক','Sitting'),L('সালাম','Salam')],fr=[...document.querySelectorAll('#slStage .slfr')];let i=0;
+    const go=j=>{i=j;fr.forEach((f,k)=>f.classList.toggle('on',k===i));$('slCap').textContent=bn(i+1)+'. '+caps[i]};go(0);clearInterval(SLT);
+    $('slPlay').onclick=()=>{clearInterval(SLT);go(0);SLT=setInterval(()=>{if($('v-salah').hidden||!$('slStage')){clearInterval(SLT);return}if(i>=fr.length-1){clearInterval(SLT);return}go(i+1)},2200)};
+    $('slStage').onclick=()=>{clearInterval(SLT);go((i+1)%fr.length)}}
+}
+
 /* ---------- Jumu'ah: Friday's Dhuhr becomes Jumu'ah; a Friday page with its sunnahs (shown from Thursday Maghrib to Friday Maghrib) ---------- */
 const isFri=(d=new Date())=>d.getDay()===5;
 function jmWin(now=new Date()){const T=timesFor(now);
@@ -2277,7 +2445,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
