@@ -876,6 +876,27 @@ html:root:not(#z) .azcats button{padding:20px 18px 20px 20px;border:0;border-rad
 .hgreet2{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 0;font-size:15px;color:var(--ink)}.hgreet2 b{color:#0b8a86}.hgreet2 .ar{font-family:Amiri,serif;font-size:19px;color:var(--gold);direction:rtl}
 @media (prefers-reduced-motion:reduce){.nmorb .r3{animation:none}}
 
+/* Ayah of the day — colourful card (v40) */
+html:root:not(#z) .panel.hquote.aq2{position:relative;overflow:hidden;text-align:center;padding:18px 16px 16px;border:0;border-radius:26px;color:#fff;
+  background:linear-gradient(125deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:300% 300%;animation:aqFlow 14s ease-in-out infinite;box-shadow:0 14px 30px -14px var(--a2)}
+.aq2::after{display:none!important}
+.aq2::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='none' stroke='%23fff' stroke-opacity='.12'/%3E%3C/svg%3E");pointer-events:none}
+@keyframes aqFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.aqst i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:tw 2.6s ease-in-out infinite alternate}
+.aqtop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.aqbadge{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:800;font-size:13px;letter-spacing:.3px}
+.aqref{font-size:12.5px;font-weight:700;opacity:.9}
+.aqar{position:relative;margin:14px 2px 6px;font-family:"Amiri Quran",Amiri,serif;font-size:27px;line-height:2.15;direction:rtl;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.aqar span{display:inline-block;opacity:0;transform:translateY(8px) scale(.96);animation:aqIn .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes aqIn{to{opacity:1;transform:none}}
+.aqan{display:inline-grid!important;place-items:center;min-width:32px;height:32px;padding:0 4px;border-radius:50%;background:#ffd76a;color:#6b3f00;font-size:15px;line-height:1;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,215,106,.35)}
+.aqen{position:relative;margin:4px 4px 2px;font-size:15px;line-height:1.6;opacity:.95}
+.aqsrc{position:relative;display:block;font-size:11.5px;opacity:.75}
+.aqbtns{position:relative;display:flex;gap:8px;justify-content:center;margin-top:14px}
+.aqb{flex:1;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.aqb.aqread{flex:1.5;background:#fff;color:var(--a2);border-color:#fff}
+@media (prefers-reduced-motion:reduce){.aq2,.aqst i{animation:none!important}.aqar span{animation:none;opacity:1;transform:none}}
+
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
 [data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
@@ -1329,6 +1350,13 @@ html:root[data-theme=dark]:not(#z) .azcats button{background:#181818}
 [data-theme=dark] .nmin:focus{border-bottom-color:#42f0ea}
 [data-theme=dark] .nmgo{background:linear-gradient(180deg,#19b3a8,#0b8a86);color:#ffffff;box-shadow:0 8px 20px rgba(0,0,0,0.77)}
 [data-theme=dark] .hgreet2 b{color:#4cf1eb}
+html:root[data-theme=dark]:not(#z) .panel.hquote.aq2{color:#ffffff}
+[data-theme=dark] .aqst i{background:#181818;box-shadow:0 0 8px rgba(255,255,255,0.12)}
+[data-theme=dark] .aqbadge{background:rgba(24,24,24,0.22)}
+[data-theme=dark] .aqar{text-shadow:0 2px 10px rgba(0,0,0,0.396)}
+[data-theme=dark] .aqan{background:#4b3f1e;color:#ffaf3d;box-shadow:0 0 0 3px rgba(0,0,0,0.77)}
+[data-theme=dark] .aqb{border:1px solid rgba(51,51,51,0.35);background:rgba(24,24,24,0.16);color:#ffffff}
+[data-theme=dark] .aqb.aqread{background:#181818;border-color:#333333}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -1344,6 +1372,12 @@ html:root[data-theme=dark]:not(#z) .azcats button{background:#181818}
 [data-theme=dark] .wdpic{background:radial-gradient(circle at 50% 60%,#16384a,#10222c 70%)}
 [data-theme=dark] .nmgo{background:linear-gradient(180deg,#19b3a8,#0b8a86);color:#fff}
 [data-theme=dark] .nmorb .r3{background:#1c2528}
+html[data-theme=dark]:root:not(#z) .panel.hquote.aq2{color:#fff;border:0;background:linear-gradient(125deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:300% 300%;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+[data-theme=dark] .aqb{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+[data-theme=dark] .aqb.aqread{background:#fff;color:var(--a2)}
+[data-theme=dark] .aqan{background:#ffd76a;color:#6b3f00}
+[data-theme=dark] .aqbadge{background:rgba(255,255,255,.22);color:#fff}
+[data-theme=dark] .aqar,[data-theme=dark] .aqen,[data-theme=dark] .aqsrc,[data-theme=dark] .aqref{color:#fff}
 
 /*DARK-END*/</style>
 </head>
@@ -1716,7 +1750,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=39;
+const APPVER=40;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2297,11 +2331,14 @@ async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
     let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
     const ar=QURAN[s-1][4][a-1];let en='';try{en=(await getJSON('tr/kanz/'+s+'.json'))[a-1]}catch(e){}
-    $('hmQuote').innerHTML='<svg class="hqorn" viewBox="0 0 200 60" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="1.4" opacity=".75"><path d="M0 58 Q100 -18 200 58"/><path d="M18 58 Q100 0 182 58" opacity=".6"/></g><g fill="#f4c25b"><circle cx="100" cy="12" r="3.2"/><circle cx="62" cy="22" r="1.8"/><circle cx="138" cy="22" r="1.8"/></g></svg>'
-      +'<div class="hqtop"><span class="hqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+' ✦</span></div>'
-      +'<div class="hqar">'+esc(ar)+' <span class="hqan">'+ad(a)+'</span></div>'
-      +(en?'<p class="hqen">“'+esc(en)+'”</p><small class="hqsrc" data-notr>'+L('অনুবাদ: কানযুল ঈমান (ইংরেজি)','Translation: Kanzul Iman')+'</small>':'')
-      +'<div class="hqbtns"><button class="hqb hqread" data-sa="'+s+':'+a+'">📖 সূরা '+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+' — পড়ুন ›</button><button class="hqb" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button></div>';
+    const pal=[['#12b5a5','#1d6fd1','#6a3fd8'],['#ff7a59','#e0467c','#8a3fd1'],['#f6a623','#ef5a5a','#c2367a'],['#22c27a','#0e9aa7','#2b5fd9'],['#7b5cff','#c04fd8','#ff6aa0'],['#0ea5e9','#6366f1','#a855f7'],['#f59e0b','#10b981','#0ea5a4']][n%7],q=$('hmQuote');
+    q.className='panel hquote aq2';q.style.setProperty('--a1',pal[0]);q.style.setProperty('--a2',pal[1]);q.style.setProperty('--a3',pal[2]);
+    const words=ar.split(/\s+/).filter(Boolean);
+    q.innerHTML='<span class="aqst" aria-hidden="true">'+[[8,14],[22,70],[40,8],[62,22],[80,60],[90,12],[14,86],[70,88]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.5}s"></i>`).join('')+'</span>'
+      +'<div class="aqtop"><span class="aqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+'</span><span class="aqref" data-notr>'+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+'</span></div>'
+      +'<div class="aqar">'+words.map((w,k)=>`<span style="animation-delay:${.15+k*.09}s">${esc(w)}</span>`).join(' ')+' <span class="aqan" style="animation-delay:'+(.2+words.length*.09)+'s">'+ad(a)+'</span></div>'
+      +(en?'<p class="aqen">“'+esc(en)+'”</p><small class="aqsrc" data-notr>'+L('অনুবাদ: কানযুল ঈমান (ইংরেজি)','Translation: Kanzul Iman')+'</small>':'')
+      +'<div class="aqbtns"><button class="aqb aqread" data-sa="'+s+':'+a+'">📖 '+L('সূরাটি পড়ুন','Read the surah')+' ›</button><button class="aqb" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button></div>';
     $('hqShare').onclick=e=>{e.stopPropagation();shareImg({title:L('আজকের আয়াত','Ayah of the day'),ar,txt:en,ref:L('সূরা ','Surah ')+QURAN[s-1][1]+' '+bn(s)+':'+bn(a)})};
   }catch(e){$('hmQuote').hidden=true}
 }
@@ -3550,7 +3587,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'🙂 আপনার নাম':'🙂 Your name','হজ, উমরা ও ঈদ':'Hajj, Umrah & Eid','হালাল খাবার (ই-কোড)':'Halal food (E-codes)','কুরআন ও সুন্নাহ — বিষয়ভিত্তিক':'Quran & Sunnah — by topic','ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'হাদিস':'Hadith','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','🙂 আপনার নাম':'🙂 Your name','হজ, উমরা ও ঈদ':'Hajj, Umrah & Eid','হালাল খাবার (ই-কোড)':'Halal food (E-codes)','কুরআন ও সুন্নাহ — বিষয়ভিত্তিক':'Quran & Sunnah — by topic','ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
