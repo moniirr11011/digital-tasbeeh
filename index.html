@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8fd8f5">
+<script>try{var _t=JSON.parse(localStorage.getItem("tasbeeh-v2")||"{}").theme;if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>নূর — Noor</title>
@@ -742,7 +743,354 @@ html.rmon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.rmov,.rmcard,.rmic{animation:none}}
 
 .zklive{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:#eef9f6;border:1px solid #cfeeea;font-size:13.5px}.zklive>span{flex:1 1 180px;color:#0b6f6b;font-weight:600}.zklive small{flex-basis:100%;color:#5a7882;font-size:12px;line-height:1.5}
-</style>
+
+/*DARK-START*/
+:root[data-theme=dark]{--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
+[data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
+[data-theme=dark] .tab[aria-pressed=true]{color:#e6ba56}
+[data-theme=dark] .b{fill:rgba(180,180,180,0.28)}
+[data-theme=dark] .danger{border:1px solid rgba(107,60,52,0.6)}
+[data-theme=dark] .seq{background:linear-gradient(90deg,rgba(70,61,38,0.16),rgba(31,143,104,0.16))}
+[data-theme=dark] .seq.on{color:#e6ba56}
+[data-theme=dark] .sheet{background:rgba(0,0,0,0.55)}
+[data-theme=dark] .pri{color:#e6ba56!important}
+[data-theme=dark] .toast{color:#e6ba56}
+[data-theme=dark] .nx{background:linear-gradient(135deg,rgba(70,61,38,0.14),rgba(31,143,104,0.12))}
+[data-theme=dark] .chk[aria-pressed=true]{color:#ffffff}
+[data-theme=dark] .ok{color:#bfe8d5}
+[data-theme=dark] .qhead{box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(0,0,0,0.396);background:radial-gradient(120% 140% at 50% 0%,rgba(216,180,90,0.16),rgba(216,180,90,0.02))}
+[data-theme=dark] .hero{color:#ffffff;box-shadow:0 10px 30px rgba(0,0,0,0.77)}
+[data-theme=dark] .htop .nm{text-shadow:0 2px 10px rgba(0,0,0,0.77)}
+[data-theme=dark] .htop .rg{text-shadow:0 1px 6px rgba(0,0,0,0.85)}
+[data-theme=dark] .hl button{color:#ffffff}
+[data-theme=dark] .hhead{background:radial-gradient(130% 120% at 100% 0%,rgba(216,180,90,0.28),transparent 55%),linear-gradient(160deg,#0f3a2b,#06140f 70%);box-shadow:0 10px 30px rgba(0,0,0,0.66)}
+[data-theme=dark] .chip{border:1px solid rgba(101,86,48,0.4);background:rgba(24,24,24,0.07)}
+[data-theme=dark] .hhead .hnav{border-color:rgba(101,86,48,0.35);background:rgba(24,24,24,0.06)}
+[data-theme=dark] .hnext .cd{background:rgba(70,61,38,0.16)}
+[data-theme=dark] .hpray .pn em{color:#e6e6e6}
+[data-theme=dark] .pk{color:#e6e6e6}
+[data-theme=dark] .hgrid button span{background:radial-gradient(circle at 35% 30%,rgba(70,61,38,0.28),rgba(70,61,38,0.06))}
+[data-theme=dark] .azcats .ic{background:rgba(70,61,38,0.14)}
+[data-theme=dark] .azn{background:radial-gradient(circle at 35% 30%,#3e361e,#c99a2e);color:#e6e6e6;box-shadow:0 4px 14px rgba(0,0,0,0.85)}
+[data-theme=dark] .azc.ok .azn{color:#ffffff}
+[data-theme=dark] .nmc{background:radial-gradient(120% 100% at 50% 0%,rgba(70,61,38,0.12),transparent 60%),var(--card)}
+[data-theme=dark] .cday.fs{color:#ffffff}
+[data-theme=dark] [data-hadj][aria-pressed="true"]{color:#e6e6e6!important}
+[data-theme=dark] .tstyle button[aria-pressed="true"]{color:#e6e6e6}
+[data-theme=dark] .qpods>div{background:radial-gradient(120% 140% at 50% 0%,rgba(216,180,90,0.16),rgba(216,180,90,0.02))}
+[data-theme=dark] .qplayer{box-shadow:0 6px 24px rgba(0,0,0,0.85)}
+[data-theme=dark] .qplayer button.pp{color:#e6e6e6}
+[data-theme=dark] .qsheet{background:rgba(0,0,0,0.55)}
+[data-theme=dark] .qsheet .sheetbox{box-shadow:0 20px 60px rgba(0,0,0,0.85)}
+[data-theme=dark] .opt[aria-checked="true"] i{color:#e6e6e6}
+:root[data-theme=dark]{--card:rgba(41,34,17,0.035);--line:rgba(216,180,90,0.24);--gold2:#e0c890;--em:#e8d9b9;--glow:rgba(0,0,0,0.85);--onGold:#ece7e0;--navbg:linear-gradient(180deg,rgba(7,7,7,0.85),#070707)}
+[data-theme=dark] h1{background:linear-gradient(180deg,#3e371f,var(--gold) 55%,var(--gold2))}
+[data-theme=dark] .card,[data-theme=dark] .panel,[data-theme=dark] .strip,[data-theme=dark] .nx{background:linear-gradient(180deg,rgba(41,34,17,0.05),rgba(41,34,17,0.015));box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(0,0,0,0.22)}
+[data-theme=dark] .tab[aria-pressed=true],[data-theme=dark] .pri,[data-theme=dark] .toast,[data-theme=dark] .seq.on{background:linear-gradient(180deg,#413923,var(--gold) 60%,var(--gold2))!important}
+[data-theme=dark] .seq{background:linear-gradient(90deg,rgba(216,180,90,0.1),rgba(216,180,90,0.18),rgba(216,180,90,0.1))}
+[data-theme=dark] .nx{background:radial-gradient(120% 120% at 50% 0%,rgba(216,180,90,0.16),rgba(216,180,90,0.03))}
+[data-theme=dark] .b{fill:rgba(216,180,90,0.13);stroke:rgba(216,180,90,0.28)}
+[data-theme=dark] .star{stroke:rgba(216,180,90,0.22)}
+[data-theme=dark] .cb.rs{background:rgba(216,180,90,0.1)}
+[data-theme=dark] .bnav button[aria-current=page]{background:rgba(216,180,90,0.12)}
+[data-theme=dark] .nzhero{color:#67bbd5}
+[data-theme=dark] .nzpin{background:rgba(24,24,24,0.6);color:#50ecdf}
+[data-theme=dark] .nzhero[data-k="isha"],[data-theme=dark] .nzhero[data-k="fajr"]{color:#ffffff}
+[data-theme=dark] .nzhero[data-k="isha"] .nzpin{background:rgba(24,24,24,0.15);color:#ffffff;border-color:#333333}
+[data-theme=dark] .nzbot{color:#ffffff}
+[data-theme=dark] .nzbot div{border-left:1px solid rgba(51,51,51,0.4)}
+[data-theme=dark] .nzc{background:#152427;border:1px solid #2b4c53;box-shadow:0 6px 16px rgba(0,0,0,0.264)}
+[data-theme=dark] .nzc .nzt{color:#bfcbcf}
+[data-theme=dark] .nzc b{color:#62c1da}
+[data-theme=dark] .nzc b em{background:#524622;color:#ffc83d}
+[data-theme=dark] .nzc.on{border-color:#43efe4;box-shadow:0 10px 22px rgba(0,0,0,0.77)}
+[data-theme=dark] .nzc.on .nzt,[data-theme=dark] .nzc.on b{color:#ffffff}
+[data-theme=dark] .nzk{border:2px solid #42595d;background:#181818;color:#4df0e6}
+[data-theme=dark] .nzk[aria-pressed="true"]{color:#ffffff}
+[data-theme=dark] .nzc.on .nzk{border-color:#333333}
+[data-theme=dark] .nzx{box-shadow:0 6px 16px rgba(0,0,0,0.264)}
+[data-theme=dark] .nzx b{color:#62c1da}
+[data-theme=dark] .nzx i{color:#b3bec2}
+[data-theme=dark] .nzx.nf{background:#15261e;border:2px solid #5dd58b}
+[data-theme=dark] .nzx.fb{background:#261010;border:2px solid #562a2a}
+[data-theme=dark] .nzsehri{background:radial-gradient(60% 90% at 0% 0%,rgba(19,154,145,0.18),transparent 60%),radial-gradient(60% 90% at 100% 0%,rgba(82,70,34,0.22),transparent 60%),#16201a;border:1px solid #2e4c41;box-shadow:0 6px 18px rgba(0,0,0,0.264)}
+[data-theme=dark] .nzsehri .lb{color:#4df0e6}
+[data-theme=dark] .nzsehri .bx b{color:#ffffff}
+[data-theme=dark] .nzsehri .bx i{color:#4df0e6}
+[data-theme=dark] .nzsehri .u{color:#b3bec2}
+[data-theme=dark] .nzsehri .at{color:#bfcbcf}
+[data-theme=dark] .nzlist div{background:#15261e}
+[data-theme=dark] .nzlist.fb div{background:#261010}
+[data-theme=dark] .nzlist span{color:#bfcbcf}
+html:root[data-theme=dark]:not(#z){--bg:#142127;--bg2:#16292f;--card:#181818;--line:rgba(14,128,140,0.16);--ink:#67bbd5;--mute:#b4bfc3;--gold:#4cf1eb;--gold2:#49f3ec;--em:#69e8b7;--glow:rgba(0,0,0,0.77);--navbg:rgba(24,24,24,0.97);--sh:0 6px 18px rgba(0,0,0,0.286)}
+html:root[data-theme=dark]:not(#z),html:root[data-theme=dark]:not(#z) body{background:linear-gradient(180deg,#15262d 0,#132025 260px,#131d21 100%) fixed,#131d21}
+html:root[data-theme=dark]:not(#z) .hizam{background:linear-gradient(90deg,#2fbf8f,#16b3dc,#524622,#16b3dc,#2fbf8f)}
+html:root[data-theme=dark]:not(#z) .card,html:root[data-theme=dark]:not(#z) .panel,html:root[data-theme=dark]:not(#z) .strip{background:#181818}
+html:root[data-theme=dark]:not(#z) .tab[aria-pressed=true],html:root[data-theme=dark]:not(#z) .pri,html:root[data-theme=dark]:not(#z) .toast,html:root[data-theme=dark]:not(#z) .seq.on{color:#ffffff!important;border-color:#42f0ea!important}
+html:root[data-theme=dark]:not(#z) .tab,html:root[data-theme=dark]:not(#z) .ib,html:root[data-theme=dark]:not(#z) .cb{background:#181818;box-shadow:0 3px 10px rgba(0,0,0,0.22)}
+html:root[data-theme=dark]:not(#z) .seq{background:linear-gradient(90deg,#182626,#15252c,#182626)}
+html:root[data-theme=dark]:not(#z) .b{fill:rgba(76,241,235,0.1);stroke:rgba(76,241,235,0.3)}
+html:root[data-theme=dark]:not(#z) .b.on{fill:#4cf1eb;stroke:#79ece4}
+html:root[data-theme=dark]:not(#z) .star{stroke:rgba(76,241,235,0.18)}
+html:root[data-theme=dark]:not(#z) .cb.rs{background:#182626}
+html:root[data-theme=dark]:not(#z) .bnav{box-shadow:0 -4px 16px rgba(0,0,0,0.264)}
+html:root[data-theme=dark]:not(#z) .bnav button[aria-current=page]{background:#192726;color:#4cf1eb}
+html:root[data-theme=dark]:not(#z) .sheet>div{background:#181818;box-shadow:0 -6px 24px rgba(0,0,0,0.44)}
+html:root[data-theme=dark]:not(#z) .qsheet .sheetbox{background:#181818}
+html:root[data-theme=dark]:not(#z) .hhead{background:linear-gradient(180deg,#223a44,#162a30);color:#67bbd5;box-shadow:0 10px 24px rgba(0,0,0,0.44)}
+html:root[data-theme=dark]:not(#z) .hhead .hdate .hd b,html:root[data-theme=dark]:not(#z) .hnext b{color:#49f3ec}
+html:root[data-theme=dark]:not(#z) .hnext .cd{background:#181818;color:#49f3ec}
+html:root[data-theme=dark]:not(#z) .hhead .hnav,html:root[data-theme=dark]:not(#z) .chip{background:rgba(24,24,24,0.75);border-color:rgba(66,240,234,0.3)}
+html:root[data-theme=dark]:not(#z) .hpray,html:root[data-theme=dark]:not(#z) .hgrid,html:root[data-theme=dark]:not(#z) .ayc,html:root[data-theme=dark]:not(#z) .azc,html:root[data-theme=dark]:not(#z) .azcats button,html:root[data-theme=dark]:not(#z) .nmc,html:root[data-theme=dark]:not(#z) .cday,html:root[data-theme=dark]:not(#z) .qsel button,html:root[data-theme=dark]:not(#z) .qbms button,html:root[data-theme=dark]:not(#z) .tstyle button{background:#181818}
+html:root[data-theme=dark]:not(#z) .hgrid button span{background:linear-gradient(160deg,#182626,#16252d);box-shadow:0 4px 10px rgba(0,0,0,0.33)}
+html:root[data-theme=dark]:not(#z) .pk[aria-pressed="true"]{color:#ffffff}
+html:root[data-theme=dark]:not(#z) .hpray .pn em{color:#ffffff}
+html:root[data-theme=dark]:not(#z) .qpods>div,html:root[data-theme=dark]:not(#z) .qhead{background:linear-gradient(160deg,#182626,#15252c)}
+html:root[data-theme=dark]:not(#z) .qplayer{background:#181818;border-color:#42f0ea;box-shadow:0 8px 24px rgba(0,0,0,0.55)}
+html:root[data-theme=dark]:not(#z) .qpi{background:#192726}
+html:root[data-theme=dark]:not(#z) .qplayer button.pp{color:#ffffff}
+html:root[data-theme=dark]:not(#z) .azn{color:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,0.85)}
+html:root[data-theme=dark]:not(#z) .nmc .nar{color:#4cf1eb}
+html:root[data-theme=dark]:not(#z) .nmc{background:linear-gradient(180deg,#152323,#181818)}
+html:root[data-theme=dark]:not(#z) .opt[aria-checked="true"] i{color:#ffffff}
+html:root[data-theme=dark]:not(#z) .tstyle button[aria-pressed="true"],html:root[data-theme=dark]:not(#z) [data-hadj][aria-pressed="true"]{color:#ffffff!important;border-color:#42f0ea!important}
+[data-theme=dark] .stgrp{background:#181818}
+[data-theme=dark] .seg button{background:#142022}
+[data-theme=dark] .seg button[aria-pressed="true"]{color:#ffffff;border-color:#42f0ea}
+[data-theme=dark] .seg .v{background:#181818}
+[data-theme=dark] .tgl{background:#252b2d}
+[data-theme=dark] .tgl::after{background:#181818;box-shadow:0 1px 3px rgba(0,0,0,0.66)}
+[data-theme=dark] .stdon{background:linear-gradient(120deg,#e2136e,#4e2033);color:#ffffff;box-shadow:0 8px 20px rgba(0,0,0,0.66)}
+[data-theme=dark] .dnhero{background:linear-gradient(160deg,#261019,#142127);border:1px solid #53273a}
+[data-theme=dark] .dnhero p{color:#bfcbcf}
+[data-theme=dark] .bkash{color:#ffffff;box-shadow:0 10px 24px rgba(0,0,0,0.66)}
+[data-theme=dark] .bkash .bt span{background:rgba(24,24,24,0.2)}
+[data-theme=dark] .bkb{background:#181818!important;color:#f26fa9!important}
+[data-theme=dark] .wqtop{color:#67bbd5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.35'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#1d353b,#27404a 55%,#3fa7d6);box-shadow:0 12px 28px rgba(0,0,0,0.616)}
+[data-theme=dark] .wqtop[data-k="isha"],[data-theme=dark] .wqtop[data-k="fajr"]{color:#ffffff}
+[data-theme=dark] .wqtop[data-k="maghrib"],[data-theme=dark] .wqtop[data-k="asr"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.3'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#3e2d19,#462e20 55%,#46272d)}
+[data-theme=dark] .wqpin{background:rgba(24,24,24,0.35)}
+[data-theme=dark] .wqc{background:rgba(24,24,24,0.88);color:#67bbd5;box-shadow:0 6px 18px rgba(0,0,0,0.264)}
+[data-theme=dark] .wqc .l{color:#b4bfc3}
+[data-theme=dark] .wqc b{color:#4cf1eb}
+[data-theme=dark] .wqc span{color:#b4bfc3}
+[data-theme=dark] .wqc em{background:#192726;color:#49f3ec}
+[data-theme=dark] .wqt{background:#181818}
+[data-theme=dark] .wqt.ift{border-left:5px solid #6a3541}
+[data-theme=dark] .wqline .dot{box-shadow:0 0 0 3px rgba(255,255,255,0.12)}
+[data-theme=dark] .wqline li.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#181818),#181818)}
+[data-theme=dark] .wqline em{color:#ffffff}
+[data-theme=dark] .pg{background:rgba(0,0,0,0.08)}
+[data-theme=dark] .wqk{background:#181818;color:#ffffff}
+[data-theme=dark] .hiday{border:1px solid #67572a;background:linear-gradient(120deg,#2a2511,#312914);color:#67bbd5}
+[data-theme=dark] .hiday small{color:#e6ba56}
+[data-theme=dark] .hiday i{color:#f6cc66}
+[data-theme=dark] .hdf .ref{color:#4cf1eb}
+[data-theme=dark] .qzymd input,[data-theme=dark] .qzeach input{background:#181818;color:#67bbd5}
+[data-theme=dark] .qzform details summary{color:#4cf1eb}
+[data-theme=dark] .qzring .p{stroke:#74eee6}
+[data-theme=dark] .qzst div{background:#152222}
+[data-theme=dark] .qzlist .bar{background:rgba(0,0,0,0.07)}
+[data-theme=dark] .qzm{background:#181818}
+[data-theme=dark] .qzp{color:#ffffff}
+[data-theme=dark] .idlist li{background:#181818}
+[data-theme=dark] .idlist li.soon{background:linear-gradient(120deg,#2a2511,#181818);border-color:#67572a}
+[data-theme=dark] .idlist em{color:#4feee7}
+[data-theme=dark] .cday.ev{box-shadow:inset 0 0 0 2px rgba(0,0,0,0.85)}
+[data-theme=dark] .cday.ev::after{color:#f3d891}
+[data-theme=dark] .khbox{border:1px solid #344d44;background:linear-gradient(120deg,#15231d,#101c27)}
+[data-theme=dark] .khhd em{color:#e9a39b}
+[data-theme=dark] .khopt button{background:#181818}
+[data-theme=dark] .khbar{background:rgba(0,0,0,0.07)}
+[data-theme=dark] .khok{background:#17251f;border-color:#38564b}
+[data-theme=dark] .drfri{background:linear-gradient(120deg,#15261e,#2a2511)}
+[data-theme=dark] .drvir small{color:#4cf1eb}
+[data-theme=dark] .drit .pr{color:#4feee7}
+[data-theme=dark] .hfb{background:#281010;color:#e27b80}
+[data-theme=dark] .wqring .trk{stroke:rgba(255,255,255,0.45)}
+[data-theme=dark] .wqring .dot{fill:#ffffff}
+[data-theme=dark] .wqc2{background:rgba(24,24,24,0.93);color:#67bbd5;box-shadow:0 10px 26px rgba(0,0,0,0.308),inset 0 0 0 4px color-mix(in srgb,var(--pc) 22%,rgba(255,255,255,0.12))}
+[data-theme=dark] .wqc2 b{color:color-mix(in srgb,var(--pc) 75%,#67bbd5)}
+[data-theme=dark] .wqclk{color:#67bbd5}
+[data-theme=dark] .wqc2 .ll{color:#b4bfc3}
+[data-theme=dark] .wqc2 em{background:color-mix(in srgb,var(--pc) 16%,#181818);color:color-mix(in srgb,var(--pc) 70%,#67bbd5)}
+[data-theme=dark] .wqtop.urgent .wqclk{color:#f1b7ba}
+[data-theme=dark] .wqnote{background:rgba(24,24,24,0.75);color:#db6167}
+[data-theme=dark] .wqnx .c{background:rgba(24,24,24,0.82);color:#67bbd5}
+[data-theme=dark] .wqnx .c.fb{background:#261010;color:#e46c71}
+[data-theme=dark] .wqtop[data-k="forbid"]{color:#ffffff;background:linear-gradient(160deg,#4a2426,#c9364a 60%,#9e2a4a)}
+[data-theme=dark] .wqtop[data-k="forbid"] .wqpin{background:rgba(24,24,24,0.22)}
+[data-theme=dark] .wqtop[data-k="morning"]{background:linear-gradient(160deg,#312b14,#42351b)}
+[data-theme=dark] .wqline li.fb .tx b{color:#e9a39b}
+[data-theme=dark] .wqline li.fb .tx span{color:#e9a39b}
+[data-theme=dark] .wqline li.fb.on{background:linear-gradient(90deg,#2a1111,#181818)}
+[data-theme=dark] .wqline .pg{background:rgba(0,0,0,0.08)}
+[data-theme=dark] .wqchips button{background:#15261e;color:#67bbd5}
+[data-theme=dark] .wqchips button+button{background:#261010}
+[data-theme=dark] .onb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230b8a86' stroke-opacity='.08'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#182c33,#132125 55%,#181818)}
+[data-theme=dark] .onbart svg{filter:drop-shadow(0 10px 20px rgba(0,0,0,0.55))}
+[data-theme=dark] .onbt{color:#4cf1eb}
+[data-theme=dark] .onbp{color:#bfcbcf}
+[data-theme=dark] .onbf li{background:#181818;box-shadow:0 4px 14px rgba(0,0,0,0.264)}
+[data-theme=dark] .onbb{color:#ffffff;box-shadow:0 8px 20px rgba(0,0,0,0.77)}
+[data-theme=dark] .onbn{color:#b4bfc3}
+[data-theme=dark] .onbor{color:#b4bfc3}
+[data-theme=dark] .onbor::before,[data-theme=dark] .onbor::after{background:rgba(14,128,140,0.2)}
+[data-theme=dark] .onbrow select{border:1px solid rgba(14,128,140,0.25);background:#181818;color:#67bbd5}
+[data-theme=dark] .onbb2{border:2px solid #42f0ea;background:#181818;color:#4cf1eb}
+[data-theme=dark] .kaaba{box-shadow:0 4px 12px rgba(0,0,0,0.55)}
+[data-theme=dark] .onblogo{box-shadow:0 14px 30px rgba(0,0,0,0.77)}
+[data-theme=dark] .aub{border:1px solid rgba(14,128,140,0.22);background:#181818;color:#67bbd5;box-shadow:0 4px 14px rgba(0,0,0,0.264)}
+[data-theme=dark] .aub em{background:#192726;color:#4cf1eb}
+[data-theme=dark] .aub.aue{border:2px solid #42f0ea;background:linear-gradient(120deg,#152624,#101c27)}
+[data-theme=dark] .aub.aue em{color:#ffffff}
+[data-theme=dark] .aub:disabled em{background:#1b1e20;color:#b4bfc3}
+[data-theme=dark] .aui{border:1px solid rgba(14,128,140,0.25);background:#181818;color:#67bbd5}
+[data-theme=dark] .aulink{color:#4cf1eb}
+[data-theme=dark] .aumsg{color:#e9a39b}
+[data-theme=dark] .aumsg.ok{color:#4cf1eb}
+[data-theme=dark] .acid{background:linear-gradient(120deg,#192726,#111e2a)}
+[data-theme=dark] .acid small{color:#b4bfc3}
+[data-theme=dark] .acdel summary{color:#e9a39b}
+[data-theme=dark] .acdb{color:#e9a39b;border-color:#553430}
+[data-theme=dark] .zk input{background:#131d21}
+[data-theme=dark] .zkres{background:#181818;box-shadow:0 10px 24px rgba(0,0,0,0.44)}
+[data-theme=dark] .zkbig{color:#ffffff}
+[data-theme=dark] .zkbig.warn{background:#2d2613;color:#ffc63d}
+html:root[data-theme=dark]:not(#z) .panel.nztrk{background:radial-gradient(60% 80% at 0% 0%,rgba(19,154,145,0.14),transparent 60%),radial-gradient(60% 80% at 100% 0%,rgba(82,70,34,0.2),transparent 60%),#181818;border-color:#2e4c41}
+[data-theme=dark] .nztrk h2{color:#4df0e6}
+[data-theme=dark] .nztrk .nring b{color:#4df0e6}
+[data-theme=dark] .nztrk .nring span{color:#b3bec2}
+[data-theme=dark] .nztrk .nch{color:#bfcbcf;background:#2a2511;border:1px solid #5e5127}
+[data-theme=dark] .nztrk .nch b{color:#ffbd42}
+[data-theme=dark] .nztrk .nch.w{background:#15261e;border-color:#314f40}
+[data-theme=dark] .nztrk .nch.w b{color:#53e9b7}
+[data-theme=dark] .nztrk .nlab span{color:#bfcbcf}
+[data-theme=dark] .nztrk .ncol{background:#131f22;border-color:#2b4247}
+[data-theme=dark] .nztrk .ncol .dh b{color:#b3bec2}
+[data-theme=dark] .nztrk .ncol .dh small{color:#67bbd5}
+[data-theme=dark] .nztrk .ncol .df{color:#b3bec2}
+[data-theme=dark] .nztrk .ncol.full{background:linear-gradient(180deg,#2a2511,#25210f);border-color:#5e5127}
+[data-theme=dark] .nztrk .ncol.full .df{color:#fadc9c}
+[data-theme=dark] .nztrk .ncol.td{box-shadow:0 8px 18px rgba(0,0,0,0.66)}
+[data-theme=dark] .nztrk .ncol.td .dh b,[data-theme=dark] .nztrk .ncol.td .dh small,[data-theme=dark] .nztrk .ncol.td .df{color:#ffffff}
+[data-theme=dark] .nztrk .ngrid button{border:2px solid #30454a;background:#181818;color:#ffffff}
+[data-theme=dark] .nztrk .ncol.td button{border-color:rgba(51,51,51,0.75);background:rgba(24,24,24,0.16)}
+[data-theme=dark] .nztrk .ngrid button[aria-pressed=true]{color:#ffffff;box-shadow:0 3px 8px rgba(0,0,0,0.85)}
+[data-theme=dark] .nztrk .ncol.td button[aria-pressed=true]{background:#181818;color:#4df0e6}
+[data-theme=dark] .hinst{background:linear-gradient(120deg,#192726,#111e2a)}
+[data-theme=dark] .hinst .ib{color:#ffffff!important}
+[data-theme=dark] .hsky i{background:#181818;box-shadow:0 0 6px rgba(255,255,255,0.12)}
+[data-theme=dark] .hmoon{box-shadow:-12px 10px 0 0 rgba(255,255,255,0.09)}
+[data-theme=dark] .hhad::before{background:linear-gradient(110deg,transparent 40%,rgba(24,24,24,0.55) 50%,transparent 60%)}
+[data-theme=dark] .azov{color:#67bbd5;background:#152834}
+[data-theme=dark] .azov.dk{color:#ffffff}
+[data-theme=dark] .azshade{background:linear-gradient(180deg,rgba(24,24,24,0.35),transparent 30%,transparent 50%,rgba(24,24,24,0.55))}
+[data-theme=dark] .azov.dk .azshade{background:linear-gradient(180deg,rgba(0,0,30,0.35),transparent 30%,transparent 50%,rgba(0,0,25,0.6))}
+[data-theme=dark] .azx{background:rgba(24,24,24,0.75);color:#67bbd5}
+[data-theme=dark] .azov.dk .azx{background:rgba(24,24,24,0.2);color:#ffffff}
+[data-theme=dark] .aztime{text-shadow:0 4px 24px rgba(0,0,0,0.396)}
+[data-theme=dark] .azov.dk .aztime{text-shadow:0 0 30px rgba(0,0,0,0.85)}
+[data-theme=dark] .azplay{background:#181818;color:#4feee7}
+[data-theme=dark] .azpray{color:#ffffff;box-shadow:0 10px 26px rgba(0,0,0,0.85)}
+[data-theme=dark] .azq button{background:rgba(24,24,24,0.8);color:#67bbd5}
+[data-theme=dark] .azov.dk .azq button{background:rgba(24,24,24,0.18);color:#ffffff}
+[data-theme=dark] .azcard{background:rgba(24,24,24,0.72);box-shadow:0 10px 30px rgba(0,0,0,0.33)}
+[data-theme=dark] .azov.dk .azcard{background:rgba(10,20,50,0.45)}
+[data-theme=dark] .azl li.on{background:rgba(24,24,24,0.55);box-shadow:0 0 0 2px rgba(0,0,0,0.85)}
+[data-theme=dark] .azov.dk .azl li.on{background:rgba(24,24,24,0.16);box-shadow:0 0 0 2px rgba(0,0,0,0.85)}
+[data-theme=dark] .azov.dk .azl li.on .ar{text-shadow:0 0 16px rgba(0,0,0,0.85)}
+[data-theme=dark] .azov .azl li .ar{color:#67bbd5}
+[data-theme=dark] .azov.dk .azl li .ar,[data-theme=dark] .azov.dk .azl li small{color:#ffffff}
+[data-theme=dark] .azdua{background:rgba(24,24,24,0.95);color:#67bbd5}
+[data-theme=dark] .azdua h3{color:#4cf1eb}
+[data-theme=dark] .azdua small{color:#4cf1eb}
+[data-theme=dark] .azbgs button{background:#152126}
+[data-theme=dark] .azbgs button small{background:rgba(0,0,0,0.45);color:#ffffff}
+[data-theme=dark] .azbgs button[aria-pressed=true]{border-color:#42f0ea;box-shadow:0 0 0 3px rgba(0,0,0,0.66)}
+[data-theme=dark] .scene .smoon{filter:drop-shadow(0 0 10px rgba(255,255,255,0.096))}
+html:root[data-theme=dark]:not(#z) .hhead{background:#192c3c}
+[data-theme=dark] .hhead .hd{background:rgba(24,24,24,0.6)}
+[data-theme=dark] .hhead .hgreet{background:rgba(24,24,24,0.55)}
+[data-theme=dark] .hhead .hnext{background:rgba(24,24,24,0.75);box-shadow:0 6px 18px rgba(0,0,0,0.264)}
+html:root[data-theme=dark]:not(#z) .hhead.dk{color:#ffffff}
+[data-theme=dark] .hhead.dk .hd,[data-theme=dark] .hhead.dk .hgreet{background:rgba(5,15,45,0.38)}
+[data-theme=dark] .hhead.dk .hnext{background:rgba(5,15,45,0.5);color:#ffffff}
+html:root[data-theme=dark]:not(#z) .hhead.dk .hnav,html:root[data-theme=dark]:not(#z) .hhead.dk .chip{background:rgba(24,24,24,0.2);color:#ffffff;border-color:rgba(51,51,51,0.35)}
+[data-theme=dark] .azset .azp button{background:#181818}
+[data-theme=dark] .azset .azp button[aria-pressed=true]{color:#ffffff;border-color:#42f0ea}
+[data-theme=dark] .azs4 button{background:#181818}
+[data-theme=dark] .azs4 button[aria-pressed=true]{color:#ffffff;border-color:#42f0ea}
+[data-theme=dark] .azcr a{color:#4cf1eb}
+[data-theme=dark] .hjm{color:#ffffff;box-shadow:0 10px 26px rgba(0,0,0,0.77)}
+[data-theme=dark] .hjm::after{background:linear-gradient(110deg,transparent 35%,rgba(24,24,24,0.35) 50%,transparent 65%)}
+[data-theme=dark] .jmsp i{background:#3a3118;box-shadow:0 0 8px rgba(255,255,255,0.12)}
+[data-theme=dark] .jmhero{color:#ffffff;box-shadow:0 12px 30px rgba(0,0,0,0.77)}
+[data-theme=dark] .jmar{text-shadow:0 0 18px rgba(0,0,0,0.85)}
+[data-theme=dark] .jmcd{background:rgba(0,30,20,0.45)}
+[data-theme=dark] .jmcd.dua{background:rgba(201,154,46,0.55)}
+[data-theme=dark] .jmcd.now{background:rgba(31,174,107,0.55)}
+[data-theme=dark] .jmvir small{color:#4cf1eb}
+[data-theme=dark] .jmlist li.ok{background:linear-gradient(120deg,#17251d,#181818);border-color:#355544}
+[data-theme=dark] .jmck{background:#181818;color:#ffffff}
+[data-theme=dark] .jmlist small{color:#4cf1eb}
+[data-theme=dark] .jmord li{background:#15221b}
+[data-theme=dark] .jmord li::before{color:#ffffff}
+[data-theme=dark] .jmord li.fd{background:#2c2512}
+[data-theme=dark] .slcap b{color:#4cf1eb}
+[data-theme=dark] .slh .n{color:#ffffff}
+[data-theme=dark] .slb .pz{box-shadow:0 4px 12px rgba(0,0,0,0.264)}
+[data-theme=dark] .sx{background:#152222;border:1px solid #2e4b47}
+[data-theme=dark] .sx .ar,[data-theme=dark] .sln .ar{color:#67bbd5}
+[data-theme=dark] .sx .pr,[data-theme=dark] .sln .pr{color:#4feee7}
+[data-theme=dark] .sx small{color:#4cf1eb}
+[data-theme=dark] .slgrp h3{color:#4cf1eb}
+[data-theme=dark] .sln .mn.big{background:#17221c}
+[data-theme=dark] .sln[open]{box-shadow:0 8px 22px rgba(0,0,0,0.33)}
+[data-theme=dark] .sltbl th{color:#4feee7}
+[data-theme=dark] .sltbl td{background:#181d20}
+[data-theme=dark] .sltbl td.f{background:#2f2713;color:#e9ad54}
+[data-theme=dark] .sltbl td.s{background:#192623}
+[data-theme=dark] .sltbl td.g{background:#191d21;color:#b4bfc3}
+[data-theme=dark] .panel.hquote{border:1.5px solid #62522b;background:radial-gradient(120% 80% at 50% 0%,#261f10 0%,#2d2613 45%,#15261f 100%);box-shadow:0 10px 26px rgba(0,0,0,0.484)}
+[data-theme=dark] .hquote::after{background:linear-gradient(110deg,transparent 38%,rgba(24,24,24,0.7) 50%,transparent 62%)}
+[data-theme=dark] .hqbadge{background:linear-gradient(135deg,#514324,#e8a23a);color:#ffaf3d;box-shadow:0 4px 12px rgba(0,0,0,0.77)}
+[data-theme=dark] .hqar{color:#52ebe3}
+[data-theme=dark] .hqan{background:#181818;color:#ffba4a}
+[data-theme=dark] .hqen{color:#cad0d2}
+[data-theme=dark] .hqsrc{color:#e2c189}
+[data-theme=dark] .hqb{background:#181818;color:#4feee7;box-shadow:0 2px 8px rgba(0,0,0,0.33)}
+[data-theme=dark] .hqb.hqread{color:#ffffff}
+[data-theme=dark] .rmov{background:rgba(6,40,44,0.5)}
+[data-theme=dark] .rmcard{background:#181818;box-shadow:0 20px 50px rgba(0,0,0,0.66)}
+[data-theme=dark] .rmhead{color:#ffffff}
+[data-theme=dark] .rmhead.hs{background:linear-gradient(135deg,#514324,#e8873a 60%,#c2410c)}
+[data-theme=dark] .rmhead.pre-fajr{background:linear-gradient(135deg,#2e324a,#472d22)}
+[data-theme=dark] .rmhead.pre-maghrib{background:linear-gradient(135deg,#4f312b,#7a3d8c)}
+[data-theme=dark] .rmic{background:rgba(24,24,24,0.22)}
+[data-theme=dark] .rmcd{background:rgba(24,24,24,0.2)}
+[data-theme=dark] .rmx{background:rgba(24,24,24,0.25);color:#ffffff}
+[data-theme=dark] .rmbody h3{color:#4feee7}
+[data-theme=dark] .rmbody blockquote{background:#292111;color:#d5ab67}
+[data-theme=dark] .rmsrc{color:#e9ba72}
+[data-theme=dark] .rmtip{background:#15261f;color:#4feee7}
+[data-theme=dark] .rmstep{color:#ffb33d}
+[data-theme=dark] .rmstep span{background:#514324}
+[data-theme=dark] .rmtaw,[data-theme=dark] .rmay{background:#261f10;border:1px solid #5b4d28}
+[data-theme=dark] .rmtaw .ar,[data-theme=dark] .rmay .ar{color:#52ebe3}
+[data-theme=dark] .rmtaw .pr{color:#4feee7}
+[data-theme=dark] .rmay .tr{color:#cad0d2}
+[data-theme=dark] .rmwhy{background:#181c1e}
+[data-theme=dark] .rmwhy summary{color:#4feee7}
+[data-theme=dark] .rmgr{color:#bcc2c4}
+[data-theme=dark] .rmbtns{background:linear-gradient(transparent,#181818 30%)}
+[data-theme=dark] .rmb{background:#192121;color:#4feee7}
+[data-theme=dark] .rmb.main{color:#ffffff;box-shadow:0 6px 16px rgba(0,0,0,0.77)}
+[data-theme=dark] .zklive{background:#17221f;border:1px solid #2e4b47}
+[data-theme=dark] .zklive>span{color:#4feee7}
+[data-theme=dark] .zklive small{color:#b4bfc3}
+
+/*DARK-END*/</style>
 </head>
 <body>
 <div class="app">
@@ -961,6 +1309,9 @@ html.rmon{overflow:hidden}
       <button class="str" data-st="goal"><span>🎯 দৈনিক লক্ষ্য</span><em id="stGoal"></em><i>›</i></button>
       <div class="str nb"><span>📿 গণনার ধরন</span><div class="seg"><button data-st="ring" id="stRing">বৃত্ত</button><button data-st="beads" id="stBeads">পুঁতির মালা</button></div></div>
     </div>
+    <div class="stgrp"><div class="sth">দেখতে</div>
+      <div class="str nb"><span>🌓 থিম</span><div class="seg"><button data-st="thl" id="stThL">☀️ সাধারণ</button><button data-st="thd" id="stThD">🌙 ডার্ক</button></div></div>
+    </div>
     <div class="stgrp"><div class="sth">ভাষা</div>
       <div class="str nb"><span data-notr>🌐 Language / ভাষা</span><div class="seg" data-notr><button data-lang="en">English</button><button data-lang="bn">বাংলা</button></div></div>
     </div>
@@ -1068,7 +1419,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=33;
+const APPVER=34;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1099,6 +1450,9 @@ const Q=[{"id": "q2_255", "c": "quran", "t": 1, "pr": "আয়াতুল ক
 D.push(...Q);
 const SEQ=[['subhan',33],['hamd',33],['akbar',34]];
 const KEY='tasbeeh-v2';
+/* Theme: 'light' = the app's usual sky look (default), 'dark' = dark mode chosen in Settings. */
+function curTheme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
+function setTheme(t){document.documentElement.dataset.theme=t;S.theme=t;save();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#070707':'#f7f4ee'}
 let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'home'};
 try{const o=JSON.parse(localStorage.getItem('tasbeeh-v1'));if(o){S.count=o.count||{};S.log=o.log||{};S.total=o.total||0;S.custom=(o.custom||[]).map(c=>Object.assign({c:'mine',t:33,src:'নিজের যোগ করা',fz:''},c))}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
@@ -1579,7 +1933,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm','theme'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -1728,7 +2082,8 @@ $('beads').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefa
 $('beads').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();inc();beadStep()}});
 
 /* ---------- Settings & donation ---------- */
-function renderSettings(){
+function renderSettings(){{const d=curTheme()==='dark';if($('stThL')){$('stThL').setAttribute('aria-pressed',!d);$('stThD').setAttribute('aria-pressed',d);$('stThL').classList.toggle('on',!d);$('stThD').classList.toggle('on',d)}}
+
   $('stLoc').textContent=S.loc.name;$('stHij').textContent='('+hijStr(new Date())+')';
   document.querySelectorAll('[data-hadj2]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hadj2===(S.hadj||0)));
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
@@ -1748,6 +2103,7 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='fs-'||k==='fs+'){S.qfs=Math.max(18,Math.min(44,(S.qfs||26)+(k==='fs+'?2:-2)));save();renderSettings()}
   else if(k==='snd'||k==='vib'){$(k).click();renderSettings()}
   else if(k==='goal')$('gSet').click();
+  else if(k==='thl'||k==='thd'){setTheme(k==='thd'?'dark':'light');renderSettings()}
   else if(k==='ring'||k==='beads'){S.tstyle=k;save();applyTstyle();renderSettings()}
   else if(k==='backup'){show('tasbih');setTimeout(()=>$('bkPanel').scrollIntoView({block:'start'}),60)}
   else if(k==='share'){const d={title:'নূর — ইসলামিক সাথী',text:'নামাজের সময়, কুরআন, তাসবিহ, আযকার, কিবলা ও যাকাত ক্যালকুলেটর — বিনামূল্যে',url:'https://moniirr11011.github.io/digital-tasbeeh/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('লিংক কপি হয়েছে')}}catch(x){}}
@@ -2396,10 +2752,20 @@ async function azShow(p,at,test){if(typeof rmClose==='function')rmClose();$('azO
   clearInterval(azLineT);step();let gap=p==='fajr'?6500:6000;azLineT=setInterval(step,gap);
   const played=await azPlay(p);$('azTap').hidden=played;
   if(played&&azAudio){const fit=()=>{if(azAudio&&isFinite(azAudio.duration)&&azAudio.duration>20){gap=azAudio.duration*1000/(lines.length+.3);clearInterval(azLineT);azLineT=setInterval(step,gap)}};if(azAudio.readyState>=1)fit();else azAudio.addEventListener('loadedmetadata',fit,{once:true})}
-  buzz([400,200,400,200,400]);
-  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{const r=await navigator.serviceWorker.ready;r.showNotification(L('আযানের সময়','Time for azan')+' — '+nzName(p),{body:hm(at),icon:'icon-192.png',tag:'azan',renotify:true})}catch(e){}}
+  azFull();buzz([400,200,400,200,400]);
+  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{const r=await navigator.serviceWorker.ready;r.showNotification(L('আযানের সময়','Time for azan')+' — '+nzName(p),{body:hm(at)+' · '+L('খুলে আযান শুনতে চাপুন','Tap to open the azan'),icon:'icon-192.png',badge:'icon-192.png',tag:'azan',renotify:true,requireInteraction:true,vibrate:[400,200,400,200,400],data:{az:p}})}catch(e){}}
 }
-function azClose(){azStopSound();clearInterval(azLineT);$('azOv').hidden=true;document.documentElement.classList.remove('azon')}
+function azClose(){azStopSound();clearInterval(azLineT);$('azOv').hidden=true;document.documentElement.classList.remove('azon');azUnfull()}
+/* Full-screen azan: the page can only enter full screen right after a tap, so it tries at once and again on the first tap on the azan page. The screen is kept awake while the azan page is open. */
+let azWake=null;
+function azFull(){if(azCfg().fs!==false){try{if(!document.fullscreenElement&&navigator.userActivation&&navigator.userActivation.isActive)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+  try{if(navigator.wakeLock&&!azWake)navigator.wakeLock.request('screen').then(w=>{azWake=w;w.addEventListener('release',()=>{azWake=null})}).catch(()=>{})}catch(e){}}
+function azUnfull(){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}try{if(azWake){azWake.release();azWake=null}}catch(e){}}
+$('azOv').addEventListener('pointerdown',()=>{if(azCfg().fs!==false&&!document.fullscreenElement)try{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}});
+/* Tapping an azan notification opens the app on the azan page (if it is still within 30 minutes of that prayer) */
+function azFromNote(p){if(!FARD.includes(p))return;const n=new Date(),at=timesFor(n)[p];if(at&&n>=at&&n-at<1800000)azShow(p,at)}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.az)azFromNote(e.data.az)});
+{const q=new URLSearchParams(location.search).get('az');if(q)setTimeout(()=>azFromNote(q),1500)}
 // check every 15 s: fire once per prayer per day, within 3 minutes of its start (so a phone waking from sleep still gets it)
 function azCheck(){const c=azCfg();if(!c.on||!(S.consent&&S.consent.v===1))return;const n=new Date(),T=timesFor(n);
   for(const p of FARD){const at=T[p];if(!c.p[p])continue;const k=dk(n)+'-'+p;if(n>=at&&n-at<180000&&S.azLast!==k){S.azLast=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}azShow(p,at);break}}}
@@ -2421,8 +2787,14 @@ function openAzan(){const c=azCfg();
     <h3 class="azh">${L('আযান পাতার ছবি','Azan page background')}</h3>
     <div class="azbgs"><button data-azbg="rotate" aria-pressed="${!c.bg||c.bg==='rotate'}"><span class="rot">🔄</span><small>${L('প্রতিবার নতুন','New each time')}</small></button>${SCN_KEYS.map(k=>`<button data-azbg="${k}" aria-pressed="${c.bg===k}">${sceneSVG(k,'t'+k)}<small>${L(SCENES[k].bn,SCENES[k].en)}</small></button>`).join('')}</div>
     <button class="onbb" id="azTest">▶ ${L('এখনই পরীক্ষা করুন','Test it now')}</button>
-    ${'Notification' in window&&Notification.permission!=='granted'?`<button class="ib" id="azNotif" style="margin-top:8px">🔔 ${L('অ্যাপ পেছনে থাকলেও নোটিফিকেশন দিন','Also notify when the app is in the background')}</button>`:''}
+    <h3 class="azh">${L('অনুমতি','Permissions')}</h3>
+    <div class="str nb"><span>📺 ${L('পুরো স্ক্রিনে আযান','Full-screen azan')}</span><button class="tgl" id="azFs" aria-pressed="${c.fs!==false}"></button></div>
+    <div class="str nb"><span>🔔 ${L('নোটিফিকেশন','Notifications')}</span><em id="azNst">${notifLabel()}</em></div>
+    ${'Notification' in window&&Notification.permission==='default'?`<button class="ib" id="azNotif" style="margin-top:8px">🔔 ${L('নোটিফিকেশনের অনুমতি দিন','Allow notifications')}</button>`:''}
+    ${'Notification' in window&&Notification.permission==='denied'?`<p class="sub" style="font-size:12.5px">${L('নোটিফিকেশন বন্ধ করা আছে। চালু করতে: ফোনের Settings › Apps › NOOR › Notifications।','Notifications are blocked. To turn them on: phone Settings › Apps › NOOR › Notifications.')}</p>`:''}
+    <p class="sub" style="font-size:12.5px">${L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে আযানের সময় নোটিফিকেশন আসবে; চাপলে পুরো স্ক্রিনে আযান খুলবে। অ্যাপ পুরোপুরি বন্ধ (সোয়াইপ করে সরানো) থাকলে ফোন অ্যাপটিকে চালাতে দেয় না, তাই তখন আযান বাজবে না।','While the app is open or recently used, a notification comes at azan time; tapping it opens the azan full-screen. When the app is fully closed (swiped away), the phone does not let it run, so the azan cannot ring then.')}</p>
   </div>`);
+  $('azFs').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({fs:v})};
   const put=f=>{S.az=Object.assign(azCfg(),f);save();renderSettings()};
   $('azOn').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({on:v})};
   document.querySelectorAll('[data-azp]').forEach(b=>b.onclick=()=>{const c2=azCfg(),v=!c2.p[b.dataset.azp];c2.p[b.dataset.azp]=v?1:0;b.setAttribute('aria-pressed',v);put({p:c2.p})});
@@ -2431,8 +2803,20 @@ function openAzan(){const c=azCfg();
     try{await azFile(f);put({snd:'file',fn:f.name});$('azFn').textContent=f.name;document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.azs==='file'));toast(L('আযানের ফাইল সংরক্ষিত হয়েছে','Azan file saved'))}catch(x){toast(L('ফাইল সংরক্ষণ করা যায়নি','Could not save the file'))}};
   document.querySelectorAll('[data-azbg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-azbg]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({bg:b.dataset.azbg})});
   $('azTest').onclick=()=>{closeSheet();const n=new Date(),C=curPeriod(n),p=FARD.includes(C.k)?C.k:'dhuhr';azShow(p,n,true)};
-  if($('azNotif'))$('azNotif').onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){$('azNotif').remove();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications on'))}}catch(e){}};
+  if($('azNotif'))$('azNotif').onclick=async()=>{try{const r=await Notification.requestPermission();$('azNotif').remove();$('azNst').textContent=notifLabel();if(r==='granted')toast(L('নোটিফিকেশন চালু হয়েছে','Notifications on'))}catch(e){}};
 }
+function notifLabel(){if(!('Notification' in window))return L('এই ফোনে নেই','Not available');return {granted:L('অনুমতি আছে','Allowed'),denied:L('বন্ধ','Blocked')}[Notification.permission]||L('অনুমতি চাওয়া হয়নি','Not asked yet')}
+/* One-time permission request: explains why, then lets the phone ask. Shown once, a few seconds after opening, only if not yet decided. */
+function openPerm(){S.permAsked=1;save();
+  openSheet(L('আযান ও নোটিফিকেশন','Azan & notifications'),`<div data-notr>
+    <p style="font-size:44px;text-align:center;margin:4px 0">🕌🔔</p>
+    <p>${L('নামাজের সময় শুরু হলে নূর পুরো স্ক্রিনে আযান দেখাতে ও বাজাতে পারে, আর নামাজের আগে মনে করিয়ে দিতে পারে। অ্যাপ পেছনে থাকলেও এগুলো পেতে নোটিফিকেশনের অনুমতি দরকার।','When a prayer time begins, Noor can show and play the azan full-screen, and remind you before each prayer. To get these while the app is in the background, Noor needs your permission to send notifications.')}</p>
+    <p class="sub" style="font-size:12.5px">${L('পরে সেটিংস › আযান ও নোটিফিকেশন থেকে বদলাতে পারবেন।','You can change this later in Settings › Azan & notifications.')}</p>
+    <button class="onbb" id="pmOk">🔔 ${L('অনুমতি দিন','Allow')}</button>
+    <button class="ib" id="pmNo" style="margin-top:8px;width:100%">${L('এখন না','Not now')}</button></div>`);
+  $('pmOk').onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){S.az=Object.assign(azCfg(),{on:true});save();renderSettings();toast(L('আযান ও নোটিফিকেশন চালু হয়েছে','Azan & notifications on'))}}catch(e){}closeSheet()};
+  $('pmNo').onclick=closeSheet}
+setTimeout(()=>{if(S.consent&&S.consent.v===1&&!S.permAsked&&'Notification' in window&&Notification.permission==='default'&&$('qSheet').hidden&&$('azOv').hidden)openPerm()},6000);
 
 /* ---------- account (Firebase): optional sign-in to keep tracker, bookmarks and settings safe across phones ---------- */
 const FBV='10.14.1',FB_CFG={apiKey:"AIzaSyAS4PVuSNlFeH5GRdUo5KrP8Q1KfgfdyQc",authDomain:"noor-7707a.firebaseapp.com",projectId:"noor-7707a",storageBucket:"noor-7707a.firebasestorage.app",messagingSenderId:"735250472929",appId:"1:735250472929:web:8c398cfdbbc2e2eccfbca0"};
@@ -2567,7 +2951,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
