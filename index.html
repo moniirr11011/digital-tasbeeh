@@ -637,6 +637,38 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 .azh{margin:12px 0 6px;font-size:15px}.azs4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.azs4 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.azs4 button small{font-weight:400;font-size:12px;color:var(--mute)}.azs4 button[aria-pressed=true]{background:#0b8a86;color:#fff;border-color:#0b8a86}.azs4 button[aria-pressed=true] small{color:#e0fbf8}.azcr{font-size:12px;margin:8px 0 0}.azcr a{color:#0b8a86}
 .azfile{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:10px 0 4px;font-size:13.5px}.azfile span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.azfile label{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.azov,.azbg i,.azmosque img,.azmosque .ring,.azplay{animation:none!important}}
+
+/* ===== Jumu'ah ===== */
+.hjm{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;border-radius:20px;border:0;color:#fff;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(120deg,#0b5a44,#16936a 55%,#c99a2e);box-shadow:0 10px 26px rgba(16,120,90,.35);animation:jmGlow 3s ease-in-out infinite}
+.hjm[hidden]{display:none}
+@keyframes jmGlow{50%{box-shadow:0 10px 30px rgba(201,154,46,.5)}}
+.hjm::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+.hjm .ic{font-size:34px;position:relative;animation:azBob 3s ease-in-out infinite}.hjm .tx{flex:1;display:flex;flex-direction:column;position:relative}.hjm b{font-size:18px}.hjm small{font-size:13px;opacity:.92}.hjm i{font-style:normal;font-size:24px;position:relative}
+.jmsp{position:absolute;inset:0;pointer-events:none}.jmsp i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffe9a8;animation:tw 2.6s ease-in-out infinite}
+.jmsp i:nth-child(1){top:18%;left:30%}.jmsp i:nth-child(2){top:70%;left:45%;animation-delay:.5s}.jmsp i:nth-child(3){top:25%;left:70%;animation-delay:1s}.jmsp i:nth-child(4){top:75%;left:85%;animation-delay:1.5s}.jmsp i:nth-child(5){top:40%;left:58%;animation-delay:2s}
+.jmhero{position:relative;overflow:hidden;border-radius:24px;margin-top:10px;min-height:250px;color:#fff;box-shadow:0 12px 30px rgba(10,80,60,.35)}
+.jmhero .scene{position:absolute;inset:0;width:100%;height:100%}
+.jmin{position:relative;text-align:center;padding:22px 16px 18px}
+.jmar{margin:0;font:700 30px "Amiri Quran",Amiri,serif;color:#ffe08a;text-shadow:0 0 18px rgba(255,220,140,.6);animation:vUp .8s .1s both}
+.jmhero h2{margin:2px 0 0;font-size:26px;animation:vUp .8s .2s both}.jmd{margin:4px 0 10px;opacity:.9;font-size:14px}
+.jmcd{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 16px;border-radius:18px;background:rgba(0,30,20,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:vUp .8s .3s both}
+.jmcd span{font-size:13.5px;max-width:300px}.jmcd b{font:800 30px/1.1 "Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums;color:#ffe08a}.jmcd small{font-size:11.5px;opacity:.8}
+.jmcd.dua{background:rgba(201,154,46,.55);animation:azPulse 1.6s ease-in-out infinite}.jmcd.now{background:rgba(31,174,107,.55)}
+.jmvir{text-align:center}.jmvir p{margin:0 0 4px;line-height:1.6}.jmvir small{color:#0b8a86;font-weight:600}
+.jmprog{display:flex;align-items:center;gap:14px;margin:12px 0}.jmprog>div:last-child{display:flex;flex-direction:column}.jmprog b{font-size:17px}
+.jmlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.jmlist li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);transition:background .3s}
+.jmlist li.ok{background:linear-gradient(120deg,#e8f8ef,#fff);border-color:#a8dfc2}
+.jmck{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #1fae6b;background:#fff;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.jmck[aria-pressed=true]{background:#1fae6b;animation:tick .4s cubic-bezier(.3,1.7,.5,1)}
+.jmlist .tx{flex:1;display:flex;flex-direction:column;gap:3px}.jmlist b{font-size:16px}.jmlist span{font-size:14px;line-height:1.55}.jmlist small{font-size:12px;color:#0b8a86;font-weight:600}
+.jmgo{align-self:flex-start;margin-top:6px}
+.jmord ol{margin:0 0 8px;padding:0;list-style:none;counter-reset:jo;display:grid;gap:8px}
+.jmord li{counter-increment:jo;display:flex;flex-direction:column;padding:8px 12px 8px 46px;position:relative;border-radius:14px;background:#f2fbf6}
+.jmord li::before{content:counter(jo);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#1fae6b;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.jmord li.fd{background:#fff6dc}.jmord li.fd::before{background:#c99a2e}.jmord li span{font-size:13px;color:var(--mute)}
+.jmwho p{margin:0;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.hjm,.hjm::after,.hjm .ic,.jmsp i,.jmar,.jmhero h2,.jmcd{animation:none!important}}
 </style>
 </head>
 <body>
@@ -657,6 +689,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
       <div class="hnext" id="hmNext2"></div>
     </div>
     <div class="hinst" id="hmInst" hidden><span>📲</span><span class="t"><b>নূর ফোনে ইনস্টল করুন</b><small>হোম স্ক্রিন থেকে এক চাপে খুলুন, অফলাইনেও চলবে</small></span><button class="ib" id="hmInstGo">ইনস্টল</button><button class="x" id="hmInstX" aria-label="বন্ধ">✕</button></div>
+    <button class="hjm" id="hmJumua" hidden data-notr></button>
     <button class="hiday" id="hmIday" hidden data-notr></button>
     <ul class="hpray" id="hmPray"></ul>
     <div class="hgrid" id="hmGrid"></div>
@@ -805,6 +838,10 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
     <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">কাযা নামাজ</span><span style="width:44px"></span></div>
     <div id="qzBody" data-notr></div>
   </section>
+  <section class="view" id="v-jumua" hidden>
+    <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">জুমা মোবারক</span><span style="width:44px"></span></div>
+    <div id="jmBody" data-notr></div>
+  </section>
   <section class="view" id="v-durood" hidden>
     <div class="qbar"><button class="ib" data-back="home">‹ ফিরে যান</button><span class="t">দরুদ শরীফ</span><span style="width:44px"></span></div>
     <div id="drBody" data-notr></div>
@@ -950,7 +987,7 @@ if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.ad
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
 const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=29;
+const APPVER=30;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1124,7 +1161,7 @@ function prayerTimes(date, lat, lng, tz) {
 }
 
 /* ---------- views ---------- */
-function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran')openQuranView();if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();window.scrollTo(0,0)}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -1183,9 +1220,9 @@ const FBM=20;
 const NZN={fajr:['ফজর','Fajr'],dhuhr:['যোহর','Dhuhr'],asr:['আসর','Asr'],maghrib:['মাগরিব','Maghrib'],isha:['এশা','Isha'],
   morning:['ইশরাক ও চাশত','Ishraq & Chasht'],'fb-rise':['নিষিদ্ধ সময় · সূর্যোদয়','Forbidden · sunrise'],
   'fb-zawal':['নিষিদ্ধ সময় · দুপুর','Forbidden · midday (zawal)'],'fb-set':['নিষিদ্ধ সময় · সূর্যাস্ত','Forbidden · sunset']};
-const nzName=k=>L(...NZN[k]);
+const nzName=k=>(k==='dhuhr'&&new Date().getDay()===5)?L('জুমা','Jumu’ah'):L(...NZN[k]);
 const NZC={fajr:'#5b7fd6',morning:'#f5b94a',dhuhr:'#f2b632',asr:'#f0843c',maghrib:'#e0607e',isha:'#34478f',fb:'#e5484d'};
-const nzCol=k=>k.startsWith('fb')?NZC.fb:NZC[k];
+const nzCol=k=>k.startsWith('fb')?NZC.fb:(k==='dhuhr'&&new Date().getDay()===5)?'#1fae6b':NZC[k];
 const NZI={fajr:'🌤',morning:'🌅',dhuhr:'☀️',asr:'🌥',maghrib:'🌇',isha:'🌙',fb:'⛔'};
 const nzIco=k=>k.startsWith('fb')?NZI.fb:NZI[k];
 function dayPlan(d){
@@ -1218,7 +1255,7 @@ function renderNz(now,T){
   // hero texts that stay the same for this period
   $('wqIco').textContent=nzIco(C.k);
   $('wqNow').textContent=fb?L('নিষিদ্ধ সময়','Forbidden time'):nzName(C.k);
-  $('wqLeftL').textContent=fb?L('এখন কোনো নামাজ শুরু করবেন না','Don’t start any salah now'):C.k==='morning'?L('নফলের সময় বাকি','left for nafl'):L(`${POSS[C.k]} সময় বাকি`,`left for ${NZN[C.k][1]}`);
+  $('wqLeftL').textContent=fb?L('এখন কোনো নামাজ শুরু করবেন না','Don’t start any salah now'):C.k==='morning'?L('নফলের সময় বাকি','left for nafl'):(C.k==='dhuhr'&&isFri()?L('জুমার সময় বাকি','left for Jumu’ah'):L(`${POSS[C.k]} সময় বাকি`,`left for ${NZN[C.k][1]}`));
   $('wqEnd').textContent=C.k==='morning'?L('নিষিদ্ধ সময় শুরু ','forbidden from ')+hm(C.to):L('শেষ ','ends ')+hm(C.to);
   $('wqNote').textContent=C.k==='fb-set'?L('আজকের আসর না পড়ে থাকলে এখনও পড়ে নিন — শুধু এটুকুর অনুমতি আছে','If today’s Asr is not yet prayed, pray it now — only that is allowed'):'';
   $('wqNote').hidden=C.k!=='fb-set';
@@ -1461,7 +1498,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az'];
+const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -1487,12 +1524,12 @@ function renderHome(){
   $('hmToday').hidden=hmOff===0;
   const T=timesFor(day),key=dk(day),done=nmDay(key),now=new Date(),isToday=hmOff===0,future=hmOff>0;
   let cur=null;if(isToday){for(const p of FARD)if(T[p]<=now)cur=p;if(cur==='fajr'&&now>=T.sunrise)cur=null}
-  $('hmPray').innerHTML=PN.map(([p,n])=>{const f=FARD.includes(p);return `<li class="${p===cur?'now':''}"><span class="pi">${PICO[p]}</span><span class="pn">${n}${p===cur?' <em>এখন</em>':''}</span><span class="pt">${hm(T[p])}</span>${f&&!future?`<button class="pk" data-p="${p}" aria-pressed="${!!done[p]}" aria-label="${n} পড়েছি">${done[p]?'✓':''}</button>`:'<span class="pk ph"></span>'}</li>`}).join('');
+  $('hmPray').innerHTML=PN.map(([p,n])=>{const f=FARD.includes(p);return `<li class="${p===cur?'now':''}"><span class="pi">${PICO[p]}</span><span class="pn">${p==='dhuhr'&&isFri(day)?'জুমা':n}${p===cur?' <em>এখন</em>':''}</span><span class="pt">${hm(T[p])}</span>${f&&!future?`<button class="pk" data-p="${p}" aria-pressed="${!!done[p]}" aria-label="${n} পড়েছি">${done[p]?'✓':''}</button>`:'<span class="pk ph"></span>'}</li>`}).join('');
   const nx=()=>{const n=new Date(),T0=timesFor(n);let nx=FARD.map(p=>[p,T0[p]]).find(x=>x[1]>n);if(!nx){const t=new Date(n);t.setDate(t.getDate()+1);nx=['fajr',timesFor(t).fajr]}const s=Math.max(0,Math.floor((nx[1]-n)/1000));
-    const C=curPeriod(n);$('hmNext2').innerHTML=(C.k.startsWith('fb')?'<span class="hfb" data-notr>⛔ '+L('এখন নিষিদ্ধ সময় — ','Forbidden time now — until ')+hm(C.to)+L(' পর্যন্ত নামাজ শুরু করবেন না','; don’t start a salah')+'</span>':'')+'পরবর্তী ওয়াক্ত: <b>'+nm(nx[0])+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
+    const C=curPeriod(n);$('hmNext2').innerHTML=(C.k.startsWith('fb')?'<span class="hfb" data-notr>⛔ '+L('এখন নিষিদ্ধ সময় — ','Forbidden time now — until ')+hm(C.to)+L(' পর্যন্ত নামাজ শুরু করবেন না','; don’t start a salah')+'</span>':'')+'পরবর্তী ওয়াক্ত: <b>'+(nx[0]==='dhuhr'&&isFri(nx[1])?'জুমা':nm(nx[0]))+'</b> · '+hm(nx[1])+' <span class="cd">'+bn(String(Math.floor(s/3600)).padStart(2,'0'))+':'+bn(String(Math.floor(s%3600/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'))+'</span>'};
   nx();clearInterval(hmTick);hmTick=setInterval(()=>{if($('v-home').hidden){clearInterval(hmTick);return}nx()},1000);
-  $('hmGrid').innerHTML=GRID.map(([k,i,n])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('');
-  dailyAyah();dailyHadith();homeIday();homeScene();
+  $('hmGrid').innerHTML=(jmWin()?[['jumua','🕌','জুমা']]:[]).concat(GRID).map(([k,i,n])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('');
+  dailyAyah();dailyHadith();homeIday();homeJumua();homeScene();
 }
 async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
@@ -1502,6 +1539,7 @@ async function dailyAyah(){
     $('hqShare').onclick=e=>{e.stopPropagation();shareImg({title:L('আজকের আয়াত','Ayah of the day'),ar,txt:en,ref:L('সূরা ','Surah ')+QURAN[s-1][1]+' '+bn(s)+':'+bn(a)})};
   }catch(e){$('hmQuote').hidden=true}
 }
+$('hmJumua').addEventListener('click',()=>show('jumua'));
 $('hmIday').addEventListener('click',()=>{show('cal');setTimeout(()=>$('idPanel').scrollIntoView({behavior:'smooth',block:'start'}),80)});
 $('hmQuote').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const [s,a]=b.dataset.sa.split(':').map(Number);show('quran');setTimeout(()=>openSurah(s,{a}),50)});
 $('hmPray').addEventListener('click',e=>{const b=e.target.closest('.pk[data-p]');if(!b)return;const d=new Date();d.setDate(d.getDate()+hmOff);const k=dk(d),was=!!nmDay(k)[b.dataset.p];toggleNm(k,b.dataset.p);renderHome();if(!was){buzz(30);if(FARD.every(p=>nmDay(k)[p]))celebrate('আলহামদুলিল্লাহ! পাঁচ ওয়াক্ত সম্পূর্ণ')}});
@@ -1910,6 +1948,68 @@ function confetti(n=110){if(RM())return;const c=document.createElement('canvas')
   const t0=performance.now();(function f(t){const e=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-e/1900);x.fillStyle=p.c;if(p.s){x.beginPath();x.arc(0,0,p.r*.6,0,7);x.fill()}else x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(e<1900)requestAnimationFrame(f);else c.remove()})(t0)}
 function countUp(root){if(RM())return;(root||document).querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,t0=performance.now(),D=700;(function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=bn(v);if(k<1)requestAnimationFrame(f)})(t0)})}
 
+/* ---------- Jumu'ah: Friday's Dhuhr becomes Jumu'ah; a Friday page with its sunnahs (shown from Thursday Maghrib to Friday Maghrib) ---------- */
+const isFri=(d=new Date())=>d.getDay()===5;
+function jmWin(now=new Date()){const T=timesFor(now);
+  if(isFri(now)&&now<T.maghrib)return {fri:new Date(now),T,night:false};
+  if(now.getDay()===4&&now>=T.maghrib){const f=new Date(now);f.setDate(f.getDate()+1);return {fri:f,T:timesFor(f),night:true}}
+  return null}
+const JM=[
+ {id:'ghusl',i:'🚿',bn:'গোসল করা',en:'Take a bath (ghusl)',db:'জুমার নামাজে যাওয়ার আগে গোসল করুন।',de:'Bathe before going to Jumu’ah.',rb:'সহিহ বুখারি ৮৭৭, ৮৮০',re:'Sahih al-Bukhari 877, 880'},
+ {id:'miswak',i:'🪥',bn:'মিসওয়াক ও সুগন্ধি',en:'Miswak and perfume',db:'মিসওয়াক করুন এবং সম্ভব হলে সুগন্ধি লাগান।',de:'Clean your teeth with miswak and use perfume if you have it.',rb:'সহিহ বুখারি ৮৮০',re:'Sahih al-Bukhari 880'},
+ {id:'oil',i:'🧴',bn:'পবিত্রতা ও চুলে তেল',en:'Purify yourself, oil your hair',db:'যতটা সম্ভব পবিত্র-পরিচ্ছন্ন হোন, চুলে তেল বা ঘরের সুগন্ধি ব্যবহার করুন।',de:'Purify yourself as much as you can and use hair oil or the scent of your house.',rb:'সহিহ বুখারি ৮৮৩',re:'Sahih al-Bukhari 883'},
+ {id:'early',i:'🕌',bn:'আগে আগে মসজিদে যাওয়া',en:'Go to the mosque early',db:'যত আগে যাবেন, তত বেশি সওয়াব — প্রথম প্রহরে গেলে যেন একটি উট কুরবানি করলেন।',de:'The earlier you go, the greater the reward — going in the first hour is like offering a camel.',rb:'সহিহ বুখারি ৮৮১',re:'Sahih al-Bukhari 881'},
+ {id:'sit',i:'🧎',bn:'দুজনের মাঝে ঢুকে না বসা',en:'Don’t push in between two people',db:'যেখানে জায়গা পান সেখানে বসুন; দুজনকে আলাদা করে মাঝে বসবেন না।',de:'Sit where there is space; don’t separate two people to sit between them.',rb:'সহিহ বুখারি ৮৮৩',re:'Sahih al-Bukhari 883'},
+ {id:'before',i:'🤲',bn:'জুমার আগে ৪ রাকাত সুন্নাত',en:'4 rak‘ah sunnah before Jumu’ah',db:'খুতবার আগে যতটুকু তাওফিক হয় নামাজ পড়ুন; হানাফি মাযহাবে জুমার আগে ৪ রাকাত সুন্নাত।',de:'Pray what you can before the khutbah; in the Hanafi school this is 4 rak‘ah sunnah.',rb:'সহিহ বুখারি ৮৮৩; রদ্দুল মুহতার',re:'Sahih al-Bukhari 883; Radd al-Muhtar'},
+ {id:'khutbah',i:'👂',bn:'চুপচাপ খুতবা শোনা',en:'Listen to the khutbah in silence',db:'খুতবার সময় কথা বলবেন না — এমনকি পাশের জনকে “চুপ করো” বলাও অনর্থক কাজ।',de:'Don’t talk during the khutbah — even telling the person next to you “be quiet” is idle talk.',rb:'সহিহ বুখারি ৯৩৪',re:'Sahih al-Bukhari 934'},
+ {id:'after',i:'🙏',bn:'জুমার পরে ৪ + ২ রাকাত সুন্নাত',en:'4 + 2 rak‘ah sunnah after',db:'ফরজের পরে চার রাকাত পড়ার নির্দেশ এসেছে; হানাফি মাযহাবে এরপর আরও দুই রাকাত।',de:'The Prophet ﷺ told us to pray four after Jumu’ah; in the Hanafi school two more follow.',rb:'সহিহ মুসলিম ৮৮১; রদ্দুল মুহতার',re:'Sahih Muslim 881; Radd al-Muhtar'},
+ {id:'durood',i:'💚',bn:'বেশি বেশি দরুদ শরীফ',en:'Send abundant durood',db:'জুমার দিনে বেশি বেশি দরুদ পড়ুন — তা রাসূলুল্লাহ ﷺ-এর কাছে পেশ করা হয়।',de:'Send abundant blessings on Friday — they are presented to the Prophet ﷺ.',rb:'সুনানে আবু দাউদ ১০৪৭',re:'Sunan Abi Dawud 1047',go:'durood'},
+ {id:'kahf',i:'📖',bn:'সূরা কাহফ তিলাওয়াত',en:'Recite Surah al-Kahf',db:'যে জুমার দিনে সূরা কাহফ পড়ে, দুই জুমার মাঝে তার জন্য নূর উজ্জ্বল থাকে। বৃহস্পতিবার মাগরিব থেকে শুক্রবার মাগরিব পর্যন্ত পড়া যায়।',de:'Whoever recites it on Friday, a light shines for him between the two Fridays. It can be read from Thursday Maghrib to Friday Maghrib.',rb:'মুসতাদরাকে হাকিম; বায়হাকি; মিশকাত ২১৭৫',re:'Mustadrak al-Hakim; al-Bayhaqi; Mishkat 2175',go:'kahf'},
+ {id:'dua',i:'⏳',bn:'দোয়া কবুলের সময়ে দোয়া',en:'Make dua in the hour of acceptance',db:'জুমার দিনে এমন একটি সময় আছে, তখন যা চাওয়া হয় আল্লাহ দান করেন — ইমাম মিম্বরে বসা থেকে নামাজ শেষ পর্যন্ত, অথবা আসরের পরে শেষ প্রহরে।',de:'There is an hour on Friday in which Allah grants what is asked — from when the imam sits on the minbar until the prayer ends, or in the last hour after Asr.',rb:'সহিহ বুখারি ৯৩৫; সহিহ মুসলিম ৮৫৩; আবু দাউদ ১০৪৮',re:'Sahih al-Bukhari 935; Sahih Muslim 853; Abu Dawud 1048'}];
+const jmKey=w=>dk(w.fri);
+const jmDone=w=>(S.jm&&S.jm[jmKey(w)])||{};
+let jmT=0;
+function renderJumua(){const box=$('jmBody'),w=jmWin();
+  if(!w){const n=new Date(),f=new Date(n);f.setDate(n.getDate()+((5-n.getDay()+7)%7||7));
+    box.innerHTML=`<div class="panel" style="text-align:center"><div style="font-size:44px">🕌</div><h2>${L('জুমার পাতা','The Jumu’ah page')}</h2><p class="sub">${L('এই পাতা বৃহস্পতিবার মাগরিব থেকে শুক্রবার মাগরিব পর্যন্ত খোলা থাকে। পরের জুমা: ','This page opens from Thursday Maghrib until Friday Maghrib. Next Jumu’ah: ')}<b>${f.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</b></p></div>`;return}
+  const D=jmDone(w),n=JM.filter(x=>D[x.id]).length;
+  box.innerHTML=`<div class="jmhero">${sceneSVG('jumua','jm')}<div class="jmin">
+      <p class="jmar">جُمُعَة مُبَارَكَة</p><h2>${L('জুমা মোবারক','Jumu’ah Mubarak')}</h2>
+      <p class="jmd">${w.fri.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})} · ${hijStr(w.fri).replace(' হিজরি','')}</p>
+      <div class="jmcd" id="jmCd"></div></div></div>
+    <div class="panel jmvir"><p>${L('“দিনসমূহের মধ্যে সর্বোত্তম দিন জুমার দিন।”','“The best day on which the sun has risen is Friday.”')}</p><small>${L('সহিহ মুসলিম ৮৫৪','Sahih Muslim 854')}</small>
+      <p style="margin-top:8px">${L('যে জুমার দিন গোসল করে, যতটা সম্ভব পবিত্র হয়, তেল বা সুগন্ধি লাগায়, মসজিদে গিয়ে দুজনের মাঝে ফাঁক না করে বসে, তাওফিক অনুযায়ী নামাজ পড়ে এবং ইমামের খুতবার সময় চুপ থাকে — তার এই জুমা থেকে আগের জুমা পর্যন্ত গুনাহ মাফ হয়।','Whoever bathes on Friday, purifies himself as much as he can, uses oil or perfume, goes to the mosque without separating two people, prays what is written for him and stays silent while the imam gives the khutbah — his sins between this Friday and the last are forgiven.')}</p><small>${L('সহিহ বুখারি ৮৮৩','Sahih al-Bukhari 883')}</small></div>
+    <div class="jmprog"><div class="qzring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="p" pathLength="100" style="stroke:#1fae6b;stroke-dasharray:${n/JM.length*100} 100"/></svg><div><b data-cu="${n}">${bn(n)}</b><span>/ ${bn(JM.length)}</span></div></div>
+      <div><b>${L('আজকের সুন্নাতগুলো','Today’s sunnahs')}</b><small class="sub">${n===JM.length?L('মাশাআল্লাহ! সব সম্পন্ন হয়েছে।','MashaAllah! All done.'):L('যা করেছেন তাতে টিক দিন','Tick what you have done')}</small></div></div>
+    <ul class="jmlist">${JM.map(x=>`<li class="${D[x.id]?'ok':''}"><button class="jmck" data-jm="${x.id}" aria-pressed="${!!D[x.id]}" aria-label="${L(x.bn,x.en)}">${D[x.id]?'✓':''}</button>
+      <div class="tx"><b>${x.i} ${L(x.bn,x.en)}</b><span>${L(x.db,x.de)}</span><small>${L(x.rb,x.re)}</small>${x.go==='kahf'?`<button class="ib jmgo" data-go="kahf">📖 ${L('সূরা কাহফ পড়ুন','Read Surah al-Kahf')}</button>`:x.go==='durood'?`<button class="ib jmgo" data-go="durood">💚 ${L('দরুদ গণনা করুন','Count durood')}</button>`:''}</div></li>`).join('')}</ul>
+    <div class="panel jmord"><h2>${L('জুমার নামাজের ক্রম (হানাফি)','Order of the Jumu’ah prayer (Hanafi)')}</h2><ol>
+      <li><b>${L('৪ রাকাত সুন্নাত','4 rak‘ah sunnah')}</b><span>${L('কাবলাল জুমা — খুতবার আগে','Before the khutbah')}</span></li>
+      <li><b>${L('খুতবা','Khutbah')}</b><span>${L('ইমাম মিম্বরে বসলে আযান, তারপর খুতবা — চুপ করে শুনুন','The azan when the imam sits on the minbar, then the khutbah — listen in silence')}</span></li>
+      <li class="fd"><b>${L('২ রাকাত ফরজ','2 rak‘ah fard')}</b><span>${L('ইমামের সাথে জামাতে','In congregation with the imam')}</span></li>
+      <li><b>${L('৪ রাকাত সুন্নাত','4 rak‘ah sunnah')}</b><span>${L('বা‘দাল জুমা','After Jumu’ah')}</span></li>
+      <li><b>${L('২ রাকাত সুন্নাত','2 rak‘ah sunnah')}</b><span>${L('এর পরে','After that')}</span></li></ol>
+      <small class="sub">${L('সূত্র: সহিহ মুসলিম ৮৮১; রদ্দুল মুহতার ও আদ-দুররুল মুখতার (হানাফি ফিকহ); আযান: সহিহ বুখারি ৯১২','Sources: Sahih Muslim 881; Radd al-Muhtar and al-Durr al-Mukhtar (Hanafi fiqh); azan: Sahih al-Bukhari 912')}</small></div>
+    <div class="panel jmwho"><h2>${L('কার উপর জুমা ফরজ','Who must attend')}</h2><p>${L('জামাতে জুমা প্রত্যেক মুসলিমের উপর ফরজ — চারজন ছাড়া: দাস, নারী, শিশু ও অসুস্থ ব্যক্তি (আবু দাউদ ১০৬৭)। হানাফি মাযহাবে মুসাফিরও এর বাইরে। যারা জুমায় যান না, তারা স্বাভাবিকভাবে ৪ রাকাত যোহর পড়বেন।','Jumu’ah in congregation is obligatory on every Muslim except four: a slave, a woman, a child and a sick person (Abu Dawud 1067). In the Hanafi school a traveller is also exempt. Those who don’t attend pray Dhuhr (4 rak‘ah) as usual.')}</p></div>`;
+  countUp(box);
+  box.querySelectorAll('[data-jm]').forEach(b=>b.onclick=()=>{const k=jmKey(w);S.jm=S.jm||{};const d=S.jm[k]=S.jm[k]||{};d[b.dataset.jm]=d[b.dataset.jm]?0:1;if(!d[b.dataset.jm])delete d[b.dataset.jm];
+    const ks=Object.keys(S.jm).sort();while(ks.length>8)delete S.jm[ks.shift()];save();buzz(20);const all=JM.every(x=>d[x.id]);if(all)confetti(160);else if(d[b.dataset.jm])confetti(30);renderJumua();homeJumua()});
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='kahf'){show('quran');setTimeout(()=>openSurah(18),150)}else show('durood')});
+  const tick=()=>{const el=$('jmCd');if(!el||$('v-jumua').hidden){clearInterval(jmT);return}const now=new Date(),T=w.T,hr=new Date(T.maghrib-36e5);
+    let lab,to,cls='';
+    if(w.night){lab=L('শবে জুমা শুরু হয়েছে — সূরা কাহফ ও দরুদ পড়ুন। জুমার ওয়াক্ত শুরু হতে','Friday night has begun — read Surah al-Kahf and durood. Jumu’ah time begins in');to=T.dhuhr}
+    else if(now<T.dhuhr){lab=L('জুমার ওয়াক্ত শুরু হতে বাকি','Jumu’ah time begins in');to=T.dhuhr}
+    else if(now<T.asr){lab=L('এখন জুমার ওয়াক্ত · আসর শুরু হতে','Jumu’ah time now · Asr begins in');to=T.asr;cls='now'}
+    else if(now<hr){lab=L('দোয়া কবুলের শেষ প্রহর শুরু হতে','The last hour for dua begins in');to=hr}
+    else if(now<T.maghrib){lab=L('দোয়া কবুলের শেষ প্রহর চলছে — এখনই দোয়া করুন · মাগরিব পর্যন্ত','The last hour for dua is now — make dua · until Maghrib');to=T.maghrib;cls='dua'}
+    else{renderJumua();return}
+    const s=Math.max(0,Math.round((to-now)/1000));el.className='jmcd '+cls;el.innerHTML=`<span>${lab}</span><b>${bn(pad2(Math.floor(s/3600)))}:${bn(pad2(Math.floor(s%3600/60)))}:${bn(pad2(s%60))}</b>${!w.night&&now<T.dhuhr?`<small>${L('আপনার মসজিদের জামাতের সময় এর পরে হতে পারে','Your mosque’s jamaat time may be later')}</small>`:''}`};
+  tick();clearInterval(jmT);jmT=setInterval(tick,1000);
+}
+function homeJumua(){const el=$('hmJumua');if(!el)return;const w=jmWin();if(!w){el.hidden=true;return}
+  const D=jmDone(w),n=JM.filter(x=>D[x.id]).length;el.hidden=false;
+  el.innerHTML=`<span class="jmsp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="ic">🕌</span><span class="tx"><b>${w.night?L('শবে জুমা মোবারক','Blessed Friday night'):L('জুমা মোবারক','Jumu’ah Mubarak')}</b><small>${L(`আজকের সুন্নাত ${bn(n)}/${bn(JM.length)} · সূরা কাহফ, দরুদ, দোয়ার সময়`,`Sunnahs ${n}/${JM.length} · Surah al-Kahf, durood, the dua hour`)}</small></span><i>›</i>`}
+
 /* ---------- animated scenes (original SVG artwork) for the Home header and the azan page ---------- */
 function mosqueG(fill,win,id){
   const w=win?`<g class="swin" fill="${win}">${[95,130,165,235,270,305].map((x,i)=>`<path d="M${x} 262v-12a6 6 0 0 1 12 0v12z" style="animation-delay:${i*.7}s"/>`).join('')}<path d="M190 262v-20a10 10 0 0 1 20 0v20z"/></g>`:'';
@@ -1939,14 +2039,18 @@ const SCENES={
    <rect width="400" height="300" fill="url(#g${id})"/>${STARS(22)}
    ${[[70,90,0],[160,130,.8],[250,80,1.6],[335,120,.4]].map(([x,l,d])=>`<g class="slant" style="transform-origin:${x}px 0;animation-delay:${d}s"><line x1="${x}" y1="0" x2="${x}" y2="${l}" stroke="#e8c070" stroke-width="1.5"/><circle class="sglow" cx="${x}" cy="${l+26}" r="40" fill="url(#l${id})"/><path d="M${x-12} ${l+8}h24l6 12v18l-6 12h-24l-6-12v-18z" fill="#f2b632" stroke="#8a5a12" stroke-width="2"/><path d="M${x-7} ${l+16}h14v26h-14z" fill="#fff3c4"/><path d="M${x-8} ${l}h16l-8 8z" fill="#c98a1e"/></g>`).join('')}
    <path d="M0 300V262q50-20 100 0t100 0 100 0 100 0v38z" fill="#0a2a3f"/><g fill="#0a2a3f" opacity=".9"><path d="M150 268q0-40 50-52q50 12 50 52z"/><rect x="40" y="200" width="10" height="70"/><path d="M37 204h16l-8-22z"/><rect x="350" y="200" width="10" height="70"/><path d="M347 204h16l-8-22z"/></g>`}};
-const SCN_KEYS=Object.keys(SCENES);
+SCENES.jumua={dark:1,bn:'জুমা',en:'Jumu’ah',svg:id=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#083d30"/><stop offset=".55" stop-color="#0f6b50"/><stop offset="1" stop-color="#1c9e66"/></linearGradient><radialGradient id="m${id}"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+   <rect width="400" height="300" fill="url(#g${id})"/>${STARS(28)}<g class="sray" style="transform-origin:200px 130px" opacity=".16">${[...Array(16)].map((_,i)=>`<path d="M200 130 L${200+300*Math.cos(i*Math.PI/8)} ${130+300*Math.sin(i*Math.PI/8)} L${200+300*Math.cos(i*Math.PI/8+.08)} ${130+300*Math.sin(i*Math.PI/8+.08)}z" fill="#ffe9a8"/>`).join('')}</g>
+   <circle class="ssun" cx="200" cy="130" r="110" fill="url(#m${id})"/>${[[60,60],[340,90],[110,150],[300,170],[180,40],[250,70]].map(([x,y],i)=>`<path class="sstar" style="animation-delay:${i*.5}s" d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd98a"/>`).join('')}
+   <path class="smoon" d="M318 30a24 24 0 1 0 19 40a20 20 0 1 1-19-40z" fill="#ffd98a"/>${mosqueG('#052c22','#ffd98a')}`};
+const SCN_KEYS=Object.keys(SCENES).filter(k=>k!=='jumua');
 const GROUND={dawn:'#f7f4ff',day:'#ffffff',sunset:'#2d1838',night:'#0a1233',lantern:'#0a2a3f'};
 function sceneSVG(k,id,tall){let g=SCENES[k].svg(id);
   if(tall){g=g.replace('<rect width="400" height="300"','<rect y="-420" width="400" height="720"');const ex=SCENES[k].dark?`<g transform="translate(0 -300)">${STARS(36)}</g><g transform="translate(0 -160)">${STARS(20)}</g>`:`<g transform="translate(0 -250)">${CLOUDS('#fff',.8)}</g><g transform="translate(0 -140)">${BIRDS(k==='dawn'?'#6b5a7a':'#2f6d8f')}</g>`;g=g.replace(/(<rect y="-420"[^>]*\/>)/,'$1'+ex)}
   return `<svg class="scene" viewBox="${tall?'0 -420 400 720':'0 0 400 300'}" preserveAspectRatio="${tall?'xMidYMax':'xMidYMid'} slice" aria-hidden="true">${g}</svg>`}
 // a new scene every time the app opens (never the same one twice in a row)
 function pickScene(){let k;do{k=SCN_KEYS[Math.random()*SCN_KEYS.length|0]}while(k===S.lastScene&&SCN_KEYS.length>1);S.lastScene=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return k}
-const HOME_SCENE=pickScene();
+const HOME_SCENE=jmWin()?'jumua':pickScene();
 function homeScene(){const h=document.querySelector('.hhead');if(!h)return;let l=h.querySelector('.hscene');if(!l){l=document.createElement('div');l.className='hscene';h.prepend(l)}
   if(l.dataset.k!==HOME_SCENE){l.dataset.k=HOME_SCENE;l.innerHTML=sceneSVG(HOME_SCENE,'h');h.classList.toggle('dk',!!SCENES[HOME_SCENE].dark);h.dataset.scene=HOME_SCENE}}
 
@@ -1991,7 +2095,7 @@ async function azPlay(p){const c=azCfg();azStopSound();
   const ok=azChime();if(ok){let n=0;azChimeT=setInterval(()=>{if(++n>=2){clearInterval(azChimeT);azChimeT=0}azChime()},4200)}return ok}
 function azStopSound(){if(azAudio){azAudio.pause();if(azAudio.src.startsWith('blob:'))try{URL.revokeObjectURL(azAudio.src)}catch(e){}azAudio=null}clearInterval(azChimeT);azChimeT=0}
 async function azShow(p,at,test){$('azOv').dataset.p=p;$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
-  {const c=azCfg();let bg=c.bg&&SCENES[c.bg]?c.bg:SCN_KEYS[Math.random()*SCN_KEYS.length|0];if(!c.bg||c.bg==='rotate'){const pref={fajr:['dawn','night'],dhuhr:['day'],asr:['day','dawn'],maghrib:['sunset'],isha:['night','lantern']}[p];if(Math.random()<.6)bg=pref[Math.random()*pref.length|0]}
+  {const c=azCfg();let bg=c.bg&&SCENES[c.bg]?c.bg:SCN_KEYS[Math.random()*SCN_KEYS.length|0];if(p==='dhuhr'&&isFri()&&(!c.bg||c.bg==='rotate'))bg='jumua';else if(!c.bg||c.bg==='rotate'){const pref={fajr:['dawn','night'],dhuhr:['day'],asr:['day','dawn'],maghrib:['sunset'],isha:['night','lantern']}[p];if(Math.random()<.6)bg=pref[Math.random()*pref.length|0]}
    $('azScene').innerHTML=sceneSVG(bg,'az',1);$('azOv').style.background=GROUND[bg];$('azOv').classList.toggle('dk',!!SCENES[bg].dark);}
   $('azTtl').textContent=L('আযান','Azan')+(test?' · '+L('পরীক্ষা','test'):'');{const t=hm(at).split(' ');$('azTime').innerHTML=esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':'');}$('azSub').textContent=L('নামাজের সময় হয়েছে','It’s time to pray');
   const ov=$('azOv'),lines=AZ_LINES.filter(l=>!l[3]||p==='fajr');ov.hidden=false;document.documentElement.classList.add('azon');
@@ -2173,7 +2277,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
-Object.assign(I18N.en,{'আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
+Object.assign(I18N.en,{'জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
