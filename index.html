@@ -470,6 +470,15 @@ html.onbon,html.onbon body{overflow:hidden}
 .kaaba{width:40px!important;height:40px!important;border-radius:11px;box-shadow:0 4px 12px rgba(30,130,200,.25)}
 .onblogo{width:150px;height:150px;border-radius:36px;box-shadow:0 14px 30px rgba(11,138,146,.35)}
 .onbf li{justify-content:flex-start!important}
+.onbaz{justify-content:flex-start;gap:10px}.onbaz .onbart svg{width:110px;height:110px}
+.onbcard{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border:1px solid rgba(14,128,140,.22);border-radius:14px;background:#fff;color:#10303a;font:inherit;text-align:left;cursor:pointer}
+.onbcard.nb{cursor:default}.onbcard>span:not(.oai):not(.oack){flex:1;display:flex;flex-direction:column}.onbcard b{font-size:16px}.onbcard small{color:#41606a;font-size:14px}.onbcard i{font-style:normal;font-size:24px;color:#41606a}
+.oapr{display:grid;gap:8px;width:100%}.oai{font-size:26px;width:34px;text-align:center}
+.oack{width:24px;height:24px;border-radius:50%;border:2px solid #7d9aa2;flex:none;position:relative}
+.onbcard[aria-pressed=true] .oack{border-color:#0b8a86;background:#0b8a86}.onbcard[aria-pressed=true] .oack::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.onbcard[aria-pressed=true]{border-color:#0b8a86;background:#f0faf9}
+.onbskip{border:0;background:none;color:#41606a;font:inherit;font-size:14.5px;padding:6px;cursor:pointer}
+
 .auf{display:flex;flex-direction:column;gap:10px;width:100%}
 .aub{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid rgba(14,128,140,.22);background:#fff;color:#10303a;font:600 16px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,130,200,.12);text-align:left}
 .aub>span{width:26px;display:flex;justify-content:center;font-size:20px}.aub b{flex:1;font-weight:700}.aub em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;background:#e0f5f4;color:#0b8a86}
@@ -1222,6 +1231,14 @@ html:root[data-theme=dark]:not(#z) .tstyle button[aria-pressed="true"],html:root
 [data-theme=dark] .onbb2{border:2px solid #42f0ea;background:#181818;color:#4cf1eb}
 [data-theme=dark] .kaaba{box-shadow:0 4px 12px rgba(0,0,0,0.55)}
 [data-theme=dark] .onblogo{box-shadow:0 14px 30px rgba(0,0,0,0.77)}
+[data-theme=dark] .onbcard{border:1px solid rgba(14,128,140,0.22);background:#181818;color:#67bbd5}
+[data-theme=dark] .onbcard small{color:#bfcbcf}
+[data-theme=dark] .onbcard i{color:#bfcbcf}
+[data-theme=dark] .oack{border:2px solid #7d9aa2}
+[data-theme=dark] .onbcard[aria-pressed=true] .oack{border-color:#42f0ea;background:#0b8a86}
+[data-theme=dark] .onbcard[aria-pressed=true] .oack::after{border:solid #333333}
+[data-theme=dark] .onbcard[aria-pressed=true]{border-color:#42f0ea;background:#162221}
+[data-theme=dark] .onbskip{color:#bfcbcf}
 [data-theme=dark] .aub{border:1px solid rgba(14,128,140,0.22);background:#181818;color:#67bbd5;box-shadow:0 4px 14px rgba(0,0,0,0.264)}
 [data-theme=dark] .aub em{background:#192726;color:#4cf1eb}
 [data-theme=dark] .aub.aue{border:2px solid #42f0ea;background:linear-gradient(120deg,#152624,#101c27)}
@@ -1931,6 +1948,7 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
     <div class="onbrow"><button class="onbb2" id="onbCityGo" style="flex:1">🌍 দেশ ও শহর বেছে নিন</button></div>
     <p class="onbn" id="onbMsg"></p>
   </div>
+  <div class="onbs onbaz" id="onbA" hidden></div>
   <div class="onbs" id="onb3" hidden></div>
 </div>
 <div class="fcov" id="fcOv" hidden data-notr>
@@ -1975,7 +1993,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=45;
+const APPVER=46;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2951,7 +2969,28 @@ updInst();
 /* ---------- first launch: consent + location permission ---------- */
 function onbShow(){if(S.consent&&S.consent.v===1)return;$('onb').hidden=false;document.documentElement.classList.add('onbon');$('onbNote').textContent=L('অ্যাকাউন্ট ঐচ্ছিক · সাইন ইন না করলে সব তথ্য শুধু এই ফোনেই থাকে','Account optional · without sign-in all your data stays on this phone');
 }
-function onbDone(){onbAuth()}
+function onbDone(){onbAzan()}
+/* install step: azan notifications (method + all/per-prayer switches) */
+const PIC={fajr:'🌅',dhuhr:'☀️',asr:'🌤️',maghrib:'🌇',isha:'🌙'};
+function onbAzan(){const o=$('onbA');$('onb2').hidden=true;o.hidden=false;
+  const c=azCfg(),p=Object.assign({},c.p),mk=()=>S.pmeth&&PMETH[S.pmeth]?S.pmeth:autoMeth();
+  const draw=()=>{const all=FARD.every(k=>p[k]);
+    o.innerHTML=`<div class="onbart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#e6f6f4"/><path d="M38 92V62a22 22 0 0 1 44 0v30z" fill="#0b8a86"/><path d="M60 28c-9 6-14 13-14 22h28c0-9-5-16-14-22z" fill="#19b3a8"/><rect x="56" y="18" width="8" height="12" rx="3" fill="#e2b24a"/><rect x="30" y="92" width="60" height="6" rx="3" fill="#0b6f6b"/><path d="M84 40c6 4 9 10 9 16M90 32c9 6 13 15 13 24" stroke="#e2b24a" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    <h2 class="onbt">🔔 ${L('আযান নোটিফিকেশন','Azan notifications')}</h2>
+    <p class="onbp">${L('কোন ওয়াক্তে আযান ও নোটিফিকেশন চান, বেছে নিন। পরে সেটিংস থেকে বদলাতে পারবেন।','Choose which prayers get the azan and a notification. You can change this later in Settings.')}</p>
+    <button class="onbcard" id="oaMeth"><span><b>${L('সময় গণনার পদ্ধতি','Calculation method')}</b><small>${PMETH[mk()][S.lang==='bn'?'bn':'en']}</small></span><i>›</i></button>
+    <div class="onbcard nb"><span><b>${L('সকল আযান নোটিফিকেশন','All azan notifications')}</b></span><button class="tgl" id="oaAll" aria-pressed="${all}" aria-label="${L('সকল','All')}"></button></div>
+    <div class="oapr">${FARD.map(k=>`<button class="onbcard" data-oa="${k}" aria-pressed="${!!p[k]}"><span class="oai">${PIC[k]}</span><span><b>${nzName(k)}</b></span><span class="oack"></span></button>`).join('')}</div>
+    <button class="onbb" id="oaGo">${L('চালিয়ে যান','Continue')} ›</button>
+    <button class="onbskip" id="oaSkip">${L('এখন না','Not now')}</button>`;
+    $('oaMeth').onclick=()=>{openMeth();const w=setInterval(()=>{if($('qSheet').hidden){clearInterval(w);draw()}},400)};
+    $('oaAll').onclick=()=>{const v=!all;FARD.forEach(k=>p[k]=v?1:0);draw()};
+    o.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{p[b.dataset.oa]=p[b.dataset.oa]?0:1;draw()});
+    $('oaGo').onclick=async()=>{const any=FARD.some(k=>p[k]);S.az=Object.assign(azCfg(),{p,on:any});S.pn=Object.assign(pnCfg(),{pray:any});S.permAsked=1;S.permFU={n:1,next:Date.now()+2*864e5};save();
+      if(any&&'Notification' in window&&Notification.permission==='default'){try{await notifAsk()}catch(e){}}
+      o.hidden=true;onbAuth()};
+    $('oaSkip').onclick=()=>{o.hidden=true;onbAuth()};
+  };draw()}
 function onbFinish(){$('onb').hidden=true;document.documentElement.classList.remove('onbon');show(S.view||'home')}
 $('onbAgree').addEventListener('change',e=>{$('onbGo').disabled=!e.target.checked});
 $('onbGo').addEventListener('click',()=>{if(!$('onbAgree').checked)return;S.consent={v:1,at:new Date().toISOString()};save();$('onb1').hidden=true;nameStep($('onbN'),()=>{$('onbN').hidden=true;$('onb2').hidden=false},()=>{$('onbN').hidden=true;$('onb1').hidden=false})});
@@ -3652,7 +3691,7 @@ function nameStep(box,next,back){box.hidden=false;const nm=S.uname||'';
       <p class="nmp">${L('আল্লাহ আপনার ইবাদত কবুল করুন।','May Allah accept your worship.')}</p><div class="nmbtn"><span></span><button class="nmgo" id="nmGo2">${L('চালিয়ে যান','Continue')} ›</button></div>`;
       $('nmGo2').onclick=next;setTimeout(()=>{if($('nmGo2'))$('nmGo2').focus()},50)}else next()};
   $('nmGo').onclick=go;$('nmIn').onkeydown=e=>{if(e.key==='Enter')go()};$('nmBk').onclick=()=>{if(back)back();else{S.nameAsked=1;save();next()}};setTimeout(()=>$('nmIn').focus(),200)}
-function askNameOnce(){if(S.uname||S.nameAsked||!(S.consent&&S.consent.v===1)||!$('onb').hidden)return;const o=$('onb');o.hidden=false;document.documentElement.classList.add('onbon');['onb1','onb2','onb3'].forEach(k=>$(k).hidden=true);
+function askNameOnce(){if(S.uname||S.nameAsked||!(S.consent&&S.consent.v===1)||!$('onb').hidden)return;const o=$('onb');o.hidden=false;document.documentElement.classList.add('onbon');['onb1','onb2','onb3','onbA'].forEach(k=>$(k).hidden=true);
   nameStep($('onbN'),()=>{$('onbN').hidden=true;o.hidden=true;document.documentElement.classList.remove('onbon');renderHome()},null)}
 setTimeout(askNameOnce,1200);
 function hmGreet(){const g=$('hmGreet');if(!g)return;const h=new Date().getHours();g.innerHTML=`<span>${L('আসসালামু আলাইকুম','Assalamu alaikum')}${S.uname?', <b>'+esc(S.uname)+'</b>':''}</span><span class="ar">السَّلَامُ عَلَيْكُمْ</span>`}
@@ -4075,7 +4114,7 @@ function authCard(box,done){
 }
 
 /* first launch, step 3 — after consent and location */
-function onbAuth(){if(S.acct&&S.acct.uid||S.acctAsked){onbFinish();return}
+function onbAuth(){$('onbA').hidden=true;if(S.acct&&S.acct.uid||S.acctAsked){onbFinish();return}
   $('onb2').hidden=true;$('onb3').hidden=false;
   $('onb3').innerHTML=`<div class="onbart"><img class="onblogo" src="icon-512.png" alt="" width="110" height="110" style="width:110px;height:110px"></div>
     <h2 class="onbt" data-notr>${L('আপনার হিসাব সুরক্ষিত রাখুন','Keep your progress safe')}</h2>
