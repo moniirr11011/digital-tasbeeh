@@ -1,8 +1,8 @@
 // Offline support. Pages are fetched fresh when online (network-first),
 // so updates show up straight away; the saved copy is used only when offline.
-const C = 'tasbeeh-v50';
+const C = 'tasbeeh-v51';
 const FILES = ['./', './index.html', './manifest.json','./quran.json', './azkar.json', './names.json', './icon-192.png', './icon-512.png',
-  './fonts/noto-naskh-arabic-400.woff2', './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
+  './fonts/noto-naskh-arabic-400.woff2', './fonts/dseg7-bold.woff2', './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
   './fonts/hind-400.woff2', './fonts/hind-600.woff2', './fonts/hind-700.woff2', './fonts/hind-latin-400.woff2'];
 
 self.addEventListener('install', e => {
