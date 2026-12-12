@@ -1,6 +1,6 @@
 // Offline support. Pages are fetched fresh when online (network-first),
 // so updates show up straight away; the saved copy is used only when offline.
-const C = 'tasbeeh-v44';
+const C = 'tasbeeh-v45';
 const FILES = ['./', './index.html', './manifest.json','./quran.json', './azkar.json', './names.json', './icon-192.png', './icon-512.png',
   './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
   './fonts/hind-400.woff2', './fonts/hind-600.woff2', './fonts/hind-700.woff2', './fonts/hind-latin-400.woff2'];
@@ -32,13 +32,28 @@ self.addEventListener('fetch', e => {
   }));
 });
 
+// Push from the Ibadah 360 server: prayer-time reminders and the hadith of the day.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'Ibadah 360', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const open = list.find(w => w.visibilityState === 'visible');
+    // the app is on screen: its own azan/pop-up handles prayer times, so don't double up
+    if (open && d.kind !== 'hadith') { open.postMessage({ pushShown: 1, kind: d.kind, title: d.title }); return; }
+    return self.registration.showNotification(d.title || 'Ibadah 360', {
+      body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || d.kind || 'ib360',
+      renotify: true, data: { open: d.open || 'home' }
+    });
+  }));
+});
+
 // Tapping a notification brings the app forward; an azan notification opens the azan page.
 self.addEventListener('notificationclick', e => {
-  const az = e.notification.data && e.notification.data.az;
+  const data = e.notification.data || {}, az = data.az, open = data.open;
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const c = list.find(w => w.url.includes(self.registration.scope));
-    if (c) { if (az) c.postMessage({ az }); return c.focus(); }
-    return self.clients.openWindow('./index.html' + (az ? '?az=' + az : ''));
+    if (c) { if (az) c.postMessage({ az }); if (open) c.postMessage({ open }); return c.focus(); }
+    return self.clients.openWindow('./index.html' + (az ? '?az=' + az : open ? '?open=' + open : ''));
   }));
 });

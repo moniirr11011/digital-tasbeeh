@@ -1,0 +1,36 @@
+name: Push notifications
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: push
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore subscriber cache
+        uses: actions/cache/restore@v4
+        with:
+          path: push/.cache
+          key: push-cache-${{ github.run_id }}
+          restore-keys: push-cache-
+      - run: npm install --prefix push --no-audit --no-fund
+      - run: node push/send.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+      - name: Save subscriber cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: push/.cache
+          key: push-cache-${{ github.run_id }}

@@ -1808,6 +1808,8 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
       <button class="str" data-st="notif"><span>🔔 নোটিফিকেশনের অনুমতি<small id="stNotifS" data-notr></small></span><em class="pill" id="stNotif" data-notr></em><i>›</i></button>
       <button class="str" data-st="azan"><span>🎙 আযানের কণ্ঠ ও ওয়াক্ত</span><em id="stAzan" data-notr></em><i>›</i></button>
       <button class="str" data-st="rmd"><span>⏰ মনে করিয়ে দেওয়া</span><em id="stRmd" data-notr></em><i>›</i></button>
+      <div class="str nb"><span>📣 নামাজের সময়ের নোটিফিকেশন<small id="stPnPs" data-notr></small></span><button class="tgl" data-st="pnpray" id="stPnP"></button></div>
+      <div class="str nb"><span>📜 আজকের হাদিস নোটিফিকেশন<small id="stPnHs" data-notr></small></span><button class="tgl" data-st="pnhad" id="stPnH"></button></div>
       <p class="sthint" id="stAzHint" data-notr></p>
     </div>
     <div class="stgrp"><div class="sth">ভাষা</div>
@@ -1973,7 +1975,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=44;
+const APPVER=45;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2177,7 +2179,7 @@ async function nearestPlace(lat,lng){const ix=await locIndex(),gy=Math.floor(lat
   for(let rad=1;rad<=4&&!ccs.size;rad++)for(let i=-rad;i<=rad;i++)for(let j=-rad;j<=rad;j++){const v=ix.g[(gy+i)+','+(((gx+j+90)%180+180)%180-90)];if(v)v.split(' ').forEach(c=>ccs.add(c))}
   let best=null;for(const cc of ccs){let d;try{d=await locCountry(cc)}catch(e){continue}d.c.forEach((r,i)=>{const k=kmBetween(lat,lng,r[2],r[3]);if(!best||k<best.km)best={km:k,cc,i,en:r[0],bn:r[1],tz:d.tz[r[4]]}})}return best}
 function locChanged(){try{if(typeof qbReset==='function')qbReset()}catch(e){}
-  if(S.view==='home')renderHome();if(S.view==='namaz')renderNamaz();if(S.view==='qibla')renderQibla();if(S.view==='settings')renderSettings();try{rmCheck()}catch(e){}}
+  if(S.view==='home')renderHome();if(S.view==='namaz')renderNamaz();if(S.view==='qibla')renderQibla();if(S.view==='settings')renderSettings();try{rmCheck()}catch(e){}try{pushSync()}catch(e){}}
 function setLoc(l,quiet){S.loc=l;save();locChanged();if(!quiet)toast(L('অবস্থান: ','Location: ')+locName(l))}
 function setCity(id){const c=CITIES.find(x=>x[0]===id);if(!c)return;S.locAuto=false;setLoc({name:c[1],bn:c[1],en:CITY_EN[id]||c[1],lat:c[2],lng:c[3],city:id,cc:'BD',tz:'Asia/Dhaka'})}
 async function geoPerm(){try{return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){return 'unknown'}}
@@ -2834,7 +2836,11 @@ function renderSettings(){sjCard();if($('stUname'))$('stUname').textContent=S.un
    const np='Notification' in window?Notification.permission:'na',pl=$('stNotif');pl.className='pill '+({granted:'ok',denied:'bad',default:'wait'}[np]||'');pl.textContent={granted:L('অনুমতি আছে ✓','Allowed ✓'),denied:L('বন্ধ','Blocked'),default:L('অনুমতি দিন','Allow'),na:L('নেই','N/A')}[np];
    $('stNotifS').textContent={granted:L('আযান ও মনে করিয়ে দেওয়া পৌঁছাবে','Azan and reminders can reach you'),denied:L('ফোনের সেটিংস থেকে চালু করতে চাপুন','Tap to see how to turn it on'),default:L('আযান পেতে চাপুন ও “Allow” দিন','Tap and choose “Allow” to get the azan'),na:''}[np];
    $('stAzHint').textContent=m==='off'?L('আযান বন্ধ — শুধু অ্যাপে নামাজের সময় দেখাবে।','Azan is off — prayer times show only inside the app.'):(m==='full'?L('নামাজের সময় হলে আযানের পাতা পুরো স্ক্রিনে খুলবে ও আযান বাজবে।','At prayer time the azan page opens full-screen and the azan plays.'):L('নামাজের সময় হলে ছোট পপ-আপ আসবে ও আযান বাজবে।','At prayer time a small pop-up appears and the azan plays.'))+' '+L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে কাজ করে; অ্যাপ পুরোপুরি বন্ধ থাকলে ফোন আযান বাজাতে দেয় না।','Works while the app is open or recently used; when the app is fully closed the phone does not let it play.')}
-  if($('stLang'))$('stLang').textContent=langLabel();$('stHij').textContent='('+hijStr(new Date())+')';
+  if($('stLang'))$('stLang').textContent=langLabel();
+  {const c=pnCfg(),np='Notification' in window?Notification.permission:'na',ok=np==='granted'&&pushOK();$('stPnP').setAttribute('aria-pressed',!!c.pray);$('stPnH').setAttribute('aria-pressed',!!c.had);
+   const why=!pushOK()?L('এই ফোনে সম্ভব নয়','Not possible on this phone'):np!=='granted'?L('আগে নোটিফিকেশনের অনুমতি দিন','Allow notifications first'):'';
+   $('stPnPs').textContent=why||L('অ্যাপ বন্ধ থাকলেও প্রতি ওয়াক্তে ফোনে নোটিফিকেশন','A notification at each prayer time, even when the app is closed');
+   $('stPnHs').textContent=why||L('প্রতিদিন সকাল ৯টায় একটি হাদিস','One hadith every morning at 9 AM')}$('stHij').textContent='('+hijStr(new Date())+')';
   document.querySelectorAll('[data-hadj2]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hadj2===(S.hadj||0)));
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
   $('stFs').textContent=bn(S.qfs||26);$('stSnd').setAttribute('aria-pressed',!!S.snd);$('stVib').setAttribute('aria-pressed',!!S.vib);$('stGoal').textContent=bn(S.goal);
@@ -2855,6 +2861,7 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='loc')openLocPicker();
   else if(k.startsWith('azm-'))setAzMode(k.slice(4));
   else if(k==='notif')notifAsk();
+  else if(k==='pnpray'||k==='pnhad'){const c=pnCfg(),f=k==='pnpray'?'pray':'had';c[f]=!c[f];S.pn=c;save();renderSettings();if(c[f]&&'Notification' in window&&Notification.permission!=='granted')notifAsk().then(()=>pushSync(true));else pushSync(true)}
   else if(k==='lang')openLang();
   else if(k==='locauto'){if(S.loc.gps&&S.locAuto!==false){S.locAuto=false;save();renderSettings();toast(L('শহর স্থির রাখা হলো: ','City fixed: ')+locName())}else askLoc().then(()=>renderSettings())}
   else if(k==='locacc')askLoc();
@@ -3922,9 +3929,32 @@ function openAzan(){const c=azCfg();
 /* notification permission: ask through the phone's own prompt, or explain how to unblock it */
 async function notifAsk(){if(!('Notification' in window)){toast(L('এই ফোনে নোটিফিকেশন নেই','Notifications are not available on this phone'));return 'na'}
   if(Notification.permission==='denied'){notifHelp();return 'denied'}
-  try{const r=await Notification.requestPermission();renderSettings();if(r==='granted'){S.permFU=null;save();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications are on'))}else if(r==='denied')notifHelp();return r}catch(e){return 'err'}}
+  try{const r=await Notification.requestPermission();renderSettings();if(r==='granted'){S.permFU=null;save();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications are on'));pushSync(true)}else if(r==='denied')notifHelp();return r}catch(e){return 'err'}}
 function notifHelp(){openSheet(L('নোটিফিকেশন বন্ধ আছে','Notifications are turned off'),`<div class="nzlist" data-notr><div><b>${L('ফোনের সেটিংস থেকে চালু করুন','Turn them on in your phone settings')}</b><span>${L('১. ফোনের Settings খুলুন<br>২. Apps → Ibadah 360 → Notifications<br>৩. “Allow notifications” চালু করুন<br>৪. অ্যাপে ফিরে আসুন — সেটিংসে “অনুমতি আছে” দেখাবে','1. Open your phone’s Settings<br>2. Apps → Ibadah 360 → Notifications<br>3. Turn on “Allow notifications”<br>4. Come back to the app — Settings will show “Allowed”')}</span></div></div><button class="onbb" id="nhOk">${L('ঠিক আছে','OK')}</button>`);$('nhOk').onclick=closeSheet}
 function notifLabel(){if(!('Notification' in window))return L('এই ফোনে নেই','Not available');return {granted:L('অনুমতি আছে','Allowed'),denied:L('বন্ধ','Blocked')}[Notification.permission]||L('অনুমতি চাওয়া হয়নি','Not asked yet')}
+/* ---------- push notifications (prayer times + hadith of the day), delivered even when the app is closed.
+   Privacy: the phone uploads only a notification address, its time zone, language and the next 30 days of prayer times — never the location. */
+const VAPIDK='BO442xqh30OZ64aMpwxa9NuWUSZ_Uul-Yg8JHLO5rAtbCNixevdqslY61OIUUjjmuxNOz81IspCDWs00LzWjMH8';
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!(window.crypto&&crypto.subtle);
+const pnCfg=()=>Object.assign({pray:true,had:true},S.pn||{});
+async function sha40(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,40)}
+const b64u=t=>{const q='='.repeat((4-t.length%4)%4),b=atob((t+q).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(ch=>ch.charCodeAt(0)))};
+function pushSched(){const out=[],now=Date.now();for(let i=0;i<30;i++){const d=new Date(now+i*864e5),t=timesFor(d),fri=tzParts(t.dhuhr,locTZ())&&new Date(t.dhuhr).toLocaleDateString('en-US',{timeZone:locTZ(),weekday:'short'})==='Fri';
+  for(const k of ['fajr','dhuhr','asr','maghrib','isha']){const ms=+t[k];if(ms>now)out.push([k==='dhuhr'&&fri?'jumuah':k,Math.round(ms/60000)])}}return out}
+let pushBusy=false;
+async function pushSync(force){if(pushBusy||!pushOK()||Notification.permission!=='granted'||!S.loc)return;pushBusy=true;
+  try{const c=pnCfg(),reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(!sub){if(!c.pray&&!c.had)return;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPIDK)})}
+    const l=S.loc,data={v:1,s:sub.toJSON(),tz:locTZ(),lang:S.lang||'en',city:l.en||l.name||'',cityBn:l.bn||'',pray:!!c.pray,had:!!c.had,sch:c.pray?pushSched():[]};
+    const day=new Date().toDateString(),h=await sha40(JSON.stringify([data.s.endpoint,data.tz,data.lang,data.city,data.pray,data.had,data.sch.slice(0,12),day]));
+    if(!force&&localStorage.getItem('pushH')===h)return;
+    const id=await sha40(sub.endpoint);
+    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/push/${id}?key=${FB_CFG.apiKey}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(data)},u:{integerValue:String(Date.now())}}})});
+    if(r.ok)localStorage.setItem('pushH',h)}catch(e){}finally{pushBusy=false}}
+setTimeout(()=>pushSync(),5000);window.pushSync=pushSync;
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.open&&$('v-'+d.open))show(d.open)});
+{const o=new URLSearchParams(location.search).get('open');if(o&&/^[a-z]+$/.test(o))setTimeout(()=>{if($('v-'+o))show(o)},300)}
+
 /* Azan alert set-up: the person chooses full screen / pop-up / off, then the phone asks for notification permission.
    If they say "not now" or the phone permission is still missing, we follow up later (after 2 days, at most 3 times). */
 function openPerm(followUp){const fu=S.permFU||{n:0};S.permAsked=1;S.permFU={n:(fu.n||0)+1,next:Date.now()+2*864e5};save();
@@ -4085,6 +4115,7 @@ window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
 Object.assign(I18N.en,{"🌍 শহর বদলান": "🌍 Change city", "🌍 দেশ ও শহর বেছে নিন": "🌍 Choose country & city", "📍 অবস্থান (দেশ ও শহর)": "📍 Location (country & city)", "🛰 লোকেশন অ্যাক্সেস": "🛰 Location access", "আপনার দিক": "Your heading", "কাবা পর্যন্ত": "To the Kaaba", "কিবলা": "Qibla", "সঠিক দিক পেতে": "For an accurate direction", "🧭 কম্পাস চালু করুন": "🧭 Turn on the compass", "ফোন সমতলে বা সোজা — দুইভাবেই ধরতে পারেন; কম্পাস নিজে থেকে চালু হয়।": "Hold the phone flat or upright — both work; the compass starts by itself.", "সোনালি কাবা চিহ্নটি উপরের তীরের নিচে না আসা পর্যন্ত ঘুরুন — মিলে গেলে ফোন হালকা কাঁপবে ও সবুজ হবে।": "Turn until the gold Kaaba sits under the arrow at the top — the phone gives a light buzz and turns green.", "লোহা, চুম্বক, স্পিকার, ল্যাপটপ ও ফোন কভারের চুম্বক থেকে দূরে রাখুন।": "Keep away from iron, magnets, speakers, laptops and magnetic phone covers.", "দিক ভুল মনে হলে ফোনটি বাতাসে ইংরেজি {0}-এর মতো কয়েকবার ঘুরিয়ে কম্পাস ক্যালিব্রেট করুন।": "If the direction seems wrong, move the phone in a figure-{0} a few times to calibrate the compass.", "কিবলা কম্পাস": "Qibla compass"});
 Object.assign(I18N.en,{"আযান ও নোটিফিকেশন": "Azan & notifications", "🕌 আযান কীভাবে আসবে": "🕌 How the azan comes", "📺 পুরো স্ক্রিন": "📺 Full screen", "🔔 পপ-আপ": "🔔 Pop-up", "🔕 বন্ধ": "🔕 Off", "🔔 নোটিফিকেশনের অনুমতি": "🔔 Notification permission", "🎙 আযানের কণ্ঠ ও ওয়াক্ত": "🎙 Azan voice & prayers", "অবস্থান ও নামাজের সময়": "Location & prayer times", "🛰 নিজের অবস্থান স্বয়ংক্রিয়ভাবে": "🛰 Use my location automatically", "ভাষা": "Language"});
+Object.assign(I18N.en,{"📣 নামাজের সময়ের নোটিফিকেশন": "📣 Prayer time notifications", "📜 আজকের হাদিস নোটিফিকেশন": "📜 Hadith of the day notification"});
 Object.assign(I18N.en,{'ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','হাদিস':'Hadith','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','🙂 আপনার নাম':'🙂 Your name','হজ, উমরা ও ঈদ':'Hajj, Umrah & Eid','হালাল খাবার (ই-কোড)':'Halal food (E-codes)','কুরআন ও সুন্নাহ — বিষয়ভিত্তিক':'Quran & Sunnah — by topic','ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{

@@ -37,7 +37,7 @@ a{color:#0b8a86}
 <ul>
 <li>এই অ্যাপে কোনো বিজ্ঞাপন বা ব্যবহার-পরিসংখ্যান (analytics) নেই। অ্যাকাউন্ট খোলা সম্পূর্ণ ঐচ্ছিক।</li>
 <li>সাইন ইন না করলে আপনার সব তথ্য — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাত ক্যালকুলেটরে লেখা সংখ্যা, সেটিংস এবং আপনি অনুমতি দিলে অবস্থান — শুধু আপনার ফোনেই সংরক্ষিত থাকে।</li>
-<li>সাইন ইন করলে কী সংরক্ষিত হয়, তা নিচে ৩ নম্বর অংশে লেখা আছে। আপনার অবস্থান কখনো পাঠানো হয় না।</li>
+<li>সাইন ইন করলে কী সংরক্ষিত হয়, তা নিচে ৩ নম্বর অংশে লেখা আছে; নোটিফিকেশনের জন্য কী রাখা হয়, তা ৩ক অংশে। আপনার অবস্থান কখনো পাঠানো হয় না।</li>
 </ul>
 
 <h2>২. অবস্থান (Location)</h2>
@@ -53,6 +53,14 @@ a{color:#0b8a86}
 <li>অ্যাকাউন্টে যা থাকে: আপনার ইমেইল ঠিকানা, নাম (Google দিয়ে সাইন ইন করলে), এবং অ্যাপের হিসাব — যিকিরের গণনা, নামাজ ও রোজার হিসাব, বুকমার্ক, যাকাত ক্যালকুলেটরের সংখ্যা ও সেটিংস। অবস্থান (GPS) পাঠানো হয় না।</li>
 <li>এই হিসাব Google Cloud Firestore-এ (সার্ভার: মুম্বাই, asia-south1) রাখা হয়, যাতে ফোন বদলালেও তা হারিয়ে না যায়। নিরাপত্তা নিয়মের কারণে প্রত্যেক ব্যবহারকারী শুধু নিজের হিসাবই পড়তে বা বদলাতে পারেন।</li>
 <li>এই তথ্য বিক্রি বা অন্য কারো সাথে শেয়ার করা হয় না, বিজ্ঞাপনেও ব্যবহার করা হয় না। Google এটি তাদের নিজস্ব গোপনীয়তা নীতি অনুযায়ী সংরক্ষণ করে।</li>
+</ul>
+
+<h2>৩ক. নোটিফিকেশন (ঐচ্ছিক)</h2>
+<ul>
+<li>আপনি নোটিফিকেশনের অনুমতি দিলে অ্যাপটি নামাজের সময় ও "আজকের হাদিস" নোটিফিকেশন পাঠাতে পারে — অ্যাপ বন্ধ থাকলেও।</li>
+<li>এ জন্য Google Cloud Firestore-এ শুধু এগুলো রাখা হয়: ফোনের নোটিফিকেশন ঠিকানা (push subscription), সময় অঞ্চল (যেমন Asia/Dhaka), অ্যাপের ভাষা, বাছাই করা শহরের নাম, এবং ফোনেই হিসাব করা আগামী ৩০ দিনের নামাজের সময়। আপনার অবস্থান (অক্ষাংশ/দ্রাঘিমা) পাঠানো হয় না।</li>
+<li>নোটিফিকেশনগুলো পাঠায় GitHub Actions-এ চলা একটি স্বয়ংক্রিয় কাজ, Google/Firebase-এর push পরিষেবার মাধ্যমে। এই তথ্য অন্য কোনো কাজে ব্যবহার, বিক্রি বা শেয়ার করা হয় না।</li>
+<li>সেটিংস → আযান ও নোটিফিকেশন থেকে বন্ধ করা যায়; ফোনের সেটিংস থেকে নোটিফিকেশন বন্ধ করলে বা অ্যাপ মুছলে ঠিকানাটি অকেজো হয়ে যায় এবং পরের পাঠানোর চেষ্টায় সার্ভার থেকে মুছে যায়।</li>
 </ul>
 
 <h2>৪. ইন্টারনেট থেকে যা আসে</h2>
@@ -87,7 +95,7 @@ a{color:#0b8a86}
 <p>নতুন ফিচার যোগ হলে এই নীতি হালনাগাদ হতে পারে; পরিবর্তনের তারিখ উপরে দেখানো থাকবে।</p>
 
 <h2>Summary in English</h2>
-<p class="en">Ibadah 360 has no ads or analytics, and an account is optional. Without signing in, all your data (counts, prayer and fasting records, bookmarks, settings and, if you allow it, your location) stays only on your device. If you sign in (email/password or Google, handled by Google Firebase Authentication), your email, name (Google sign-in) and app records — but never your location — are stored in Google Cloud Firestore (Mumbai, asia-south1) so they survive a change of phone. Each user can read and change only their own records; the data is not sold, shared or used for ads. You can delete your account and all online records in Settings › Account & sync. Location is used on the device only, to calculate prayer times and the Qibla direction; you can decline and choose a city instead. App files are served by GitHub Pages and Quran audio by cdn.islamic.network, which receive standard technical data such as your IP address under their own policies. Donations happen entirely inside the bKash app. Prayer times, Hijri dates, Qibla and the ≈ times are calculations and may differ from your local mosque.</p>
+<p class="en">Ibadah 360 has no ads or analytics, and an account is optional. Without signing in, all your data (counts, prayer and fasting records, bookmarks, settings and, if you allow it, your location) stays only on your device. If you sign in (email/password or Google, handled by Google Firebase Authentication), your email, name (Google sign-in) and app records — but never your location — are stored in Google Cloud Firestore (Mumbai, asia-south1) so they survive a change of phone. Each user can read and change only their own records; the data is not sold, shared or used for ads. You can delete your account and all online records in Settings › Account & sync. Location is used on the device only, to calculate prayer times and the Qibla direction; you can decline and choose a city instead. App files are served by GitHub Pages and Quran audio by cdn.islamic.network, which receive standard technical data such as your IP address under their own policies. Donations happen entirely inside the bKash app. Prayer times, Hijri dates, Qibla and the ≈ times are calculations and may differ from your local mosque. If you allow notifications, a push address, your time zone, language, chosen city name and the next 30 days of prayer times (worked out on your phone — not your location) are kept in Google Cloud Firestore so that prayer-time and hadith-of-the-day notifications can be sent by an automated job on GitHub Actions; turn them off any time in Settings.</p>
 </div>
 <p style="text-align:center"><a class="back" href="./">‹ অ্যাপে ফিরে যান</a></p>
 <div class="card"><h2>অ্যাকাউন্ট মুছুন / Delete your account</h2><p>অ্যাপে: সেটিংস → অ্যাকাউন্ট ও সিঙ্ক → “অ্যাকাউন্ট মুছে ফেলুন”। অ্যাপ ছাড়াই ওয়েবে: <a href="delete-account.html">delete-account.html</a></p><p class="en">In the app: Settings → Account &amp; sync → “Delete account”. On the web without the app: <a href="delete-account.html">delete-account.html</a></p></div>
