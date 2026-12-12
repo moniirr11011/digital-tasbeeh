@@ -24,6 +24,8 @@ html body .ayc .ar,html body .ar1,html body .ar2,html body .hqar,html body .fcar
 html body .ayc .ar{line-height:2.25;word-spacing:1px}
 html body .ayc .an{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;margin:0 4px;padding:0 3px;border:1.5px solid currentColor;border-radius:50%;font:400 .55em/1 "Quran Naskh",serif;color:var(--ink);vertical-align:.35em}
 .dae{font-size:.55em;vertical-align:.3em;opacity:.8;font-family:sans-serif}
+/* app feel: no browser pull-to-refresh or bounce when dragging past the top (Play app runs in Chrome as a Trusted Web Activity) */
+html,body{overscroll-behavior-y:none}
 </style>
 <style>
 /* VOICE: devotional and calm, but alive — a night-time mosque courtyard, lamplight on beads
@@ -2017,7 +2019,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=49;
+const APPVER=50;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
