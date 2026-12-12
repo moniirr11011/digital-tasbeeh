@@ -1070,6 +1070,7 @@ html body #hmGrid button:active span{transform:rotateX(18deg) scale(.92);box-sha
 @keyframes hFloat{0%,100%{transform:rotateX(8deg) translateY(0)}50%{transform:rotateX(8deg) translateY(-3px)}}
 @keyframes hShine{0%,70%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){html body #hmGrid button span,html body #hmGrid button span::after{animation:none!important}}
+.hdday{font-size:.7em;font-weight:500;opacity:.75}
 
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
@@ -2076,7 +2077,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=52;
+const APPVER=53;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2804,6 +2805,9 @@ function renderHome(){
   $('hmGrid').innerHTML=(jmWin()?[['jumua','🕌','জুমা']]:[]).concat(GRID).map(([k,i,n],j)=>`<button data-go="${k}" style="--c1:${HPAL[j%HPAL.length][0]};--c2:${HPAL[j%HPAL.length][1]};--d:${(j%6)*.45}s"><span><i>${i}</i></span>${n}</button>`).join('');
   hmGreet();dailyAyah();dailyHadith();homeIday();homeJumua();homeScene();
 }
+const todayShort=()=>new Date().toLocaleDateString(S.lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short'});
+/* refresh the daily cards when the date changes while the app stays open */
+let hmDay=null;setInterval(()=>{const n=dayNo(new Date());if(hmDay===null){hmDay=n;return}if(n!==hmDay){hmDay=n;if(!document.hidden&&S.view==='home')renderHome()}},30000);
 async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
     let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
@@ -2812,7 +2816,7 @@ async function dailyAyah(){
     q.className='panel hquote aq2';q.style.setProperty('--a1',pal[0]);q.style.setProperty('--a2',pal[1]);q.style.setProperty('--a3',pal[2]);
     const words=ar.split(/\s+/).filter(Boolean);
     q.innerHTML='<span class="aqst" aria-hidden="true">'+[[8,14],[22,70],[40,8],[62,22],[80,60],[90,12],[14,86],[70,88]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.5}s"></i>`).join('')+'</span>'
-      +'<div class="aqtop"><span class="aqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+'</span><span class="aqref" data-notr>'+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+'</span></div>'
+      +'<div class="aqtop"><span class="aqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+' · '+todayShort()+'</span><span class="aqref" data-notr>'+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+'</span></div>'
       +'<div class="aqar">'+words.map((w,k)=>`<span style="animation-delay:${.15+k*.09}s">${esc(w)}</span>`).join(' ')+' <span class="aqan" style="animation-delay:'+(.2+words.length*.09)+'s">'+ad(a)+'</span></div>'
       +(en?'<p class="aqen">“'+esc(en)+'”</p><small class="aqsrc" data-notr>'+L('অনুবাদ: কানযুল ঈমান (ইংরেজি)','Translation: Kanzul Iman')+'</small>':'')
       +'<div class="aqbtns"><button class="aqb aqread" data-sa="'+s+':'+a+'">📖 '+L('সূরাটি পড়ুন','Read the surah')+' ›</button><button class="aqb" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button></div>';
@@ -3234,7 +3238,7 @@ let HADITH=null;
 async function dailyHadith(){const box=$('hmHadith');if(!box)return;
   try{HADITH=HADITH||await getJSON('hadith.json');const h=HADITH[dayNo(new Date())%HADITH.length];
     const ref=h.c==='bukhari'?L('সহিহ বুখারি ','Sahih al-Bukhari ')+bn(h.n):L('সহিহ মুসলিম ','Sahih Muslim ')+bn(h.n),txt=L(h.b,h.e.replace(/\s*:\s*/,': '));
-    box.hidden=false;box.classList.add('hhad2');themeCards();box.innerHTML=`<span class="aqst" aria-hidden="true">${[[10,12],[86,18],[70,80],[18,84]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.6}s"></i>`).join('')}</span><h2>📜 ${L('আজকের হাদিস','Hadith of the day')}</h2><p class="hdt">${esc(txt)}</p><div class="hdf"><span class="ref">${esc(ref)}</span><button class="chip sm" id="hdShare">🖼 ${L('ছবি হিসেবে শেয়ার','Share as image')}</button></div><small class="sub hdsrc">${L('পাঠ: hadith-api (fawazahmed0) ডেটাসেট; বাংলা অনুবাদকের নাম সেখানে উল্লেখ নেই','Text: hadith-api (fawazahmed0) dataset; English by Muhsin Khan (Bukhari) / Abdul Hamid Siddiqui (Muslim)')}</small>`;
+    box.hidden=false;box.classList.add('hhad2');themeCards();box.innerHTML=`<span class="aqst" aria-hidden="true">${[[10,12],[86,18],[70,80],[18,84]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.6}s"></i>`).join('')}</span><h2>📜 ${L('আজকের হাদিস','Hadith of the day')} <small class="hdday">· ${todayShort()}</small></h2><p class="hdt">${esc(txt)}</p><div class="hdf"><span class="ref">${esc(ref)}</span><button class="chip sm" id="hdShare">🖼 ${L('ছবি হিসেবে শেয়ার','Share as image')}</button></div><small class="sub hdsrc">${L('পাঠ: hadith-api (fawazahmed0) ডেটাসেট; বাংলা অনুবাদকের নাম সেখানে উল্লেখ নেই','Text: hadith-api (fawazahmed0) dataset; English by Muhsin Khan (Bukhari) / Abdul Hamid Siddiqui (Muslim)')}</small>`;
     $('hdShare').onclick=()=>shareImg({title:L('আজকের হাদিস','Hadith of the day'),txt,ref});
   }catch(e){box.hidden=true}}
 
