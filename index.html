@@ -986,6 +986,34 @@ html.onbon #qSheet{z-index:95}
 .lpk .lprow .nm small.en{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
 .lpk .lprow>small{color:var(--mute);font-size:12px;white-space:nowrap}.lpk .lprow>i{font-style:normal;color:var(--mute)}
 .lpk .lprow[aria-pressed=true]{border-color:#0b8a86;box-shadow:0 0 0 2px rgba(11,138,134,.18)}.lpk .lprow.mt>i{color:#0b8a86;font-weight:800}
+
+/* v44: settings top group, azan alerts, voices, pop-up, language */
+.sttop{border:2px solid rgba(11,138,134,.35);box-shadow:0 6px 18px rgba(11,138,134,.10)}
+.sttop .sth{color:#0b8a86}
+.seg3{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%;margin-top:8px}
+.str span small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px;line-height:1.35}
+.str em.pill{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#15803d}.pill.bad{background:#fee2e2;color:#b91c1c}.pill.wait{background:#fef3c7;color:#b45309}
+.sthint{font-size:12.5px;color:var(--mute);margin:4px 14px 12px;line-height:1.45}
+.azvl{display:flex;flex-direction:column;gap:6px}
+.azv{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px}
+.azv.on{border-color:#0b8a86;box-shadow:0 0 0 2px rgba(11,138,134,.18)}
+.azvp{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:0;background:rgba(11,138,134,.12);color:#0b8a86;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.azvn{flex:1;text-align:left;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:4px}
+.azvn b{display:block;font-size:14.5px}.azvn small{color:var(--mute);font-size:12px}
+.azv.on .azvn b::after{content:" ✓";color:#0b8a86}
+.azpm p{margin:6px 0 10px}.azfu{background:#fef3c7;color:#92400e;border-radius:12px;padding:8px 12px;font-weight:600}
+.azch{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:6px 0;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.azch .i{font-size:26px}.azch b{display:block;font-size:15px}.azch small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.azch[aria-pressed=true]{border-color:#0b8a86;background:rgba(11,138,134,.08);box-shadow:0 0 0 2px rgba(11,138,134,.18)}
+.azpop{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:120;display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0b7f86,#14a39a);box-shadow:0 12px 30px rgba(0,0,0,.28);animation:azpin .35s ease}
+.azpop[hidden]{display:none}
+@keyframes azpin{from{transform:translateY(-120%)}to{transform:none}}
+.azpop .azpi{font-size:28px}.azpop .azpt{flex:1;min-width:0}.azpop .azpt b{display:block;font-size:16px}.azpop .azpt small{opacity:.9;font-size:12.5px}
+.azpop button{border:0;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+.onblang{flex-wrap:wrap}
+html[dir=rtl] .lprow,html[dir=rtl] .azch,html[dir=rtl] .azvn,html[dir=rtl] .lpk .lpgps{text-align:right}
+html[dir=rtl] .str i,html[dir=rtl] .lprow>i{transform:scaleX(-1)}
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
 [data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
@@ -1503,6 +1531,18 @@ html:root[data-theme=dark]:not(#z) .hhad2 .chip{background:rgba(24,24,24,0.2);bo
 [data-theme=dark] .lpk .lprow .nm em{color:#4cf1eb;background:rgba(11,138,134,0.1)}
 [data-theme=dark] .lpk .lprow[aria-pressed=true]{border-color:#42f0ea;box-shadow:0 0 0 2px rgba(0,0,0,0.396)}
 [data-theme=dark] .lpk .lprow.mt>i{color:#4cf1eb}
+[data-theme=dark] .sttop{border:2px solid rgba(66,240,234,0.35);box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+[data-theme=dark] .sttop .sth{color:#4cf1eb}
+[data-theme=dark] .pill.ok{background:#142b1c;color:#59e48d}
+[data-theme=dark] .pill.bad{background:#2a1212;color:#ec8282}
+[data-theme=dark] .pill.wait{background:#312c15;color:#f7a15f}
+[data-theme=dark] .azv.on{border-color:#42f0ea;box-shadow:0 0 0 2px rgba(0,0,0,0.396)}
+[data-theme=dark] .azvp{background:rgba(11,138,134,0.12);color:#4cf1eb}
+[data-theme=dark] .azv.on .azvn b::after{color:#4cf1eb}
+[data-theme=dark] .azfu{background:#312c15;color:#ee8b4e}
+[data-theme=dark] .azch[aria-pressed=true]{border-color:#42f0ea;background:rgba(11,138,134,0.08);box-shadow:0 0 0 2px rgba(0,0,0,0.396)}
+[data-theme=dark] .azpop{color:#ffffff;background:linear-gradient(135deg,#0b7f86,#14a39a);box-shadow:0 12px 30px rgba(0,0,0,0.616)}
+[data-theme=dark] .azpop button{background:rgba(24,24,24,0.22);color:#ffffff}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -1532,6 +1572,8 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 [data-theme=dark] #cmp .dg{fill:#8fa9ad}[data-theme=dark] #cmp .cc{fill:#e6f1f2}[data-theme=dark] #cmp .cn{fill:#ff6b7d}
 [data-theme=dark] #cmp .qhub{fill:#19b3a8}[data-theme=dark] #cmp .qmid{fill:#7fe0d6}[data-theme=dark] #cmp .qnd{fill:#19b3a8}
 [data-theme=dark] .lpk .lprow .nm em{color:#7fe0d6;background:rgba(127,224,214,.12)}
+[data-theme=dark] .pill.ok{background:#14532d;color:#bbf7d0}[data-theme=dark] .pill.bad{background:#7f1d1d;color:#fecaca}[data-theme=dark] .pill.wait{background:#78350f;color:#fde68a}
+[data-theme=dark] .azfu{background:#78350f;color:#fde68a}
 
 /*DARK-END*/</style>
 </head>
@@ -1761,26 +1803,32 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
   </section>
   <section class="view" id="v-settings" hidden>
     <h2 class="sttl">সেটিংস</h2>
+    <div class="stgrp sttop"><div class="sth">আযান ও নোটিফিকেশন</div>
+      <div class="str nb col"><span>🕌 আযান কীভাবে আসবে</span><div class="seg seg3" id="stAzMode"><button data-st="azm-full">📺 পুরো স্ক্রিন</button><button data-st="azm-pop">🔔 পপ-আপ</button><button data-st="azm-off">🔕 বন্ধ</button></div></div>
+      <button class="str" data-st="notif"><span>🔔 নোটিফিকেশনের অনুমতি<small id="stNotifS" data-notr></small></span><em class="pill" id="stNotif" data-notr></em><i>›</i></button>
+      <button class="str" data-st="azan"><span>🎙 আযানের কণ্ঠ ও ওয়াক্ত</span><em id="stAzan" data-notr></em><i>›</i></button>
+      <button class="str" data-st="rmd"><span>⏰ মনে করিয়ে দেওয়া</span><em id="stRmd" data-notr></em><i>›</i></button>
+      <p class="sthint" id="stAzHint" data-notr></p>
+    </div>
+    <div class="stgrp"><div class="sth">ভাষা</div>
+      <button class="str" data-st="lang"><span data-notr>🌐 Language / ভাষা</span><em id="stLang" data-notr></em><i>›</i></button>
+    </div>
+    <div class="stgrp"><div class="sth">অবস্থান ও নামাজের সময়</div>
+      <button class="str" data-st="loc"><span>📍 অবস্থান (দেশ ও শহর)</span><em id="stLoc"></em><i>›</i></button>
+      <div class="str nb"><span>🛰 নিজের অবস্থান স্বয়ংক্রিয়ভাবে<small id="stLocA" data-notr></small></span><button class="tgl" data-st="locauto" id="stLocT"></button></div>
+      <button class="str" data-st="pmeth"><span>🧮 হিসাব পদ্ধতি</span><em id="stMeth"></em><i>›</i></button>
+      <div class="str nb col"><span>🌙 হিজরি তারিখ সমন্বয় <em id="stHij"></em></span><div class="seg" id="stHadj"><button data-hadj2="-2">−২</button><button data-hadj2="-1">−১</button><button data-hadj2="0">০</button><button data-hadj2="1">+১</button><button data-hadj2="2">+২</button></div></div>
+    </div>
     <button class="stdon" data-st="donate"><span>💝</span><span><b>অ্যাপটিকে সহযোগিতা করুন</b><small>বিকাশে দান করুন — অ্যাপটি আরও উন্নত করতে</small></span><i>›</i></button>
     <div class="stgrp"><div class="sth">অ্যাকাউন্ট</div>
       <button class="str" data-st="uname"><span>🙂 আপনার নাম</span><em id="stUname" data-notr></em><i>›</i></button>
       <button class="str" data-st="acct"><span>👤 অ্যাকাউন্ট ও সিঙ্ক</span><em id="stAcct"></em><i>›</i></button>
-    </div>
-    <div class="stgrp"><div class="sth">নামাজের সময়</div>
-      <button class="str" data-st="loc"><span>📍 অবস্থান (দেশ ও শহর)</span><em id="stLoc"></em><i>›</i></button>
-      <button class="str" data-st="locacc"><span>🛰 লোকেশন অ্যাক্সেস</span><em id="stLocA"></em><i>›</i></button>
-      <button class="str" data-st="pmeth"><span>🧮 হিসাব পদ্ধতি</span><em id="stMeth"></em><i>›</i></button>
-      <div class="str nb col"><span>🌙 হিজরি তারিখ সমন্বয় <em id="stHij"></em></span><div class="seg" id="stHadj"><button data-hadj2="-2">−২</button><button data-hadj2="-1">−১</button><button data-hadj2="0">০</button><button data-hadj2="1">+১</button><button data-hadj2="2">+২</button></div></div>
     </div>
     <div class="stgrp"><div class="sth">কুরআন</div>
       <button class="str" data-st="rec"><span>🎙 তিলাওয়াতকারী</span><em id="stRec"></em><i>›</i></button>
       <button class="str" data-st="tr"><span>🌐 অনুবাদ</span><em id="stTr"></em><i>›</i></button>
       <button class="str" data-st="tf"><span>📖 তাফসির</span><em id="stTf"></em><i>›</i></button>
       <div class="str nb"><span>🔠 আরবি লেখার আকার</span><div class="seg"><button data-st="fs-">A−</button><button class="v" id="stFs"></button><button data-st="fs+">A+</button></div></div>
-    </div>
-    <div class="stgrp"><div class="sth">আযান</div>
-      <button class="str" data-st="azan"><span>🕌 আযান ও নোটিফিকেশন</span><em id="stAzan"></em><i>›</i></button>
-      <button class="str" data-st="rmd"><span>⏰ মনে করিয়ে দেওয়া</span><em id="stRmd" data-notr></em><i>›</i></button>
     </div>
     <div class="stgrp"><div class="sth">তাসবিহ</div>
       <div class="str nb"><span>🔊 শব্দ</span><button class="tgl" data-st="snd" id="stSnd"></button></div>
@@ -1790,9 +1838,6 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
     </div>
     <div class="stgrp"><div class="sth">দেখতে</div>
       <div class="str nb"><span>🌓 থিম</span><div class="seg"><button data-st="thl" id="stThL">☀️ সাধারণ</button><button data-st="thd" id="stThD">🌙 ডার্ক</button></div></div>
-    </div>
-    <div class="stgrp"><div class="sth">ভাষা</div>
-      <div class="str nb"><span data-notr>🌐 Language / ভাষা</span><div class="seg" data-notr><button data-lang="en">English</button><button data-lang="bn">বাংলা</button></div></div>
     </div>
     <div class="stgrp"><div class="sth">অন্যান্য</div>
       <button class="str" data-st="backup"><span>💾 ব্যাকআপ ও রিস্টোর</span><i>›</i></button>
@@ -1865,7 +1910,7 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 <audio id="qAud" preload="none"></audio>
 <div class="onb" id="onb" hidden>
   <div class="onbs" id="onb1">
-    <div class="seg onblang" data-notr><button data-lang="en">English</button><button data-lang="bn">বাংলা</button></div>
+    <div class="seg onblang" data-notr><button data-lang="en">English</button><button data-lang="bn">বাংলা</button><button data-lang="more">🌐 More</button></div>
     <div class="onbart"><img class="onblogo" src="icon-512.png" alt="Ibadah 360 লোগো" width="150" height="150"></div>
     <h1 class="onbt">Ibadah 360</h1>
     <p class="onbp">নামাজ, কুরআন, যিকির, কিবলা ও যাকাত — আপনার প্রতিদিনের ইসলামিক সাথী</p>
@@ -1893,6 +1938,7 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
   <div class="fcbar"><button id="fcPlay" aria-label="Play">▶</button><button id="fcPrev" aria-label="Previous">‹</button><button id="fcMk" class="mk" aria-label="Memorised">✓</button><button id="fcNext" aria-label="Next">›</button><button id="fcMore" aria-label="More">⋯</button></div>
 </div>
 <div class="rmov" id="rmOv" hidden data-notr></div>
+<div class="azpop" id="azPop" hidden data-notr role="alert"></div>
 <div class="azov" id="azOv" hidden data-notr role="dialog" aria-modal="true" aria-labelledby="azName">
   <div class="azscene" id="azScene"></div><div class="azshade"></div>
   <div class="azin">
@@ -1910,9 +1956,24 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 {
 if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nf');
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
-const LOC=()=>S.lang==='bn'?'bn-BD':'en-GB';
-const L=(b,e)=>S.lang==='bn'?b:e;
-const APPVER=43;
+/* languages: Bangla and English are built in; the others are dictionaries keyed by the English text (lang/<code>.json), kept on the phone after the first download */
+const LANGS=[['en','English',0,0,'en-GB'],['bn','বাংলা',0,0,'bn-BD'],['ar','العربية',1,1,'ar-u-nu-latn'],['ur','اردو',1,1,'ur-u-nu-latn'],['hi','हिन्दी',1,0,'hi-IN-u-nu-latn'],['id','Bahasa Indonesia',1,0,'id-ID'],['ms','Bahasa Melayu',1,0,'ms-MY'],['tr','Türkçe',1,0,'tr-TR'],['fr','Français',1,0,'fr-FR'],['fa','فارسی',1,1,'fa-u-nu-latn'],['es','Español',1,0,'es-ES'],['de','Deutsch',1,0,'de-DE'],['ru','Русский',1,0,'ru-RU'],['zh','中文（简体）',1,0,'zh-CN']];
+const LANGV=1,langOf=c=>LANGS.find(x=>x[0]===c)||LANGS[0];
+let TX=null,TXT=null;const TXC=new Map();
+function txl(e){if(!TX||e==null)return e;let r=TX[e];if(r!=null)return r;const t=String(e);if(TXC.has(t))return TXC.get(t);
+  r=null;const k=t.trim();if(k!==t&&TX[k]!=null)r=t.replace(k,TX[k]);
+  if(r==null){if(!TXT){TXT=[];for(const key in TX)if(/\{\d+\}/.test(key)){const parts=key.split(/\{(\d+)\}/);let rx='^';const idx=[];parts.forEach((x,i)=>{if(i%2)idx.push(+x),rx+='([\\s\\S]*?)';else rx+=x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});TXT.push([new RegExp(rx+'$'),idx,TX[key]])}}
+    for(const [rx,idx,val] of TXT){const m=k.match(rx);if(m){const v={};idx.forEach((n,i)=>v[n]=m[i+1]);r=t.replace(k,val.replace(/\{(\d+)\}/g,(x,n)=>v[n]!=null?v[n]:x));break}}}
+  if(TXC.size>4000)TXC.clear();TXC.set(t,r==null?t:r);return r==null?t:r}
+const LOC=()=>langOf(S.lang||'en')[4];
+const L=(b,e)=>S.lang==='bn'?b:TX?txl(e):e;
+const langLabel=()=>{const l=langOf(S.lang||'en');return l[1]+(l[2]?' · beta':'')};
+function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),`<div data-notr class="lpk">${LANGS.map(l=>`<button class="lprow mt" data-lng="${l[0]}" aria-pressed="${(S.lang||'en')===l[0]}"><span class="nm" dir="auto">${l[1]}${l[2]?' <em>beta</em>':''}</span><i>${(S.lang||'en')===l[0]?'✓':''}</i></button>`).join('')}
+  <p class="qnote">Beta: translated by AI, not yet checked by a native speaker. Quran and hadith texts use their published translations where available; long guides may stay in English. · বিটা: এআই দিয়ে অনুবাদ, এখনো যাচাই হয়নি।</p></div>`);
+  $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
+    if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
+    S.lang=c;save();location.reload()}}
+const APPVER=44;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -1949,6 +2010,8 @@ function setTheme(t){document.documentElement.dataset.theme=t;S.theme=t;save();c
 let S={cat:'all',cur:'subhan',tmode:0,count:{},log:{},total:0,custom:[],snd:true,vib:true,goal:300,seq:null,nm:{},loc:{name:'চট্টগ্রাম',lat:22.3569,lng:91.7832,city:'ctg'},view:'home'};
 try{const o=JSON.parse(localStorage.getItem('tasbeeh-v1'));if(o){S.count=o.count||{};S.log=o.log||{};S.total=o.total||0;S.custom=(o.custom||[]).map(c=>Object.assign({c:'mine',t:33,src:'নিজের যোগ করা',fz:''},c))}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+if(S.lang&&S.lang!=='bn'&&S.lang!=='en'){try{TX=JSON.parse(localStorage.getItem('i18n-'+S.lang+'-'+LANGV)||'null')}catch(e){}
+  if(!TX){fetch('lang/'+S.lang+'.json?v='+LANGV).then(r=>r.ok?r.json():Promise.reject()).then(d=>{localStorage.setItem('i18n-'+S.lang+'-'+LANGV,JSON.stringify(d));if(!sessionStorage.getItem('i18nR')){sessionStorage.setItem('i18nR','1');location.reload()}}).catch(()=>{})}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(window.__sync)window.__sync()};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2203,7 +2266,7 @@ function methFor(y,m,d){const k=methKey(),M=Object.assign({},PMETH[k]);M.asr=S.a
 function timesFor(d){const tz=locTZ(),p=tzParts(d,tz),off=tzOffH(new Date(Date.UTC(p.y,p.m-1,p.d,12)),tz);
   const t=prayerTimes(new Date(p.y,p.m-1,p.d),S.loc.lat,S.loc.lng,off,methFor(p.y,p.m,p.d)),base=Date.UTC(p.y,p.m-1,p.d),o={};
   for(const k in t)o[k]=new Date(base+Math.round((t[k]-off)*60)*60000);return o}
-const hm=d=>{const p=tzParts(d,locTZ());let h=p.h,m=p.mi;const ap=h<12?'AM':'PM';h=h%12||12;return bn(h)+':'+bn(String(m).padStart(2,'0'))+' '+ap};
+const hm=d=>{const p=tzParts(d,locTZ());let h=p.h,m=p.mi;const ap=h<12?'AM':'PM';h=h%12||12;const t=bn(h)+':'+bn(String(m).padStart(2,'0'))+' '+ap;return langOf(S.lang||'en')[3]?'\u2066'+t+'\u2069':t};
 /* older saves: Bangladesh city list, or GPS without a time zone */
 (function(){const l=S.loc;if(!l||l.tz)return;if(l.city==='gps'){l.tz=DEV_TZ;l.gps=1;l.en=l.en||'My location'}else{l.cc='BD';l.tz='Asia/Dhaka';l.bn=l.bn||l.name;l.en=l.en||CITY_EN[l.city]||l.name}save()})();
 /* GPS mode: refresh the place quietly whenever the app opens (only if access is already allowed — never a surprise prompt) */
@@ -2766,7 +2829,12 @@ function sjCard(){if($('stReq')){$('stReq').hidden=!SUPPORT_MAIL;$('stBug').hidd
   <button class="sjb" data-st="share">📤 ${L('অ্যাপটি শেয়ার করুন','Share the app')}</button>`}
 function renderSettings(){sjCard();if($('stUname'))$('stUname').textContent=S.uname||'';{const d=curTheme()==='dark';if($('stThL')){$('stThL').setAttribute('aria-pressed',!d);$('stThD').setAttribute('aria-pressed',d);$('stThL').classList.toggle('on',!d);$('stThD').classList.toggle('on',d)}}
 
-  $('stLoc').textContent=flagOf(S.loc.cc)+' '+locName();$('stMeth').textContent=PMETH[methKey()][S.lang==='bn'?'bn':'en']+' · '+L('আসর ','Asr ')+(S.asr==='std'?L('শাফেঈ','Shafi‘i'):L('হানাফি','Hanafi'));geoPerm().then(st=>{const e=$('stLocA');if(e)e.textContent={granted:L('চালু ✓','Allowed ✓'),denied:L('বন্ধ','Blocked'),prompt:L('অনুমতি দিন','Allow')}[st]||L('চাপুন','Tap')});$('stHij').textContent='('+hijStr(new Date())+')';
+  $('stLoc').textContent=flagOf(S.loc.cc)+' '+locName();$('stMeth').textContent=PMETH[methKey()][S.lang==='bn'?'bn':'en']+' · '+L('আসর ','Asr ')+(S.asr==='std'?L('শাফেঈ','Shafi‘i'):L('হানাফি','Hanafi'));{const on=!!(S.loc.gps&&S.locAuto!==false);$('stLocT').setAttribute('aria-pressed',on);geoPerm().then(st=>{const e=$('stLocA');if(e)e.textContent=(on?L('চালু — ভ্রমণে গেলেও শহর ও সময় নিজে বদলাবে','On — city and times follow you when you travel'):L('বন্ধ — বাছাই করা শহরই থাকবে','Off — keeps the city you chose'))+' · '+({granted:L('লোকেশন অনুমতি আছে','location allowed'),denied:L('লোকেশন অনুমতি বন্ধ','location blocked'),prompt:L('অনুমতি চাওয়া হবে','will ask permission')}[st]||'')})}
+  {const m=azMode();document.querySelectorAll('#stAzMode [data-st]').forEach(b=>{const on=b.dataset.st==='azm-'+m;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)});
+   const np='Notification' in window?Notification.permission:'na',pl=$('stNotif');pl.className='pill '+({granted:'ok',denied:'bad',default:'wait'}[np]||'');pl.textContent={granted:L('অনুমতি আছে ✓','Allowed ✓'),denied:L('বন্ধ','Blocked'),default:L('অনুমতি দিন','Allow'),na:L('নেই','N/A')}[np];
+   $('stNotifS').textContent={granted:L('আযান ও মনে করিয়ে দেওয়া পৌঁছাবে','Azan and reminders can reach you'),denied:L('ফোনের সেটিংস থেকে চালু করতে চাপুন','Tap to see how to turn it on'),default:L('আযান পেতে চাপুন ও “Allow” দিন','Tap and choose “Allow” to get the azan'),na:''}[np];
+   $('stAzHint').textContent=m==='off'?L('আযান বন্ধ — শুধু অ্যাপে নামাজের সময় দেখাবে।','Azan is off — prayer times show only inside the app.'):(m==='full'?L('নামাজের সময় হলে আযানের পাতা পুরো স্ক্রিনে খুলবে ও আযান বাজবে।','At prayer time the azan page opens full-screen and the azan plays.'):L('নামাজের সময় হলে ছোট পপ-আপ আসবে ও আযান বাজবে।','At prayer time a small pop-up appears and the azan plays.'))+' '+L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে কাজ করে; অ্যাপ পুরোপুরি বন্ধ থাকলে ফোন আযান বাজাতে দেয় না।','Works while the app is open or recently used; when the app is fully closed the phone does not let it play.')}
+  if($('stLang'))$('stLang').textContent=langLabel();$('stHij').textContent='('+hijStr(new Date())+')';
   document.querySelectorAll('[data-hadj2]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hadj2===(S.hadj||0)));
   $('stRec').textContent=recOf()[2];const ts=trSel();$('stTr').textContent=ts.length?ts.map(k=>TRS[k].n.split(' — ')[0]).join(', '):'শুধু আরবি';$('stTf').textContent=TFS[S.qtf||'ikbn'].n;
   $('stFs').textContent=bn(S.qfs||26);$('stSnd').setAttribute('aria-pressed',!!S.snd);$('stVib').setAttribute('aria-pressed',!!S.vib);$('stGoal').textContent=bn(S.goal);
@@ -2785,6 +2853,10 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='azan')openAzan();
   else if(k==='rmd')openRmd();
   else if(k==='loc')openLocPicker();
+  else if(k.startsWith('azm-'))setAzMode(k.slice(4));
+  else if(k==='notif')notifAsk();
+  else if(k==='lang')openLang();
+  else if(k==='locauto'){if(S.loc.gps&&S.locAuto!==false){S.locAuto=false;save();renderSettings();toast(L('শহর স্থির রাখা হলো: ','City fixed: ')+locName())}else askLoc().then(()=>renderSettings())}
   else if(k==='locacc')askLoc();
   else if(k==='pmeth')openMeth();
   else if(k==='rec'||k==='tr'||k==='tf'){if(!QURAN)try{await loadQuran()}catch(x){}$({rec:'qSelRec',tr:'qSelTr',tf:'qSelTf'}[k]).click()}
@@ -2892,16 +2964,16 @@ let PHRX=null,PHM=null;
 function tr(s){
   if(!BNRX.test(s))return s;
   const lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0],t=s.trim().replace(/\s+/g,' ');
-  let r=I18N.en[t];if(r!=null)return lead+r+trail;
+  let r=I18N.en[t];if(r!=null)return lead+txl(r)+trail;
   const nums=[],k=t.replace(NUMRX,m=>{nums.push(m);return '{'+(nums.length-1)+'}'});
-  if(nums.length&&(r=I18N.en[k])!=null)return lead+r.replace(/\{(\d+)\}/g,(m,i)=>toLat(nums[+i]||''))+trail;
+  if(nums.length&&(r=I18N.en[k])!=null)return lead+(TX&&TX[r]!=null?TX[r]:r).replace(/\{(\d+)\}/g,(m,i)=>toLat(nums[+i]||''))+trail;
   if(!PHRX){PHM=Object.fromEntries(I18N.ph);PHRX=new RegExp('(?<![\\u0980-\\u09FF])('+I18N.ph.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0980-\\u09FF])','g')}
   return lead+toLat(t.replace(PHRX,m=>PHM[m]))+trail;
 }
 const I18N_SKIP='.tr.bn,.tfbody,#pr,#mn,#fz,[data-notr],script,style,textarea';
 const I18N_ATTR=['placeholder','aria-label','title','alt'];
-function trAttrs(el){for(const a of I18N_ATTR){const v=el.getAttribute(a);if(v&&BNRX.test(v)){const t=tr(v);if(t!==v)el.setAttribute(a,t)}}}
-function trText(n){if(n.__t===n.data||!BNRX.test(n.data))return;const v=tr(n.data);if(v!==n.data)n.data=v;n.__t=n.data}
+function trAttrs(el){for(const a of I18N_ATTR){const v=el.getAttribute(a);if(v&&(BNRX.test(v)||(TX&&/[A-Za-z]/.test(v)))){const t=BNRX.test(v)?tr(v):txl(v);if(t!==v)el.setAttribute(a,t)}}}
+function trText(n){if(n.__t===n.data)return;if(!BNRX.test(n.data)){if(TX&&/[A-Za-z]/.test(n.data)){const v=txl(n.data);if(v!==n.data)n.data=v;n.__t=n.data}return}const v=tr(n.data);if(v!==n.data)n.data=v;n.__t=n.data}
 function trTree(root){
   if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest(I18N_SKIP))trText(root);return}
   if(root.nodeType!==1||root.closest(I18N_SKIP))return;
@@ -2910,19 +2982,19 @@ function trTree(root){
   while(w.nextNode()){const x=w.currentNode;if(x.nodeType===3)trText(x);else trAttrs(x)}
 }
 function i18nStart(){
-  document.documentElement.lang=isEN()?'en':'bn';
-  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(isEN()?'en':'bn')));
+  document.documentElement.lang=S.lang||'en';document.documentElement.dir=langOf(S.lang||'en')[3]?'rtl':'ltr';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(S.lang||'en')||(b.dataset.lang==='more'&&!['en','bn'].includes(S.lang||'en'))));
   if(!isEN())return;
   document.title=tr(document.title);trTree(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trTree);else if(m.type==='characterData'){const p=m.target.parentElement;if(p&&!p.closest(I18N_SKIP))trText(m.target)}else if(m.target.nodeType===1&&!m.target.closest(I18N_SKIP))trAttrs(m.target)}})
     .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTR});
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang;if((isEN()?'en':'bn')===l)return;S.lang=l;save();location.reload()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang;if(l==='more'){openLang();return}if((S.lang||'en')===l)return;S.lang=l;save();location.reload()});
 
 /* ================= v25 features: Qaza tracker, Islamic days, daily hadith, share as image, khatam planner, durood ================= */
 const nb=n=>bn(Math.max(0,Math.round(n)));
 const HMEN=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
-const hmName=m=>S.lang==='bn'?HM[m-1]:HMEN[m-1];
+const hmName=m=>L(HM[m-1],HMEN[m-1]);
 const dayNo=d=>Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 const dmy=d=>d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'});
@@ -2930,7 +3002,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if
 
 /* ---------- Qaza namaz tracker (Hanafi: the five fard + Witr) ---------- */
 const QZ=['fajr','dhuhr','asr','maghrib','isha','witr'];
-const qzName=k=>k==='witr'?L('বিতর','Witr'):NZN[k][S.lang==='bn'?0:1];
+const qzName=k=>k==='witr'?L('বিতর','Witr'):L(NZN[k][0],NZN[k][1]);
 const qzLeft=k=>Math.max(0,(S.qaza.t[k]||0)-(S.qaza.d[k]||0));
 function renderQaza(){
   const box=$('qzBody');
@@ -3759,10 +3831,16 @@ const AZ_DUA=['اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَة
   'O Allah, Lord of this perfect call and the prayer about to be established, grant Muhammad ﷺ al-Wasilah and excellence, and raise him to the praised station You have promised him.'];
 const azCfg=()=>Object.assign({on:true,snd:'v1',p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}},S.az||{});
 // real azan recordings: Ahmed Khalaf, own recordings, CC BY 4.0 (github.com/nandxorandor/Athan) — volume levelled, leading silence trimmed
-const AZ_SRC=(snd,p)=>p==='fajr'?'azan/khalaf-fajr.mp3':'azan/khalaf-'+(snd==='v2'?2:1)+'.mp3';
+/* azan voices. Makkah recordings: Masjid al-Haram (Makkah) adhans supplied by the app owner; file tags credit islamweb.net / assabile.com — volume levelled, silence trimmed */
+const AZV=[['v1','আযান ১ · আহমেদ খালাফ','Azan 1 · Ahmed Khalaf','azan/khalaf-1.mp3','২:২৪','2:24'],['v2','আযান ২ · আহমেদ খালাফ','Azan 2 · Ahmed Khalaf','azan/khalaf-2.mp3','২:১২','2:12'],
+  ['m1','মক্কা · আলী আহমদ মুল্লা','Makkah · Ali Ahmed Mulla','azan/makkah-1.mp3','৩:২১','3:21'],['m2','মসজিদুল হারাম, মক্কা ১','Masjid al-Haram, Makkah 1','azan/makkah-2.mp3','৩:২২','3:22'],
+  ['m3','মসজিদুল হারাম, মক্কা ২','Masjid al-Haram, Makkah 2','azan/makkah-3.mp3','৩:৩২','3:32'],['m4','মসজিদুল হারাম, মক্কা ৩','Masjid al-Haram, Makkah 3','azan/makkah-4.mp3','৪:০৬','4:06'],
+  ['m5','মসজিদুল হারাম, মক্কা ৪','Masjid al-Haram, Makkah 4','azan/makkah-5.mp3','৩:৩৮','3:38']];
+const azVoice=k=>AZV.find(v=>v[0]===k);
+const AZ_SRC=(snd,p)=>{const v=azVoice(snd)||AZV[0];return p==='fajr'&&azCfg().fajrAz!==false?'azan/khalaf-fajr.mp3':v[3]};
 if(S.az&&S.az.snd==='chime'&&!S.az.mig){S.az.snd='v1';S.az.mig=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 // keep the chosen recordings in the offline cache
-setTimeout(()=>{const c=azCfg();if(c.on&&(c.snd==='v1'||c.snd==='v2'))[AZ_SRC(c.snd,'dhuhr'),AZ_SRC(c.snd,'fajr')].forEach(u=>fetch(u).catch(()=>{}))},8000);
+setTimeout(()=>{const c=azCfg();if(c.on&&azVoice(c.snd))[AZ_SRC(c.snd,'dhuhr'),AZ_SRC(c.snd,'fajr')].forEach(u=>fetch(u).catch(()=>{}))},8000);
 /* the user's own azan file lives in IndexedDB on this phone (not synced) */
 function azDB(){return new Promise((ok,no)=>{const r=indexedDB.open('noor-azan',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function azFile(set){const db=await azDB();return new Promise((ok,no)=>{const tx=db.transaction('f',set===undefined?'readonly':'readwrite'),st=tx.objectStore('f');const r=set===undefined?st.get('azan'):set===null?st.delete('azan'):st.put(set,'azan');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -3773,11 +3851,11 @@ function azChime(){try{azAC=azAC||new (window.AudioContext||window.webkitAudioCo
   [[523.25,0],[659.25,.35],[783.99,.7],[1046.5,1.05]].forEach(([f,d])=>{[1,2.01].forEach((m,j)=>{const o=azAC.createOscillator(),g=azAC.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(j?.025:.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.0005,t+d+2.4);o.connect(g).connect(azAC.destination);o.start(t+d);o.stop(t+d+2.5)})});
   return azAC.state==='running'}catch(e){return false}}
 async function azPlay(p){const c=azCfg();azStopSound();
-  if(c.snd==='v1'||c.snd==='v2'){try{azAudio=new Audio(AZ_SRC(c.snd,p));azAudio.preload='auto';await azAudio.play();return true}catch(e){if(e&&e.name==='NotAllowedError')return false}}
+  if(azVoice(c.snd)){try{azAudio=new Audio(AZ_SRC(c.snd,p));azAudio.preload='auto';await azAudio.play();return true}catch(e){if(e&&e.name==='NotAllowedError')return false}}
   if(c.snd==='file'){try{const b=await azFile();if(b){azAudio=new Audio(URL.createObjectURL(b));await azAudio.play();return true}}catch(e){if(e&&e.name==='NotAllowedError')return false}}
   const ok=azChime();if(ok){let n=0;azChimeT=setInterval(()=>{if(++n>=2){clearInterval(azChimeT);azChimeT=0}azChime()},4200)}return ok}
 function azStopSound(){if(azAudio){azAudio.pause();if(azAudio.src.startsWith('blob:'))try{URL.revokeObjectURL(azAudio.src)}catch(e){}azAudio=null}clearInterval(azChimeT);azChimeT=0}
-async function azShow(p,at,test){if(typeof rmClose==='function')rmClose();$('azOv').dataset.p=p;$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
+async function azShow(p,at,test,full){if(typeof rmClose==='function')rmClose();if(!full&&azCfg().fs===false){azPopShow(p,at,test);azNotify(p,at);return}$('azOv').dataset.p=p;$('azStop').textContent=L('নামাজে যাই','Pray now');$('azTap').textContent='🔊 '+L('আযান শুনতে চাপুন','Tap to hear the azan');$('azQ').textContent='📖 '+L('কুরআন','Quran');$('azK').textContent='🧭 '+L('কিবলা','Qibla');
   {const c=azCfg();let bg=c.bg&&SCENES[c.bg]?c.bg:SCN_KEYS[Math.random()*SCN_KEYS.length|0];if(p==='dhuhr'&&isFri()&&(!c.bg||c.bg==='rotate'))bg='jumua';else if(!c.bg||c.bg==='rotate'){const pref={fajr:['dawn','night'],dhuhr:['day'],asr:['day','dawn'],maghrib:['sunset'],isha:['night','lantern']}[p];if(Math.random()<.6)bg=pref[Math.random()*pref.length|0]}
    $('azScene').innerHTML=sceneSVG(bg,'az',1);$('azOv').style.background=GROUND[bg];$('azOv').classList.toggle('dk',!!SCENES[bg].dark);}
   $('azTtl').textContent=L('আযান','Azan')+(test?' · '+L('পরীক্ষা','test'):'');{const t=hm(at).split(' ');$('azTime').innerHTML=esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':'');}$('azSub').textContent=L('নামাজের সময় হয়েছে','It’s time to pray');
@@ -3790,8 +3868,9 @@ async function azShow(p,at,test){if(typeof rmClose==='function')rmClose();$('azO
   const played=await azPlay(p);$('azTap').hidden=played;
   if(played&&azAudio){const fit=()=>{if(azAudio&&isFinite(azAudio.duration)&&azAudio.duration>20){gap=azAudio.duration*1000/(lines.length+.3);clearInterval(azLineT);azLineT=setInterval(step,gap)}};if(azAudio.readyState>=1)fit();else azAudio.addEventListener('loadedmetadata',fit,{once:true})}
   azFull();buzz([400,200,400,200,400]);
-  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{const r=await navigator.serviceWorker.ready;r.showNotification(L('আযানের সময়','Time for azan')+' — '+nzName(p),{body:hm(at)+' · '+L('খুলে আযান শুনতে চাপুন','Tap to open the azan'),icon:'icon-192.png',badge:'icon-192.png',tag:'azan',renotify:true,requireInteraction:true,vibrate:[400,200,400,200,400],data:{az:p}})}catch(e){}}
+  azNotify(p,at);
 }
+async function azNotify(p,at){if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{const r=await navigator.serviceWorker.ready;r.showNotification(L('আযানের সময়','Time for azan')+' — '+nzName(p),{body:hm(at)+' · '+L('খুলে আযান শুনতে চাপুন','Tap to open the azan'),icon:'icon-192.png',badge:'icon-192.png',tag:'azan',renotify:true,requireInteraction:true,vibrate:[400,200,400,200,400],data:{az:p}})}catch(e){}}}
 function azClose(){azStopSound();clearInterval(azLineT);$('azOv').hidden=true;document.documentElement.classList.remove('azon');azUnfull()}
 /* Full-screen azan: the page can only enter full screen right after a tap, so it tries at once and again on the first tap on the azan page. The screen is kept awake while the azan page is open. */
 let azWake=null;
@@ -3810,50 +3889,66 @@ setInterval(azCheck,15000);setTimeout(azCheck,2500);document.addEventListener('v
 $('azStop').onclick=azClose;$('azX').onclick=azClose;$('azMute').onclick=()=>{azStopSound();$('azTap').hidden=true};$('azQ').onclick=()=>{azClose();show('quran')};$('azK').onclick=()=>{azClose();show('qibla')};
 $('azTap').onclick=async()=>{const ok=await azPlay($('azOv').dataset.p);$('azTap').hidden=ok};
 /* Settings › Azan */
-function azLabel(){const c=azCfg();return !c.on?L('বন্ধ','Off'):L('চালু · ','On · ')+({v1:L('আযান ১','Azan 1'),v2:L('আযান ২','Azan 2'),file:L('নিজের ফাইল','my own file'),chime:L('ঘণ্টাধ্বনি','chime')}[c.snd]||'')}
+function azLabel(){const c=azCfg(),v=azVoice(c.snd);return v?L(v[1],v[2]):({file:L('নিজের ফাইল','My own file'),chime:L('ঘণ্টাধ্বনি','Chime')}[c.snd]||'')}
+const azMode=()=>{const c=azCfg();return !c.on?'off':c.fs===false?'pop':'full'};
+function setAzMode(m){S.az=Object.assign(azCfg(),{on:m!=='off',fs:m!=='pop'});save();renderSettings();if(m!=='off'&&'Notification' in window&&Notification.permission==='default')notifAsk()}
+let azPrev=null;function azPreview(k,btn){try{if(azPrev){azPrev.pause();const was=azPrev.__k;azPrev=null;document.querySelectorAll('[data-azpv]').forEach(x=>x.textContent='▶');if(was===k)return}
+  const v=azVoice(k);if(!v)return;azPrev=new Audio(v[3]);azPrev.__k=k;azPrev.play().catch(()=>{});btn.textContent='■';azPrev.onended=()=>{btn.textContent='▶';azPrev=null};setTimeout(()=>{if(azPrev&&azPrev.__k===k){azPrev.pause();azPrev=null;btn.textContent='▶'}},20000)}catch(e){}}
 function openAzan(){const c=azCfg();
-  openSheet(L('আযান','Azan'),`<div class="azset" data-notr>
-    <p class="sub" style="margin:0 0 10px">${L('নামাজের সময় শুরু হলে পুরো স্ক্রিনে আযান দেখাবে ও শব্দ বাজবে — অ্যাপ খোলা থাকলে। ফোন লক বা অ্যাপ বন্ধ থাকলে বাজবে না; সেটি অ্যান্ড্রয়েড অ্যাপ সংস্করণে আসবে।','When a prayer time begins, the azan shows full-screen with sound — while the app is open. It can’t ring when the phone is locked or the app is closed; that comes with the Android app version.')}</p>
-    <div class="str nb"><span>🕌 ${L('আযান চালু','Azan on')}</span><button class="tgl" id="azOn" aria-pressed="${c.on}"></button></div>
+  openSheet(L('আযানের কণ্ঠ ও ওয়াক্ত','Azan voice & prayers'),`<div class="azset" data-notr>
+    <h3 class="azh">${L('কোন ওয়াক্তে আযান','Which prayers')}</h3>
     <div class="azp">${FARD.map(p=>`<button data-azp="${p}" aria-pressed="${!!c.p[p]}">${nzName(p)}</button>`).join('')}</div>
-    <h3 class="azh">${L('শব্দ','Sound')}</h3>
-    <div class="azs4"><button data-azs="v1" aria-pressed="${c.snd==='v1'}">🎙 ${L('আযান ১','Azan 1')}<small>${L('২:২৪ মিনিট','2:24 min')}</small></button><button data-azs="v2" aria-pressed="${c.snd==='v2'}">🎙 ${L('আযান ২','Azan 2')}<small>${L('২:১২ মিনিট','2:12 min')}</small></button><button data-azs="file" aria-pressed="${c.snd==='file'}">🎵 ${L('নিজের ফাইল','My own file')}<small>${L('ফোন থেকে','from phone')}</small></button><button data-azs="chime" aria-pressed="${c.snd==='chime'}">🔔 ${L('ঘণ্টাধ্বনি','Chime')}<small>${L('ছোট শব্দ','short sound')}</small></button></div>
-    <p class="sub azcr">${L('ফজরে স্বয়ংক্রিয়ভাবে ফজরের আযান বাজবে (“আসসালাতু খাইরুম মিনান নাউম” সহ)। আযানের রেকর্ডিং: আহমেদ খালাফ, CC BY 4.0 লাইসেন্স; শব্দের মাত্রা সমান ও শুরুর নীরবতা ছাঁটা হয়েছে।','At Fajr the Fajr azan plays automatically (with “as-salatu khayrun minan-nawm”). Azan recordings: Ahmed Khalaf, licensed CC BY 4.0; volume levelled and leading silence trimmed.')} <a href="https://github.com/nandxorandor/Athan" target="_blank" rel="noopener">${L('উৎস','Source')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
-    <div class="azfile" id="azFileRow"><span id="azFn">${c.fn?esc(c.fn):L('কোনো ফাইল বাছাই করা হয়নি','No file chosen')}</span><label class="ib">📂 ${L('ফোন থেকে বাছুন','Choose from phone')}<input type="file" accept="audio/*" id="azPick" hidden></label></div>
-    <p class="sub" style="font-size:12.5px">${L('আপনার ফোনে থাকা যেকোনো আযানের অডিও (mp3/m4a) বাছতে পারেন। ফাইলটি শুধু এই ফোনেই থাকে।','Pick any azan audio (mp3/m4a) on your phone. The file stays only on this phone.')}</p>
+    <h3 class="azh">${L('আযানের কণ্ঠ','Azan voice')}</h3>
+    <div class="azvl">${AZV.map(v=>`<div class="azv${c.snd===v[0]?' on':''}"><button class="azvp" data-azpv="${v[0]}" aria-label="${L('শুনুন','Listen')}">▶</button><button class="azvn" data-azs="${v[0]}" aria-pressed="${c.snd===v[0]}"><b>${L(v[1],v[2])}</b><small>${L(v[4]+' মিনিট',v[5]+' min')}</small></button></div>`).join('')}
+      <div class="azv${c.snd==='file'?' on':''}"><span class="azvp">🎵</span><button class="azvn" data-azs="file" aria-pressed="${c.snd==='file'}"><b>${L('নিজের ফাইল','My own file')}</b><small>${c.fn?esc(c.fn):L('ফোন থেকে বাছুন','Choose from your phone')}</small></button></div>
+      <div class="azv${c.snd==='chime'?' on':''}"><span class="azvp">🔔</span><button class="azvn" data-azs="chime" aria-pressed="${c.snd==='chime'}"><b>${L('ঘণ্টাধ্বনি','Chime')}</b><small>${L('ছোট শব্দ','Short sound')}</small></button></div></div>
+    <div class="azfile" id="azFileRow" hidden><span id="azFn">${c.fn?esc(c.fn):L('কোনো ফাইল বাছাই করা হয়নি','No file chosen')}</span><label class="ib">📂 ${L('ফোন থেকে বাছুন','Choose from phone')}<input type="file" accept="audio/*" id="azPick" hidden></label></div>
+    <div class="str nb"><span>🌅 ${L('ফজরে ফজরের আযান','Fajr azan at Fajr')}<small>${L('“আসসালাতু খাইরুম মিনান নাউম” সহ — আহমেদ খালাফ','With “as-salatu khayrun minan-nawm” — Ahmed Khalaf')}</small></span><button class="tgl" id="azFj" aria-pressed="${c.fajrAz!==false}"></button></div>
+    <p class="sub azcr">${L('আহমেদ খালাফের রেকর্ডিং: CC BY 4.0 লাইসেন্স।','Ahmed Khalaf recordings: CC BY 4.0 licence.')} <a href="https://github.com/nandxorandor/Athan" target="_blank" rel="noopener">github.com/nandxorandor/Athan</a> · ${L('মক্কার রেকর্ডিং: মসজিদুল হারামের আযান (ফাইলে islamweb.net ও assabile.com উল্লেখ আছে)।','Makkah recordings: Masjid al-Haram adhans (files credit islamweb.net and assabile.com).')} ${L('সব রেকর্ডিংয়ের শব্দের মাত্রা সমান ও শুরু-শেষের নীরবতা ছাঁটা হয়েছে।','All recordings are volume-levelled with silence trimmed.')}</p>
     <h3 class="azh">${L('আযান পাতার ছবি','Azan page background')}</h3>
     <div class="azbgs"><button data-azbg="rotate" aria-pressed="${!c.bg||c.bg==='rotate'}"><span class="rot">🔄</span><small>${L('প্রতিবার নতুন','New each time')}</small></button>${SCN_KEYS.map(k=>`<button data-azbg="${k}" aria-pressed="${c.bg===k}">${sceneSVG(k,'t'+k)}<small>${L(SCENES[k].bn,SCENES[k].en)}</small></button>`).join('')}</div>
     <button class="onbb" id="azTest">▶ ${L('এখনই পরীক্ষা করুন','Test it now')}</button>
-    <h3 class="azh">${L('অনুমতি','Permissions')}</h3>
-    <div class="str nb"><span>📺 ${L('পুরো স্ক্রিনে আযান','Full-screen azan')}</span><button class="tgl" id="azFs" aria-pressed="${c.fs!==false}"></button></div>
-    <div class="str nb"><span>🔔 ${L('নোটিফিকেশন','Notifications')}</span><em id="azNst">${notifLabel()}</em></div>
-    ${'Notification' in window&&Notification.permission==='default'?`<button class="ib" id="azNotif" style="margin-top:8px">🔔 ${L('নোটিফিকেশনের অনুমতি দিন','Allow notifications')}</button>`:''}
-    ${'Notification' in window&&Notification.permission==='denied'?`<p class="sub" style="font-size:12.5px">${L('নোটিফিকেশন বন্ধ করা আছে। চালু করতে: ফোনের Settings › Apps › Ibadah 360 › Notifications।','Notifications are blocked. To turn them on: phone Settings › Apps › Ibadah 360 › Notifications.')}</p>`:''}
-    <p class="sub" style="font-size:12.5px">${L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে আযানের সময় নোটিফিকেশন আসবে; চাপলে পুরো স্ক্রিনে আযান খুলবে। অ্যাপ পুরোপুরি বন্ধ (সোয়াইপ করে সরানো) থাকলে ফোন অ্যাপটিকে চালাতে দেয় না, তাই তখন আযান বাজবে না।','While the app is open or recently used, a notification comes at azan time; tapping it opens the azan full-screen. When the app is fully closed (swiped away), the phone does not let it run, so the azan cannot ring then.')}</p>
   </div>`);
-  $('azFs').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({fs:v})};
   const put=f=>{S.az=Object.assign(azCfg(),f);save();renderSettings()};
-  $('azOn').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({on:v})};
+  $('azFj').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);put({fajrAz:v})};
   document.querySelectorAll('[data-azp]').forEach(b=>b.onclick=()=>{const c2=azCfg(),v=!c2.p[b.dataset.azp];c2.p[b.dataset.azp]=v?1:0;b.setAttribute('aria-pressed',v);put({p:c2.p})});
-  document.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{if(b.dataset.azs==='file'&&!azCfg().fn){$('azPick').click();return}document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({snd:b.dataset.azs})});
+  document.querySelectorAll('[data-azpv]').forEach(b=>b.onclick=()=>azPreview(b.dataset.azpv,b));
+  document.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{if(b.dataset.azs==='file'&&!azCfg().fn){$('azPick').click();return}document.querySelectorAll('.azv').forEach(x=>x.classList.toggle('on',x.contains(b)));document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({snd:b.dataset.azs})});
   $('azPick').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>25e6){toast(L('ফাইলটি খুব বড় (২৫ MB-এর কম দিন)','File too large (keep it under 25 MB)'));return}
-    try{await azFile(f);put({snd:'file',fn:f.name});$('azFn').textContent=f.name;document.querySelectorAll('[data-azs]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.azs==='file'));toast(L('আযানের ফাইল সংরক্ষিত হয়েছে','Azan file saved'))}catch(x){toast(L('ফাইল সংরক্ষণ করা যায়নি','Could not save the file'))}};
+    try{await azFile(f);put({snd:'file',fn:f.name});openAzan();toast(L('আযানের ফাইল সংরক্ষিত হয়েছে','Azan file saved'))}catch(x){toast(L('ফাইল সংরক্ষণ করা যায়নি','Could not save the file'))}};
   document.querySelectorAll('[data-azbg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-azbg]').forEach(x=>x.setAttribute('aria-pressed',x===b));put({bg:b.dataset.azbg})});
-  $('azTest').onclick=()=>{closeSheet();const n=new Date(),C=curPeriod(n),p=FARD.includes(C.k)?C.k:'dhuhr';azShow(p,n,true)};
-  if($('azNotif'))$('azNotif').onclick=async()=>{try{const r=await Notification.requestPermission();$('azNotif').remove();$('azNst').textContent=notifLabel();if(r==='granted')toast(L('নোটিফিকেশন চালু হয়েছে','Notifications on'))}catch(e){}};
+  $('azTest').onclick=()=>{if(azPrev){azPrev.pause();azPrev=null}closeSheet();const n=new Date(),C=curPeriod(n),p=FARD.includes(C.k)?C.k:'dhuhr';azShow(p,n,true)};
 }
+/* notification permission: ask through the phone's own prompt, or explain how to unblock it */
+async function notifAsk(){if(!('Notification' in window)){toast(L('এই ফোনে নোটিফিকেশন নেই','Notifications are not available on this phone'));return 'na'}
+  if(Notification.permission==='denied'){notifHelp();return 'denied'}
+  try{const r=await Notification.requestPermission();renderSettings();if(r==='granted'){S.permFU=null;save();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications are on'))}else if(r==='denied')notifHelp();return r}catch(e){return 'err'}}
+function notifHelp(){openSheet(L('নোটিফিকেশন বন্ধ আছে','Notifications are turned off'),`<div class="nzlist" data-notr><div><b>${L('ফোনের সেটিংস থেকে চালু করুন','Turn them on in your phone settings')}</b><span>${L('১. ফোনের Settings খুলুন<br>২. Apps → Ibadah 360 → Notifications<br>৩. “Allow notifications” চালু করুন<br>৪. অ্যাপে ফিরে আসুন — সেটিংসে “অনুমতি আছে” দেখাবে','1. Open your phone’s Settings<br>2. Apps → Ibadah 360 → Notifications<br>3. Turn on “Allow notifications”<br>4. Come back to the app — Settings will show “Allowed”')}</span></div></div><button class="onbb" id="nhOk">${L('ঠিক আছে','OK')}</button>`);$('nhOk').onclick=closeSheet}
 function notifLabel(){if(!('Notification' in window))return L('এই ফোনে নেই','Not available');return {granted:L('অনুমতি আছে','Allowed'),denied:L('বন্ধ','Blocked')}[Notification.permission]||L('অনুমতি চাওয়া হয়নি','Not asked yet')}
-/* One-time permission request: explains why, then lets the phone ask. Shown once, a few seconds after opening, only if not yet decided. */
-function openPerm(){S.permAsked=1;save();
-  openSheet(L('আযান ও নোটিফিকেশন','Azan & notifications'),`<div data-notr>
-    <p style="font-size:44px;text-align:center;margin:4px 0">🕌🔔</p>
-    <p>${L('নামাজের সময় শুরু হলে Ibadah 360 পুরো স্ক্রিনে আযান দেখাতে ও বাজাতে পারে, আর নামাজের আগে মনে করিয়ে দিতে পারে। অ্যাপ পেছনে থাকলেও এগুলো পেতে নোটিফিকেশনের অনুমতি দরকার।','When a prayer time begins, Ibadah 360 can show and play the azan full-screen, and remind you before each prayer. To get these while the app is in the background, Ibadah 360 needs your permission to send notifications.')}</p>
-    <p class="sub" style="font-size:12.5px">${L('পরে সেটিংস › আযান ও নোটিফিকেশন থেকে বদলাতে পারবেন।','You can change this later in Settings › Azan & notifications.')}</p>
-    <button class="onbb" id="pmOk">🔔 ${L('অনুমতি দিন','Allow')}</button>
+/* Azan alert set-up: the person chooses full screen / pop-up / off, then the phone asks for notification permission.
+   If they say "not now" or the phone permission is still missing, we follow up later (after 2 days, at most 3 times). */
+function openPerm(followUp){const fu=S.permFU||{n:0};S.permAsked=1;S.permFU={n:(fu.n||0)+1,next:Date.now()+2*864e5};save();
+  const m=azMode()==='off'?'full':azMode();
+  openSheet(L('আযানের সতর্কবার্তা','Azan alerts'),`<div data-notr class="azpm">
+    ${followUp?`<p class="azfu">🔔 ${L('মনে করিয়ে দিচ্ছি: আযান পেতে আপনার অনুমতি এখনও দেওয়া হয়নি।','A reminder: azan alerts still need your permission.')}</p>`:''}
+    <p>${L('নামাজের সময় হলে Ibadah 360 কীভাবে আপনাকে জানাবে?','When a prayer time begins, how should Ibadah 360 tell you?')}</p>
+    <button class="azch" data-pmm="full" aria-pressed="${m==='full'}"><span class="i">📺</span><span><b>${L('পুরো স্ক্রিনে আযান','Full-screen azan')}</b><small>${L('আযানের পাতা পুরো স্ক্রিন জুড়ে খুলবে, আযান বাজবে ও বাক্যগুলো দেখাবে','The azan page opens over the whole screen, plays the azan and shows its words')}</small></span></button>
+    <button class="azch" data-pmm="pop" aria-pressed="${m==='pop'}"><span class="i">🔔</span><span><b>${L('পপ-আপ নোটিফিকেশন ও আযান','Pop-up notification + azan')}</b><small>${L('ছোট একটি পপ-আপ আসবে ও আযান বাজবে; চাইলে আযানের পাতা খুলতে পারবেন','A small pop-up appears and the azan plays; you can open the azan page if you want')}</small></span></button>
+    <button class="azch" data-pmm="off" aria-pressed="false"><span class="i">🔕</span><span><b>${L('আযান চাই না','No azan')}</b><small>${L('শুধু অ্যাপে নামাজের সময় দেখাবে','Only show prayer times in the app')}</small></span></button>
+    <p class="sub" style="font-size:12.5px;margin-top:10px">${L('অ্যাপ পেছনে থাকলেও আযান পেতে ফোন আপনার কাছে নোটিফিকেশনের অনুমতি চাইবে — “Allow” চাপুন। পরে সেটিংসের একদম উপরে “আযান ও নোটিফিকেশন” থেকে বদলাতে পারবেন।','To get the azan while the app is in the background, your phone will ask for notification permission — tap “Allow”. You can change this later at the very top of Settings, under “Azan & notifications”.')}</p>
+    <button class="onbb" id="pmOk">${L('চালিয়ে যান','Continue')}</button>
     <button class="ib" id="pmNo" style="margin-top:8px;width:100%">${L('এখন না','Not now')}</button></div>`);
-  $('pmOk').onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){S.az=Object.assign(azCfg(),{on:true});save();renderSettings();toast(L('আযান ও নোটিফিকেশন চালু হয়েছে','Azan & notifications on'))}}catch(e){}closeSheet()};
+  let pick=m;document.querySelectorAll('[data-pmm]').forEach(b=>b.onclick=()=>{pick=b.dataset.pmm;document.querySelectorAll('[data-pmm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('pmOk').onclick=async()=>{S.az=Object.assign(azCfg(),{on:pick!=='off',fs:pick!=='pop'});save();closeSheet();renderSettings();
+    if(pick==='off'){S.permFU={n:9};save();toast(L('আযান বন্ধ রাখা হলো','Azan alerts are off'));return}
+    const r=await notifAsk();if(r==='granted')toast(pick==='full'?L('পুরো স্ক্রিনে আযান চালু','Full-screen azan is on'):L('পপ-আপ ও আযান চালু','Pop-up + azan is on'))};
   $('pmNo').onclick=closeSheet}
-setTimeout(()=>{if(S.consent&&S.consent.v===1&&!S.permAsked&&'Notification' in window&&Notification.permission==='default'&&$('qSheet').hidden&&$('azOv').hidden)openPerm()},6000);
+function permDue(){return S.consent&&S.consent.v===1&&'Notification' in window&&Notification.permission==='default'&&azMode()!=='off'&&$('qSheet').hidden&&$('azOv').hidden&&(!S.permAsked||(S.permFU&&S.permFU.n<3&&Date.now()>(S.permFU.next||0)))}
+setTimeout(()=>{if(permDue())openPerm(!!S.permAsked)},6000);
+/* pop-up mode: a small card while the azan plays */
+function azPopShow(p,at,test){const el=$('azPop');el.innerHTML=`<div class="azpi">🕌</div><div class="azpt"><b>${esc(nzName(p))} · ${esc(hm(at))}</b><small>${L('নামাজের সময় হয়েছে','It’s time to pray')}${test?' · '+L('পরীক্ষা','test'):''}</small></div><button id="azPopO">${L('খুলুন','Open')}</button><button id="azPopX" aria-label="${L('বন্ধ','Close')}">✕</button>`;el.hidden=false;
+  $('azPopX').onclick=()=>{azStopSound();el.hidden=true};$('azPopO').onclick=()=>{el.hidden=true;azStopSound();azShow(p,at,test,true)};
+  buzz([300,150,300]);azPlay(p).then(()=>{if(azAudio)azAudio.addEventListener('ended',()=>{el.hidden=true},{once:true})})}
 
 /* ---------- account (Firebase): optional sign-in to keep tracker, bookmarks and settings safe across phones ---------- */
 const FBV='10.14.1',FB_CFG={apiKey:"AIzaSyAS4PVuSNlFeH5GRdUo5KrP8Q1KfgfdyQc",authDomain:"noor-7707a.firebaseapp.com",projectId:"noor-7707a",storageBucket:"noor-7707a.firebasestorage.app",messagingSenderId:"735250472929",appId:"1:735250472929:web:8c398cfdbbc2e2eccfbca0"};
@@ -3989,6 +4084,7 @@ if(S.acct&&S.acct.uid)setTimeout(()=>fb().catch(()=>{}),1200);
 window.__sync=syncSoon;
 $('tbNote').textContent=L('সাইন ইন না করলে ডেটা শুধু এই ফোনেই থাকে। · সংস্করণ ','Without sign-in, data stays only on this phone. · version ')+bn(APPVER);
 Object.assign(I18N.en,{"🌍 শহর বদলান": "🌍 Change city", "🌍 দেশ ও শহর বেছে নিন": "🌍 Choose country & city", "📍 অবস্থান (দেশ ও শহর)": "📍 Location (country & city)", "🛰 লোকেশন অ্যাক্সেস": "🛰 Location access", "আপনার দিক": "Your heading", "কাবা পর্যন্ত": "To the Kaaba", "কিবলা": "Qibla", "সঠিক দিক পেতে": "For an accurate direction", "🧭 কম্পাস চালু করুন": "🧭 Turn on the compass", "ফোন সমতলে বা সোজা — দুইভাবেই ধরতে পারেন; কম্পাস নিজে থেকে চালু হয়।": "Hold the phone flat or upright — both work; the compass starts by itself.", "সোনালি কাবা চিহ্নটি উপরের তীরের নিচে না আসা পর্যন্ত ঘুরুন — মিলে গেলে ফোন হালকা কাঁপবে ও সবুজ হবে।": "Turn until the gold Kaaba sits under the arrow at the top — the phone gives a light buzz and turns green.", "লোহা, চুম্বক, স্পিকার, ল্যাপটপ ও ফোন কভারের চুম্বক থেকে দূরে রাখুন।": "Keep away from iron, magnets, speakers, laptops and magnetic phone covers.", "দিক ভুল মনে হলে ফোনটি বাতাসে ইংরেজি {0}-এর মতো কয়েকবার ঘুরিয়ে কম্পাস ক্যালিব্রেট করুন।": "If the direction seems wrong, move the phone in a figure-{0} a few times to calibrate the compass.", "কিবলা কম্পাস": "Qibla compass"});
+Object.assign(I18N.en,{"আযান ও নোটিফিকেশন": "Azan & notifications", "🕌 আযান কীভাবে আসবে": "🕌 How the azan comes", "📺 পুরো স্ক্রিন": "📺 Full screen", "🔔 পপ-আপ": "🔔 Pop-up", "🔕 বন্ধ": "🔕 Off", "🔔 নোটিফিকেশনের অনুমতি": "🔔 Notification permission", "🎙 আযানের কণ্ঠ ও ওয়াক্ত": "🎙 Azan voice & prayers", "অবস্থান ও নামাজের সময়": "Location & prayer times", "🛰 নিজের অবস্থান স্বয়ংক্রিয়ভাবে": "🛰 Use my location automatically", "ভাষা": "Language"});
 Object.assign(I18N.en,{'ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','হাদিস':'Hadith','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','🙂 আপনার নাম':'🙂 Your name','হজ, উমরা ও ঈদ':'Hajj, Umrah & Eid','হালাল খাবার (ই-কোড)':'Halal food (E-codes)','কুরআন ও সুন্নাহ — বিষয়ভিত্তিক':'Quran & Sunnah — by topic','ওযু ও নামাজ শিক্ষা':'Wudu & Salah guide','থামার নিয়ম (ওয়াকফ)':'Stopping rules (waqf)','দ্বীন':'Deen','সংরক্ষিত':'Saved items','সব ফিচার (দ্বীন)':'All features (Deen)','ওযু শিক্ষা':'Wudu guide','থামার নিয়ম':'Stopping rules','সহায়তা':'Help','⭐ অ্যাপটিকে রেটিং দিন':'⭐ Rate the app','💡 নতুন ফিচারের অনুরোধ':'💡 Request a feature','🐞 সমস্যা জানান':'🐞 Report a problem','🔒 গোপনীয়তা নীতি':'🔒 Privacy policy','সংরক্ষিত হয়েছে':'Saved','সংরক্ষণ বাদ':'Removed','সংরক্ষণ':'Save','{0} দোয়া':'{0} duas','{0} দোয়া · আজ পড়া হয়েছে {1}':'{0} duas · read today {1}','দেখতে':'Appearance','🌓 থিম':'🌓 Theme','☀️ সাধারণ':'☀️ Normal','🌙 ডার্ক':'🌙 Dark','⏰ মনে করিয়ে দেওয়া':'⏰ Reminders','মনে করিয়ে দেওয়া':'Reminders','সূরা হাশর (শেষ ৩ আয়াত)':'Al-Hashr (last 3 ayahs)','নামাজ শিক্ষা':'Learn to pray','জুমা':'Jumu’ah','জুমা মোবারক':'Jumu’ah Mubarak','আযান':'Azan','🕌 আযান ও নোটিফিকেশন':'🕌 Azan & notifications','কাযা নামাজ':'Qaza prayers','দরুদ শরীফ':'Durood Sharif','ইসলামিক দিবস':'Islamic days','খতম পরিকল্পনা':'Khatam planner','ছবি হিসেবে শেয়ার':'Share as image','অ্যাকাউন্ট':'Account','👤 অ্যাকাউন্ট ও সিঙ্ক':'👤 Account & sync'});
 drawRing();render();applyTstyle();show(S.view||'home');onbShow();i18nStart();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{
