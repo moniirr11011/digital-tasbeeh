@@ -41,7 +41,9 @@ const HADITH = JSON.parse(fs.readFileSync('hadith.json', 'utf8'));
 // same pick as the app's home card: day number of the local midnight
 function localParts(ms, tz) { const o = {}; for (const p of new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms))) o[p.type] = +p.value; return o; }
 function offsetMin(ms, tz) { const p = localParts(ms, tz); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - Math.floor(ms / 60000) * 60000) / 60000); }
-function hadithFor(ms, tz) { const p = localParts(ms, tz), off = offsetMin(ms, tz); const mid = Date.UTC(p.year, p.month - 1, p.day) - off * 60000; return HADITH[Math.floor(mid / 864e5) % HADITH.length]; }
+function hadithFor(ms, tz) { const p = localParts(ms, tz), off = offsetMin(ms, tz); const mid = Date.UTC(p.year, p.month - 1, p.day) - off * 60000; return HADITH[hdPick(Math.floor(mid / 864e5), HADITH.length)]; }
+// same rule as the app (index.html hdPick)
+function hdPick(n, len) { const g = (a, b) => b ? g(b, a % b) : a; let k = 113; while (g(k, len) !== 1) k++; return ((n * k) % len + len) % len; }
 function at9(dayMs, tz) { const p = localParts(dayMs, tz), off = offsetMin(dayMs, tz); return Date.UTC(p.year, p.month - 1, p.day, 9, 0) - off * 60000; }
 
 const jobs = [];

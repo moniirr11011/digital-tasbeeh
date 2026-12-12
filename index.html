@@ -2077,7 +2077,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=53;
+const APPVER=54;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2808,6 +2808,8 @@ function renderHome(){
 const todayShort=()=>new Date().toLocaleDateString(S.lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short'});
 /* refresh the daily cards when the date changes while the app stays open */
 let hmDay=null;setInterval(()=>{const n=dayNo(new Date());if(hmDay===null){hmDay=n;return}if(n!==hmDay){hmDay=n;if(!document.hidden&&S.view==='home')renderHome()}},30000);
+/* hadith of the day: step through the list with a large stride so neighbouring days get unrelated hadith; every hadith once before any repeats */
+function hdPick(n,len){const g=(a,b)=>b?g(b,a%b):a;let k=113;while(g(k,len)!==1)k++;return ((n*k)%len+len)%len}
 async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
     let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
@@ -3236,7 +3238,7 @@ function homeIday(){const el=$('hmIday');if(!el)return;const it=idaysFrom(new Da
 /* ---------- daily hadith ---------- */
 let HADITH=null;
 async function dailyHadith(){const box=$('hmHadith');if(!box)return;
-  try{HADITH=HADITH||await getJSON('hadith.json');const h=HADITH[dayNo(new Date())%HADITH.length];
+  try{HADITH=HADITH||await getJSON('hadith.json');const h=HADITH[hdPick(dayNo(new Date()),HADITH.length)];
     const ref=h.c==='bukhari'?L('সহিহ বুখারি ','Sahih al-Bukhari ')+bn(h.n):L('সহিহ মুসলিম ','Sahih Muslim ')+bn(h.n),txt=L(h.b,h.e.replace(/\s*:\s*/,': '));
     box.hidden=false;box.classList.add('hhad2');themeCards();box.innerHTML=`<span class="aqst" aria-hidden="true">${[[10,12],[86,18],[70,80],[18,84]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.6}s"></i>`).join('')}</span><h2>📜 ${L('আজকের হাদিস','Hadith of the day')} <small class="hdday">· ${todayShort()}</small></h2><p class="hdt">${esc(txt)}</p><div class="hdf"><span class="ref">${esc(ref)}</span><button class="chip sm" id="hdShare">🖼 ${L('ছবি হিসেবে শেয়ার','Share as image')}</button></div><small class="sub hdsrc">${L('পাঠ: hadith-api (fawazahmed0) ডেটাসেট; বাংলা অনুবাদকের নাম সেখানে উল্লেখ নেই','Text: hadith-api (fawazahmed0) dataset; English by Muhsin Khan (Bukhari) / Abdul Hamid Siddiqui (Muslim)')}</small>`;
     $('hdShare').onclick=()=>shareImg({title:L('আজকের হাদিস','Hadith of the day'),txt,ref});
