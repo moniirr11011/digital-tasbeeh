@@ -1071,6 +1071,27 @@ html body #hmGrid button:active span{transform:rotateX(18deg) scale(.92);box-sha
 @keyframes hShine{0%,70%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){html body #hmGrid button span,html body #hmGrid button span::after{animation:none!important}}
 .hdday{font-size:.7em;font-weight:500;opacity:.75}
+/* premium "All features" (Deen) list */
+#deBody .degrp{margin:0 0 22px}
+#deBody .deh2{display:flex;align-items:center;gap:10px;margin:6px 4px 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#deBody .deh2 i{width:4px;height:16px;border-radius:4px;background:linear-gradient(#19b3a8,#e2b24a)}
+#deBody .deh2 span{margin-left:auto;font-size:11.5px;font-weight:600;letter-spacing:0;padding:2px 9px;border-radius:99px;background:rgba(14,128,140,.1);color:#0b7f86}
+#deBody .delist{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(14,90,100,.09);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 30px -14px rgba(10,60,70,.28),0 2px 6px rgba(10,60,70,.06)}
+#deBody .delist button{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:background .15s}
+#deBody .delist button+button::before{content:"";position:absolute;top:0;left:80px;right:16px;height:1px;background:rgba(14,90,100,.09)}
+#deBody .delist button:active{background:rgba(14,128,140,.07)}
+#deBody .dic{flex:none;position:relative;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 8px 14px -6px color-mix(in srgb,var(--c2) 70%,transparent),0 2px 0 color-mix(in srgb,var(--c2) 75%,#000),inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -5px 9px rgba(0,0,0,.16)}
+#deBody .dic::before{content:"";position:absolute;inset:2px 3px auto;height:45%;border-radius:12px 12px 40% 40%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0))}
+#deBody .dic i{position:relative;font-style:normal;font-size:23px;line-height:1;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.28))}
+#deBody .dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#deBody .dtx b{font-size:16.5px;font-weight:650;line-height:1.3}
+#deBody .dtx small{font-size:13.5px;color:var(--mute);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deBody .dch{flex:none;width:20px;height:20px;color:#9fb2b8;transition:transform .15s}
+#deBody .delist button:active .dch{transform:translateX(3px)}
+[data-theme=dark] #deBody .delist{background:rgba(22,30,34,.82);border-color:rgba(255,255,255,.07);box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
+[data-theme=dark] #deBody .delist button+button::before{background:rgba(255,255,255,.07)}
+[data-theme=dark] #deBody .dtx b{color:#eef4f5!important}
+[data-theme=dark] #deBody .deh2 span{background:rgba(95,211,198,.14);color:#5fd3c6}
 
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
@@ -1618,6 +1639,15 @@ html[data-theme=dark] body #hmGrid button span::before{background:linear-gradien
 html[data-theme=dark] body #hmGrid button span::after{background:linear-gradient(100deg,transparent,rgba(24,24,24,0.55),transparent)}
 html[data-theme=dark] body #hmGrid button span i{filter:drop-shadow(0 3px 2px rgba(0,0,0,0.616))}
 html[data-theme=dark] body #hmGrid button:active span{box-shadow:0 4px 8px -4px color-mix(in srgb,var(--c2) 70%,transparent),0 1px 0 color-mix(in srgb,var(--c2) 75%,rgba(0,0,0,0.85)),inset 0 2px 1px rgba(0,0,0,0.85),inset 0 -4px 8px rgba(0,0,0,0.44)}
+[data-theme=dark] #deBody .deh2 i{background:linear-gradient(#19b3a8,#e2b24a)}
+[data-theme=dark] #deBody .deh2 span{background:rgba(14,128,140,0.1);color:#4ce7f0}
+[data-theme=dark] #deBody .delist{background:rgba(24,24,24,0.82);border:1px solid rgba(76,212,230,0.09);box-shadow:0 1px 0 rgba(255,255,255,0.108) inset,0 12px 30px -14px rgba(0,0,0,0.616),0 2px 6px rgba(0,0,0,0.132)}
+[data-theme=dark] #deBody .delist button+button::before{background:rgba(14,90,100,0.09)}
+[data-theme=dark] #deBody .delist button:active{background:rgba(14,128,140,0.07)}
+[data-theme=dark] #deBody .dic{box-shadow:0 8px 14px -6px color-mix(in srgb,var(--c2) 70%,transparent),0 2px 0 color-mix(in srgb,var(--c2) 75%,rgba(0,0,0,0.85)),inset 0 1.5px 1px rgba(255,255,255,0.066),inset 0 -5px 9px rgba(0,0,0,0.352)}
+[data-theme=dark] #deBody .dic::before{background:linear-gradient(rgba(24,24,24,0.5),rgba(24,24,24,0))}
+[data-theme=dark] #deBody .dic i{filter:drop-shadow(0 2px 1.5px rgba(0,0,0,0.616))}
+[data-theme=dark] #deBody .dch{color:#9fb2b8}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -2077,7 +2107,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=54;
+const APPVER=55;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -3660,7 +3690,7 @@ const DEEN=[['ilm','জ্ঞান ও কুরআন','Knowledge & Quran',[['
  ['ibadah','ইবাদত ও আমল','Worship & practice',[['wudu','🧎','ওযু ও নামাজ শিক্ষা','Wudu & Salah guide','ছবিসহ ধাপে ধাপে','Step by step, animated'],['azkar','🤲','দোয়া ও আযকার','Dua & azkar','হিসনুল মুসলিম','Hisnul Muslim'],['durood','💚','দরুদ শরীফ','Durood Sharif','গণনাসহ','With counter'],['tasbih','📿','তাসবিহ','Tasbih','ডিজিটাল গণনা','Digital counter'],['qaza','📋','কাযা নামাজ','Qaza prayers','হিসাব রাখুন','Keep track'],['jumua','🕌','জুমা','Jumu’ah','সুন্নাত চেকলিস্ট','Sunnah checklist'],['hashr','🌅','সূরা হাশর','Surah al-Hashr','শেষ ৩ আয়াত','Last 3 ayahs'],['hajj','🕋','হজ, উমরা ও ঈদ','Hajj, Umrah & Eid','কুরবানিসহ','With Qurbani']]],
  ['tools','দৈনন্দিন টুল ও ক্যালকুলেটর','Daily tools & calculators',[['namaz','🕰','নামাজের সময়','Prayer times','আজকের ওয়াক্ত','Today’s times'],['qibla','🧭','কিবলা','Qibla','দিক নির্ণয়','Direction'],['cal','🗓','হিজরি ক্যালেন্ডার','Hijri calendar','দিবস ও রোজা','Days & fasting'],['zakat','🧮','যাকাত ক্যালকুলেটর','Zakat calculator','সোনা, রুপা ও সম্পদ','Gold, silver & wealth'],['khatam','📗','খতম পরিকল্পনা','Khatam planner','দৈনিক পড়ার লক্ষ্য','Daily reading goal'],['halal','🍲','হালাল খাবার','Halal food','ই-কোড চেক','E-code checker']]],
  ['mine','আমার লাইব্রেরি','My library',[['saved','🔖','সংরক্ষিত','Saved items','আয়াত, হাদিস ও দোয়া','Ayahs, hadith & duas']]]];
-function renderDeen(){$('deBody').innerHTML=DEEN.map(([k,b,e,T])=>`<h3 class="deh">${L(b,e)}</h3><div class="degrid">${T.map(([g,i,nb,ne,sb,se])=>`<button data-dg="${g}"><b>${L(nb,ne)}</b><small>${L(sb,se)}</small><span class="pic">${i}</span></button>`).join('')}</div>`).join('');
+function renderDeen(){$('deBody').innerHTML=DEEN.map(([k,b,e,T],si)=>`<section class="degrp"><h3 class="deh2"><i></i>${L(b,e)}<span>${bn(T.length)}</span></h3><div class="delist">${T.map(([g,i,nb,ne,sb,se],j)=>{const c=HPAL[(si*3+j)%HPAL.length];return `<button data-dg="${g}"><span class="dic" style="--c1:${c[0]};--c2:${c[1]}"><i>${i}</i></span><span class="dtx"><b>${L(nb,ne)}</b><small>${L(sb,se)}</small></span><svg class="dch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}).join('')}</div></section>`).join('');
   $('deBody').querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>deenGo(b.dataset.dg))}
 function deenGo(g){backTo='deen';if(g==='azkar'){azCat=-1;azCh=-1;show('azkar')}else if(g==='hashr')rmHashr(true);else if(g==='khatam'){show('quran');setTimeout(()=>{if(!$('qReadView').hidden)closeSurah();setTimeout(()=>$('qKhBox').scrollIntoView({behavior:'smooth',block:'center'}),120)},120)}else if(g==='hadith'){hdBook=null;hdSec=null;show('hadith')}else show(g)}
 /* Saved items: Quran bookmarks (S.qbm), hadith (S.hbm), duas (S.abm) */
