@@ -50,6 +50,17 @@ const jobs = [];
 for (const [id, s] of Object.entries(cache.subs)) {
   if (!s || !s.s || !s.s.endpoint) continue;
   const lang = s.lang || 'en', tz = s.tz || 'UTC', city = lang === 'bn' ? (s.cityBn || s.city) : s.city;
+  // morning / evening adhkar reminders: 20 min after Fajr, 15 min after Asr (taken from the same uploaded schedule)
+  if (s.adm || s.ade) {
+    for (const [k, m] of s.sch || []) {
+      const isM = s.adm && k === 'fajr', isE = s.ade && k === 'asr';
+      if (!isM && !isE) continue;
+      const ms = m * 60000 + (isM ? 20 : 15) * 60000;
+      if (ms > from && ms <= to) jobs.push([id, s, { kind: isM ? 'adm' : 'ade', open: 'adhkar', tag: isM ? 'adm' : 'ade',
+        title: isM ? (lang === 'bn' ? '🌅 সকালের আযকার' : '🌅 ' + tx(lang, 'Morning adhkar')) : (lang === 'bn' ? '🌇 সন্ধ্যার আযকার' : '🌇 ' + tx(lang, 'Evening adhkar')),
+        body: lang === 'bn' ? 'আযকার পড়ার সময় — অ্যাপ খুলে শুরু করুন' : tx(lang, 'Time for your adhkar — open the app to begin') }]);
+    }
+  }
   if (s.pray) {
     for (const [k, m] of s.sch || []) {
       const ms = m * 60000;

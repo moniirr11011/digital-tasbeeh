@@ -1,6 +1,6 @@
 // Offline support. Pages are fetched fresh when online (network-first),
 // so updates show up straight away; the saved copy is used only when offline.
-const C = 'tasbeeh-v56';
+const C = 'tasbeeh-v57';
 const FILES = ['./', './index.html', './manifest.json','./quran.json', './azkar.json', './names.json', './icon-192.png', './icon-512.png',
   './fonts/noto-naskh-arabic-400.woff2', './fonts/dseg7-bold.woff2', './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
   './fonts/hind-400.woff2', './fonts/hind-600.woff2', './fonts/hind-700.woff2', './fonts/hind-latin-400.woff2'];
@@ -39,7 +39,7 @@ self.addEventListener('push', e => {
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(w => w.visibilityState === 'visible');
     // the app is on screen: its own azan/pop-up handles prayer times, so don't double up
-    if (open && d.kind !== 'hadith') { open.postMessage({ pushShown: 1, kind: d.kind, title: d.title }); return; }
+    if (open && ['fajr','dhuhr','asr','maghrib','isha','jumuah'].includes(d.kind)) { open.postMessage({ pushShown: 1, kind: d.kind, title: d.title }); return; }
     return self.registration.showNotification(d.title || 'Ibadah 360', {
       body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || d.kind || 'ib360',
       renotify: true, data: { open: d.open || 'home' }
