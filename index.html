@@ -1148,6 +1148,25 @@ html body #hmGrid button:active span{transform:rotateX(18deg) scale(.92);box-sha
 [data-theme=dark] .adar{color:#cfeee4}[data-theme=dark] .adtabs button[aria-selected=true]{background:#24343a;color:#fff}
 [data-theme=dark] .adn{background:#19b3a8;color:#062a26}[data-theme=dark] .adc.ok .adn{background:#173c33;color:#9be7cf}
 [data-theme=dark] .adg{background:#4a3612;color:#f6d79b}[data-theme=dark] .adoff{background:rgba(95,211,198,.12);color:#7fe0d6}
+/* Namaz hero: daily colours from the home banner + daily pattern */
+html body #wqTop.wqtop{position:relative;overflow:hidden;isolation:isolate;color:#fff!important;background:linear-gradient(135deg,var(--b1,#21c1a8),var(--b2,#0b8a86) 60%,var(--b3,#1d6fd1))!important;box-shadow:0 14px 30px -12px var(--b2,#0b8a86)!important}
+html body #wqTop.wqtop::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,14,40,0);transition:background .6s}
+html body #wqTop.wqtop[data-k="isha"]::after,html body #wqTop.wqtop[data-k="fajr"]::after{background:rgba(6,14,40,.32)}
+html body #wqTop.wqtop[data-k="forbid"]{background:linear-gradient(160deg,#f06a6f,#c9364a 60%,#9e2a4a)!important;box-shadow:0 14px 30px -12px #c9364a!important}
+html body #wqTop .wqdeco{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html body #wqTop[data-k="forbid"] .wqdeco{display:none}
+html body #wqTop .wqhd,html body #wqTop .wqhd *{color:#fff}
+html body #wqTop .wqpin{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html body #wqTop .wqring .trk{stroke:rgba(255,255,255,.3)!important}
+html body #wqTop .wqc2{background:rgba(255,255,255,.95)!important;color:#10303a!important}
+html body #wqTop .wqnx .h{color:#fff;opacity:.9}
+html body #wqTop .wqnx .c{background:rgba(255,255,255,.9)!important;color:#10303a!important}
+html body #wqTop .wqnx .c.fb{background:#fff0f0!important;color:#9b1c22!important}
+[data-theme=dark] #wqTop.wqtop::after{background:rgba(0,0,0,.25)}
+[data-theme=dark] #wqTop .wqc2{background:rgba(22,28,32,.94)!important;color:#eef4f5!important}
+[data-theme=dark] #wqTop .wqnx .c{background:rgba(22,28,32,.88)!important;color:#eef4f5!important}
+@keyframes wqSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){html body #wqTop .wqdeco *{animation:none!important}}
 
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
@@ -1726,6 +1745,17 @@ html[data-theme=dark] body #hmGrid button:active span{box-shadow:0 4px 8px -4px 
 [data-theme=dark] .adc.ok{border-color:rgba(73,233,192,0.35)}
 [data-theme=dark] .adtb{border:1px solid rgba(76,212,230,0.2)}
 [data-theme=dark] .adlib{color:#4ce7f0}
+html[data-theme=dark] body #wqTop.wqtop{color:#ffffff!important;background:linear-gradient(135deg,var(--b1,#21c1a8),var(--b2,#0b8a86) 60%,var(--b3,#1d6fd1))!important;box-shadow:0 14px 30px -12px var(--b2,rgba(0,0,0,0.85))!important}
+html[data-theme=dark] body #wqTop.wqtop::after{background:rgba(6,14,40,0)}
+html[data-theme=dark] body #wqTop.wqtop[data-k="isha"]::after,html[data-theme=dark] body #wqTop.wqtop[data-k="fajr"]::after{background:rgba(6,14,40,0.32)}
+html[data-theme=dark] body #wqTop.wqtop[data-k="forbid"]{background:linear-gradient(160deg,#4a2426,#c9364a 60%,#9e2a4a)!important;box-shadow:0 14px 30px -12px rgba(0,0,0,0.85)!important}
+html[data-theme=dark] body #wqTop .wqhd,html[data-theme=dark] body #wqTop .wqhd *{color:#ffffff}
+html[data-theme=dark] body #wqTop .wqpin{background:rgba(24,24,24,0.2)!important;color:#ffffff!important}
+html[data-theme=dark] body #wqTop .wqring .trk{stroke:rgba(255,255,255,0.3)!important}
+html[data-theme=dark] body #wqTop .wqc2{background:rgba(24,24,24,0.95)!important;color:#67bbd5!important}
+html[data-theme=dark] body #wqTop .wqnx .h{color:#ffffff}
+html[data-theme=dark] body #wqTop .wqnx .c{background:rgba(24,24,24,0.9)!important;color:#67bbd5!important}
+html[data-theme=dark] body #wqTop .wqnx .c.fb{background:#261010!important;color:#e46c71!important}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -2193,7 +2223,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=57;
+const APPVER=58;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2620,7 +2650,7 @@ $('wqLocB').addEventListener('click',()=>openLocPicker());
 
 
 function renderNamaz(){
-  if($('v-namaz').hidden)return;
+  if($('v-namaz').hidden)return;wqTheme();
   $('locName').textContent=flagOf(S.loc.cc)+' '+locName();
   $('locNote').textContent=(S.loc.gps?L('GPS · নিজে থেকে আপডেট হয়','GPS · updates by itself'):L('শহরের কেন্দ্রের হিসাবে','For the city centre'))+' · '+L('সময় অঞ্চল ','Time zone ')+locTZ().replace(/_/g,' ')+' · '+PMETH[methKey()][S.lang==='bn'?'bn':'en'];
   const now=new Date(),T=timesFor(now),k=today(),done=nmDay(k);
@@ -4114,8 +4144,8 @@ function fcPick(){const q=QURAN[FC.s-1];openSheet(bn(FC.s)+'. '+q[1],`<div class
 
 
 /* ---------- Daily theme: a new banner colour + picture every day, shared by the Ayah and Hadith cards ---------- */
-const DPAL=[['#21c1a8','#0b8a86','#1d6fd1'],['#ff7a59','#e0467c','#8a3fd1'],['#5b6ee8','#3a3fb0','#8c5ce8'],['#ffb347','#f0782a','#d6453d'],['#2fcf7a','#13945a','#0e7c86'],['#ff6f9a','#c94b9b','#6a3fd8'],['#0ea5e9','#2563eb','#7c3aed']];
-function dayTheme(d){const n=dayNo(d||new Date());return {pal:DPAL[((n%7)+7)%7],art:((n%4)+4)%4,n}}
+const DPAL=[['#21c1a8','#0b8a86','#1d6fd1'],['#ff7a59','#e0467c','#8a3fd1'],['#5b6ee8','#3a3fb0','#8c5ce8'],['#ffb347','#f0782a','#d6453d'],['#2fcf7a','#13945a','#0e7c86'],['#ff6f9a','#c94b9b','#6a3fd8'],['#0ea5e9','#2563eb','#7c3aed'],['#14b8a6','#0f766e','#164e63'],['#f59e0b','#b45309','#7c2d12'],['#6366f1','#4338ca','#1e1b4b']];
+function dayTheme(d){const n=dayNo(d||new Date());return {pal:DPAL[((n%DPAL.length)+DPAL.length)%DPAL.length],art:((n%4)+4)%4,n}}
 function banArtV(night,v){const win=night?'#ffd76a':'#bfe6f5';
   if(v===0)return banArt(night);
   if(v===1)return `<svg class="art" viewBox="0 0 260 150" aria-hidden="true">
@@ -4139,6 +4169,27 @@ function banArtV(night,v){const win=night?'#ffd76a':'#bfe6f5';
     ${[[22,100,14],[44,94,10],[200,96,13],[226,92,10]].map(([x,y,r])=>`<rect x="${x-2}" y="${y}" width="4" height="${r+8}" fill="#7a4a1e"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f9e5a"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/2}" fill="#45b96d"/>`).join('')}</svg>`}
 function themeCards(){const t=dayTheme(),[a,b,c]=t.pal;for(const el of [$('hmQuote'),$('hmHadith')])if(el){el.style.setProperty('--a1',a);el.style.setProperty('--a2',b);el.style.setProperty('--a3',c)}}
 
+/* ---------- Namaz hero: daily design — same colours as the home banner (dayTheme) + one of 12 background patterns, changing every day ---------- */
+const WQD_N=['তারা ও চাঁদ','মসজিদের সারি','মিহরাব খিলান','তারকা জালি','মরু ও খেজুর গাছ','ঝুলন্ত ফানুস','ঢেউ','হীরক রেখা','রোজেট','দুই মিনার','মেঘ ও আলোকরশ্মি','বিন্দু ও বড় চাঁদ'];
+function wqDecoSvg(v){const W='#ffffff',st=(o)=>`fill="none" stroke="${W}" stroke-opacity="${o}"`;let g='';
+  const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  switch(v){
+  case 0:g=R(26,i=>{const x=(i*97)%400,y=(i*53)%300+10,r=1+(i%3)*.6;return `<circle cx="${x}" cy="${y}" r="${r}" fill="${W}" fill-opacity="${.35+(i%4)*.12}"><animate attributeName="fill-opacity" values=".2;.8;.2" dur="${3+i%4}s" begin="${i*.3}s" repeatCount="indefinite"/></circle>`})+`<path d="M352 30a26 26 0 1 0 18 44a20 20 0 1 1-18-44z" fill="#ffe7a3" fill-opacity=".9"/>`;break;
+  case 1:g=`<path d="M0 420V368h26v-40h8v40h30a34 34 0 0 1 68 0h20v-58h8v58h66v-26a28 28 0 0 1 56 0v26h40v-46h8v46h70V420z" fill="${W}" fill-opacity=".16"/><path d="M0 420V392h60a24 24 0 0 1 48 0h120a30 30 0 0 1 60 0h112V420z" fill="${W}" fill-opacity=".12"/>`;break;
+  case 2:g=R(5,i=>{const w=110+i*56,h=150+i*62;return `<path d="M${200-w/2} 430V${430-h+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V430" ${st(.22-i*.03)} stroke-width="2"/>`});break;
+  case 3:g=`<defs><pattern id="wqp3" width="60" height="60" patternUnits="userSpaceOnUse"><g ${st(.18)} stroke-width="1.2"><rect x="18" y="18" width="24" height="24"/><rect x="18" y="18" width="24" height="24" transform="rotate(45 30 30)"/><circle cx="30" cy="30" r="5"/></g></pattern></defs><rect width="400" height="420" fill="url(#wqp3)"/>`;break;
+  case 4:g=`<path d="M0 420V360Q100 320 200 352T400 336V420z" fill="${W}" fill-opacity=".14"/><path d="M0 420V388Q140 356 260 384T400 380V420z" fill="${W}" fill-opacity=".12"/>`+[[40,360,1],[350,345,.85]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${W}" fill-opacity=".22"><rect x="-3" y="-70" width="6" height="72"/><path d="M0-70c-14-10-32-8-42 4c12-6 28-6 42-4zM0-70c14-10 32-8 42 4c-12-6-28-6-42-4zM0-70c-6-16-18-22-30-22c12 6 22 14 30 22zM0-70c6-16 18-22 30-22c-12 6-22 14-30 22z"/></g>`).join('');break;
+  case 5:g=[[60,70],[330,110],[120,30]].map(([x,y],i)=>`<g fill="${W}" fill-opacity=".2" style="transform-origin:${x}px 0;animation:wqSway ${4+i}s ease-in-out infinite"><path d="M${x} 0V${y}" stroke="${W}" stroke-opacity=".3"/><path d="M${x-12} ${y+6}h24l-4-6h-16z"/><rect x="${x-10}" y="${y+6}" width="20" height="30" rx="5"/><circle cx="${x}" cy="${y+21}" r="5" fill="#ffe7a3" fill-opacity=".85"/><path d="M${x-8} ${y+36}h16l-8 8z"/></g>`).join('');break;
+  case 6:g=R(7,i=>`<path d="M-20 ${120+i*44}q60-26 120 0t120 0t120 0t120 0" ${st(.2-i*.015)} stroke-width="2"/>`);break;
+  case 7:g=R(8,i=>`<path d="M${-200+i*80} 0l420 420" ${st(.14)} stroke-width="1.4"/>`)+[[340,40],[50,370],[360,330]].map(([x,y])=>`<path d="M${x} ${y-14}l14 14-14 14-14-14z" ${st(.35)} stroke-width="1.6"/>`).join('');break;
+  case 8:g=`<g transform="translate(200 210)" ${st(.16)} stroke-width="1.4">`+R(12,i=>`<ellipse rx="150" ry="58" transform="rotate(${i*15})"/>`)+`<circle r="170"/><circle r="40"/></g>`;break;
+  case 9:g=[[24,1],[376,-1]].map(([x,d])=>`<g fill="${W}" fill-opacity=".16"><rect x="${x-10}" y="150" width="20" height="270"/><rect x="${x-16}" y="200" width="32" height="8"/><rect x="${x-16}" y="290" width="32" height="8"/><path d="M${x-12} 152h24l-12-40z"/><path d="M${x} 112v-14" stroke="${W}" stroke-opacity=".3" stroke-width="2"/></g>`).join('');break;
+  case 10:g=`<g transform="translate(330 40)" ${st(.18)} stroke-width="2">`+R(10,i=>`<path d="M0 0L${Math.round(Math.cos(Math.PI*(.5+i/9*.9))*260)} ${Math.round(Math.sin(Math.PI*(.5+i/9*.9))*260)}"/>`)+`</g>`+[[70,90,1],[260,150,.7]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${W}" fill-opacity=".2"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-8" r="28"/><circle cx="56" cy="2" r="20"/><rect x="0" y="0" width="56" height="20"/></g>`).join('');break;
+  default:g=`<defs><pattern id="wqp11" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.4" fill="${W}" fill-opacity=".22"/></pattern></defs><rect width="400" height="420" fill="url(#wqp11)"/><path d="M300 -40a150 150 0 1 0 120 250a118 118 0 1 1-120-250z" fill="${W}" fill-opacity=".1"/>`}
+  return `<svg class="wqdeco" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`}
+function wqTheme(){const el=$('wqTop');if(!el)return;const DT=dayTheme(),v=((DT.n%12)+12)%12,key=DT.n+'';if(el.dataset.day===key)return;el.dataset.day=key;
+  const [a,b,c]=DT.pal;el.style.setProperty('--b1',a);el.style.setProperty('--b2',b);el.style.setProperty('--b3',c);el.dataset.design=v;
+  el.querySelectorAll('.wqdeco').forEach(x=>x.remove());el.insertAdjacentHTML('afterbegin',wqDecoSvg(v))}
 /* ---------- Animated wudu scenes (original SVG, same style and colours as the salah figures) ---------- */
 const WC={skin:'#e7b68a',skin2:'#d49a6a',k:'#0e9488',cap:'#ffffff',w:'#5ec4f0'};
 const wHead=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="${WC.skin}"/><path d="M${x-15.4} ${y-2}a15.4 15.4 0 0 1 30.8 0z" fill="${WC.cap}" stroke="#d7e6ea"/><circle cx="${x-5}" cy="${y+2}" r="1.4" fill="#3a2a1e"/><circle cx="${x+5}" cy="${y+2}" r="1.4" fill="#3a2a1e"/><path d="M${x-4} ${y+8}q4 3 8 0" stroke="#a0603a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
