@@ -2236,7 +2236,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=67;
+const APPVER=68;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -4466,8 +4466,10 @@ async function nativeSync(){if(!NATIVE||nSyncBusy||!S.loc)return;nSyncBusy=true;
     window.IbadahNative.schedule(JSON.stringify(ev));nativePrayed();window.__nativeEvents=ev;
   }catch(e){window.__nativeErr=String(e)}finally{nSyncBusy=false}}
 function nativePrayed(){if(!NATIVE)return;try{window.IbadahNative.setPrayed(today(),FARD.filter(p=>nmDay(today())[p]).join(','))}catch(e){}}
-function nativeTheme(){if(!NATIVE)return;try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[15,31,38],hex='#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('');
-  window.IbadahNative.theme(document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),hex)}catch(e){}}
+function nativeTheme(){if(!NATIVE)return;try{const de=document.documentElement,dark=de.dataset.theme==='dark'||(!de.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+  let hex=(getComputedStyle(de).getPropertyValue('--bg')||'').trim();
+  if(!/^#[0-9a-f]{6}$/i.test(hex)){const m=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[]).map(Number);hex=m.length>=3&&(m.length<4||m[3]>0.9)?'#'+m.slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join(''):(dark?'#0f1f26':'#e8f6fc')}
+  window.IbadahNative.theme(dark,hex)}catch(e){}}
 /* permissions + "test it now" for the native app */
 function nativeSheet(){const i=nInfo(),row=(ok,t,s,id,btn)=>`<div><b>${ok?'✅':'⚠️'} ${t}</b><span>${s}</span>${ok?'':`<button class="onbb" style="margin-top:8px" id="${id}">${btn}</button>`}</div>`;
   openSheet(L('আযান ও নোটিফিকেশন — ফোনের অনুমতি','Azan & notifications — phone permissions'),`<div class="nzlist" data-notr>
