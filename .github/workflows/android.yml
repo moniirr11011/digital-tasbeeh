@@ -34,15 +34,19 @@ jobs:
       - name: Build the signed Play Store bundle (only when the signing key is set up)
         env:
           KS_B64: ${{ secrets.KS_B64 }}
-          KS_PASS: ${{ secrets.KS_PASS }}
-          KS_ALIAS: ${{ secrets.KS_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASS }}
+          SIGNING_INFO: ${{ secrets.SIGNING_INFO }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$KS_B64" ]; then echo "no signing key yet - skipping"; exit 0; fi
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          if [ -z "$KS_B64" ] || [ -z "$SIGNING_INFO" ]; then echo "signing key not set up yet - skipping"; exit 0; fi
+          echo "$KS_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          # SIGNING_INFO is the text of signing-key-info.txt: pick the three values out of it (never printed)
+          pick() { printf '%s\n' "$SIGNING_INFO" | tr -d '\r' | grep -i -m1 "^[[:space:]]*$1[[:space:]]*:" | sed 's/^[^:]*:[[:space:]]*//;s/[[:space:]]*$//'; }
+          export KS_PASS="$(pick 'Key store password')" KS_ALIAS="$(pick 'Key alias')" KEY_PASS="$(pick 'Key password')"
+          for n in KS_PASS KS_ALIAS KEY_PASS; do [ -n "${!n}" ] && echo "$n: found" || { echo "$n: NOT FOUND in SIGNING_INFO"; exit 1; }; done
+          echo "::add-mask::$KS_PASS"; echo "::add-mask::$KEY_PASS"
           KS_FILE="$RUNNER_TEMP/upload.keystore" gradle -p android :app:bundleRelease --no-daemon
           cp android/app/build/outputs/bundle/release/app-release.aab ibadah360-release.aab
+          keytool -printcert -jarfile ibadah360-release.aab | grep -E "SHA256|Owner" || true
           gh release upload native-test ibadah360-release.aab --clobber
           rm -f "$RUNNER_TEMP/upload.keystore"
       - name: Enable KVM for the emulator
