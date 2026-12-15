@@ -31,6 +31,20 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk ibadah360-test.apk
           gh release view native-test >/dev/null 2>&1 || gh release create native-test --prerelease --title "Ibadah 360 — native test build" --notes "Test build of the native Android app. Installs beside the Play Store app as “Ibadah 360 test”."
           gh release upload native-test ibadah360-test.apk --clobber
+      - name: Build the signed Play Store bundle (only when the signing key is set up)
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_ALIAS: ${{ secrets.KS_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$KS_B64" ]; then echo "no signing key yet - skipping"; exit 0; fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          KS_FILE="$RUNNER_TEMP/upload.keystore" gradle -p android :app:bundleRelease --no-daemon
+          cp android/app/build/outputs/bundle/release/app-release.aab ibadah360-release.aab
+          gh release upload native-test ibadah360-release.aab --clobber
+          rm -f "$RUNNER_TEMP/upload.keystore"
       - name: Enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
