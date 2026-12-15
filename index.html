@@ -934,6 +934,7 @@ html:root:not(#z) .panel.hquote.aq2{position:relative;overflow:hidden;text-align
 .aqar span{display:inline-block;opacity:0;transform:translateY(8px) scale(.96);animation:aqIn .55s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes aqIn{to{opacity:1;transform:none}}
 .aqan{display:inline-grid!important;place-items:center;min-width:32px;height:32px;padding:0 4px;border-radius:50%;background:#ffd76a;color:#6b3f00;font-size:15px;line-height:1;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,215,106,.35)}
+.aqtl{position:relative;margin:6px 4px 2px;font-size:14.5px;line-height:1.6;font-style:italic;opacity:.95}.aqtl b,.aqlb{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:1px}
 .aqen{position:relative;margin:4px 4px 2px;font-size:15px;line-height:1.6;opacity:.95}
 .aqsrc{position:relative;display:block;font-size:11.5px;opacity:.75}
 .aqbtns{position:relative;display:flex;gap:8px;justify-content:center;margin-top:14px}
@@ -2228,7 +2229,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=63;
+const APPVER=64;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2804,7 +2805,7 @@ async function openSurah(n,pos){
   $('qBis').textContent=q[3];$('qBis').hidden=!q[3];$('qBisTr').innerHTML='';
   $('qPrev').disabled=n===1;$('qNext').disabled=n===114;
   const keys=trSel();
-  $('qCredit').innerHTML=L('আরবি পাঠ: ইন্দো-পাক (নাস্তালিক) পাঠ — বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স, ইউনিকোডে রূপান্তর: fawazahmed0/quran-api (পাবলিক ডোমেইন); Tanzil-এর পাঠের সাথে প্রতিটি আয়াত মিলিয়ে যাচাই করা। ফন্ট: Noto Naskh Arabic (SIL OFL)।','Arabic text: IndoPak (Nastaleeq) text of the King Fahd Glorious Quran Printing Complex, converted to Unicode by fawazahmed0/quran-api (public domain); every ayah checked against the Tanzil text. Font: Noto Naskh Arabic (SIL OFL).')+keys.map(k=>'<br>অনুবাদ: '+esc(TRS[k].src)).join('')+'<br>তাফসির: '+esc(TFS[S.qtf].src)+'<br>তিলাওয়াত: cdn.islamic.network (alquran.cloud) থেকে সরাসরি।';
+  $('qCredit').innerHTML=L('আরবি পাঠ: ইন্দো-পাক (নাস্তালিক) পাঠ — বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স, ইউনিকোডে রূপান্তর: fawazahmed0/quran-api (পাবলিক ডোমেইন); Tanzil-এর পাঠের সাথে প্রতিটি আয়াত মিলিয়ে যাচাই করা। ফন্ট: Noto Naskh Arabic (SIL OFL)।','Arabic text: IndoPak (Nastaleeq) text of the King Fahd Glorious Quran Printing Complex, converted to Unicode by fawazahmed0/quran-api (public domain); every ayah checked against the Tanzil text. Font: Noto Naskh Arabic (SIL OFL).')+keys.map(k=>'<br>অনুবাদ: '+esc(TRS[k].src)).join('')+'<br>তাফসির: '+esc(TFS[S.qtf].src)+'<br>'+L('উচ্চারণ (আজকের আয়াত): fawazahmed0/quran-api-এর লাতিন প্রতিবর্ণীকরণ, সূত্র quran411.com','Pronunciation (Ayah of the day): Latin transliteration from fawazahmed0/quran-api, source quran411.com')+'<br>তিলাওয়াত: cdn.islamic.network (alquran.cloud) থেকে সরাসরি।';
   const draw=tr=>{
     $('qAyat').innerHTML=q[4].map((v,i)=>{const a=i+1,bmk=(S.qbm||[]).includes(n+':'+a);
       return `<article class="ayc" id="ay${a}" data-a="${a}"><div class="ar">${qar(v)} <span class="an">${ad(a)}</span></div>${keys.map((k,j)=>tr&&tr[j]?trHtml(k,tr[j][i]):'').join('')}<div class="ayf"><span class="ref">${bn(n)}:${bn(a)}</span><button data-act="play" aria-label="এই আয়াত থেকে শুনুন">▶</button><button data-act="tf" aria-label="তাফসির">📖</button><button data-act="bm" aria-pressed="${bmk}" aria-label="বুকমার্ক">${bmk?'🔖':'🏷'}</button><button data-act="cp" aria-label="কপি">⧉</button><button data-act="img" aria-label="ছবি হিসেবে শেয়ার">🖼</button></div></article>`}).join('');
@@ -2979,14 +2980,14 @@ document.querySelectorAll('.hxall').forEach(b=>b.addEventListener('click',()=>{b
 async function dailyAyah(){
   try{await loadQuran();const d0=new Date(),n=Math.floor(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);let g=(n*2654435761)%6236;if(g<0)g+=6236;
     let s=qStart.findIndex((st,i)=>g>=st&&(i===113||g<qStart[i+1]))+1,a=g-qStart[s-1]+1;
-    const ar=QURAN[s-1][4][a-1];let en='';try{en=(await getJSON('tr/kanz/'+s+'.json'))[a-1]}catch(e){}
+    const ar=QURAN[s-1][4][a-1],isBn=S.lang==='bn';let en='',tl='';try{en=(await getJSON('tr/'+(isBn?'zhoque':'kanz')+'/'+s+'.json'))[a-1]}catch(e){}try{tl=(await getJSON('tl/'+s+'.json'))[a-1]}catch(e){}
     const pal=dayTheme().pal,q=$('hmQuote');
     q.className='panel hquote aq2'+(S.hv==='hd'?' hvoff':'');q.style.setProperty('--a1',pal[0]);q.style.setProperty('--a2',pal[1]);q.style.setProperty('--a3',pal[2]);
     const words=ar.split(/\s+/).filter(Boolean);
     q.innerHTML='<span class="aqst" aria-hidden="true">'+[[8,14],[22,70],[40,8],[62,22],[80,60],[90,12],[14,86],[70,88]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;animation-delay:${k*.5}s"></i>`).join('')+'</span>'
       +'<div class="aqtop"><span class="aqbadge" data-notr>✦ '+L('আজকের আয়াত','Ayah of the day')+' · '+todayShort()+'</span><span class="aqref" data-notr>'+esc(QURAN[s-1][1])+' '+bn(s)+':'+bn(a)+'</span></div>'
       +'<div class="aqar">'+words.map((w,k)=>`<span style="animation-delay:${.15+k*.09}s">${esc(w)}</span>`).join(' ')+' <span class="aqan" style="animation-delay:'+(.2+words.length*.09)+'s">'+ad(a)+'</span></div>'
-      +(en?'<p class="aqen">“'+esc(en)+'”</p><small class="aqsrc" data-notr>'+L('অনুবাদ: কানযুল ঈমান (ইংরেজি)','Translation: Kanzul Iman')+'</small>':'')
+      +(tl?'<p class="aqtl" data-notr><b>'+L('উচ্চারণ','Pronunciation')+'</b>'+esc(tl)+'</p>':'')+(en?'<p class="aqen" data-notr><b class="aqlb">'+L('অর্থ','Meaning')+'</b>“'+esc(en)+'”</p><small class="aqsrc" data-notr>'+(isBn?'অনুবাদ: জহুরুল হক (Tanzil.net)':'Translation: Kanzul Iman')+'</small>':'')
       +'<div class="aqbtns"><button class="aqb aqread" data-sa="'+s+':'+a+'">📖 '+L('সূরাটি পড়ুন','Read the surah')+' ›</button><button class="aqb" id="hqShare" data-notr>🖼 '+L('শেয়ার','Share')+'</button></div>';
     $('hqShare').onclick=e=>{e.stopPropagation();shareImg({title:L('আজকের আয়াত','Ayah of the day'),ar,txt:en,ref:L('সূরা ','Surah ')+QURAN[s-1][1]+' '+bn(s)+':'+bn(a)})};
   }catch(e){$('hmQuote').hidden=true}
