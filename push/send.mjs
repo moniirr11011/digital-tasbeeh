@@ -56,7 +56,7 @@ for (const [id, s] of Object.entries(cache.subs)) {
       const isM = s.adm && k === 'fajr', isE = s.ade && k === 'asr';
       if (!isM && !isE) continue;
       const ms = m * 60000 + (isM ? 20 : 15) * 60000;
-      if (ms > from && ms <= to) jobs.push([id, s, { kind: isM ? 'adm' : 'ade', open: 'adhkar', tag: isM ? 'adm' : 'ade',
+      if (ms > from && ms > now - 20 * 60000 && ms <= to) jobs.push([id, s, { kind: isM ? 'adm' : 'ade', open: 'adhkar', tag: isM ? 'adm' : 'ade',
         title: isM ? (lang === 'bn' ? '🌅 সকালের আযকার' : '🌅 ' + tx(lang, 'Morning adhkar')) : (lang === 'bn' ? '🌇 সন্ধ্যার আযকার' : '🌇 ' + tx(lang, 'Evening adhkar')),
         body: lang === 'bn' ? 'আযকার পড়ার সময় — অ্যাপ খুলে শুরু করুন' : tx(lang, 'Time for your adhkar — open the app to begin') }]);
     }
@@ -64,7 +64,7 @@ for (const [id, s] of Object.entries(cache.subs)) {
   if (s.pray) {
     for (const [k, m] of s.sch || []) {
       const ms = m * 60000;
-      if (ms > from && ms <= to) {
+      if (ms > from && ms > now - 20 * 60000 && ms <= to) {
         const name = lang === 'bn' ? BN[k] : tx(lang, EN[k]);
         jobs.push([id, s, { kind: k, open: 'namaz', tag: 'pray', title: `🕌 ${name} · ${hm(ms, tz, lang)}`,
           body: (lang === 'bn' ? 'নামাজের সময় হয়েছে' : tx(lang, 'It’s time to pray')) + (city ? ` — ${city}` : '') }]);
