@@ -127,6 +127,11 @@ for (const [id, s] of Object.entries(cache.subs)) {
   }
 }
 
+const TEST = process.env.TEST === '1';   // manual run with "test" ticked: one test notification to every device, nothing else
+if (TEST) { jobs.length = 0;
+  for (const [id, s] of Object.entries(cache.subs)) { if (!s || !s.s || !s.s.endpoint) continue; const bn = (s.lang || 'en') === 'bn';
+    jobs.push([id, s, { kind: 'test', open: 'home', tag: 'test', title: '🕌 Ibadah 360', body: bn ? 'নোটিফিকেশন চালু আছে ✓ নামাজের সময় এখানে জানানো হবে' : 'Notifications are working ✓ Prayer times will arrive here' }]); } }
+for (const [id, s, m] of jobs) console.log('job', id.slice(0, 6), m.kind, s.city || '', s.lang || '');
 let ok = 0, gone = 0, fail = 0;
 for (let i = 0; i < jobs.length; i += 50) {
   await Promise.all(jobs.slice(i, i + 50).map(async ([id, s, msg]) => {
@@ -138,7 +143,7 @@ for (let i = 0; i < jobs.length; i += 50) {
     }
   }));
 }
-await metaRef.set({ to, ranAt: now, subs: Object.keys(cache.subs).length, sent: ok }, { merge: true });
+await metaRef.set({ ...(TEST ? {} : { to }), ranAt: now, subs: Object.keys(cache.subs).length, sent: ok }, { merge: true });
 fs.mkdirSync('push/.cache', { recursive: true });
 fs.writeFileSync(CACHE, JSON.stringify(cache));
 console.log(`window ${new Date(from).toISOString()} → ${new Date(to).toISOString()} · subscribers ${Object.keys(cache.subs).length} · sent ${ok} · expired ${gone} · failed ${fail}`);

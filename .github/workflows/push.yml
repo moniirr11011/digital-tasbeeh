@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test notification to every device
+        type: boolean
+        default: false
 concurrency:
   group: push
   cancel-in-progress: false
@@ -28,6 +33,7 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          TEST: ${{ inputs.test && '1' || '' }}
       - name: Save subscriber cache
         if: always()
         uses: actions/cache/save@v4
