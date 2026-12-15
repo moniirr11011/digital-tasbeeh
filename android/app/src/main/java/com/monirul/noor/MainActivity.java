@@ -112,7 +112,15 @@ public class MainActivity extends Activity {
     String open = getIntent() == null ? null : getIntent().getStringExtra("open");
     if (b != null) web.restoreState(b);
     if (b == null || web.getUrl() == null) web.loadUrl(HOME + "index.html" + (clean(open) != null ? "?open=" + clean(open) : ""));
-    try { Scheduler.schedule(this); } catch (Exception e) { /* nothing stored yet */ }
+    try { Scheduler.schedule(this); } catch (Exception e) { /* nothing stored yet */ }    selfTest(getIntent());
+  }
+
+  /** test builds only: `adb shell am start ... --es selftest '<event json>'` plays one alert, for the automatic check */
+  private void selfTest(Intent i) {
+    if (i == null || (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+    String ev = i.getStringExtra("selftest");
+    if (ev == null) return;
+    try { AlarmReceiver.handle(this, ev, true); } catch (Exception e) { android.util.Log.e("Ibadah360", "selftest", e); }
   }
 
   private static String clean(String v) { return v != null && v.matches("[a-z]{1,20}") ? v : null; }
@@ -125,6 +133,7 @@ public class MainActivity extends Activity {
   @Override protected void onNewIntent(Intent i) {
     super.onNewIntent(i);
     setIntent(i);
+    selfTest(i);
     String open = i.getStringExtra("open");
     if (open == null) return;
     if (loaded) openView(open); else pendingOpen = open;
