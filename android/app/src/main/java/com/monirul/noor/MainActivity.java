@@ -120,6 +120,7 @@ public class MainActivity extends Activity {
     if (i == null || (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
     String ev = i.getStringExtra("selftest");
     if (ev == null) return;
+    if (i.getBooleanExtra("later", false)) { android.util.Log.i("Ibadah360", "selftest later armed=" + new Bridge(this).testLater(ev)); return; }
     try { AlarmReceiver.handle(this, ev, true); } catch (Exception e) { android.util.Log.e("Ibadah360", "selftest", e); }
   }
 

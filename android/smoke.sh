@@ -15,13 +15,18 @@ adb shell dumpsys alarm | grep -c "$P" > smoke-out/alarms-count.txt
 adb shell dumpsys alarm | grep -B2 -A6 "$P" | head -80 > smoke-out/alarms.txt
 T=$(( $(date +%s) * 1000 ))
 EV="{\"id\":999001,\"t\":$T,\"k\":\"azan\",\"tag\":\"azan\",\"open\":\"namaz\",\"p\":\"maghrib\",\"mode\":\"full\",\"voice\":\"makkah-2\",\"lang\":\"en\",\"title\":\"Maghrib 5:11 PM\",\"body\":\"Adhan time\",\"fsTitle\":\"Maghrib 5:11 PM\",\"fsSub\":\"It is time to pray\"}"
-# app in the background, screen off: the real situation
+# a real alarm 20 seconds ahead; then leave the app and switch the screen off — the real situation
+T=$(( ($(date +%s) + 20) * 1000 ))
+EV="{\"id\":999001,\"t\":$T,\"k\":\"azan\",\"tag\":\"azan\",\"open\":\"namaz\",\"p\":\"maghrib\",\"mode\":\"full\",\"voice\":\"makkah-2\",\"lang\":\"en\",\"title\":\"Maghrib 5:11 PM\",\"body\":\"Adhan time\",\"fsTitle\":\"Maghrib 5:11 PM\",\"fsSub\":\"It is time to pray\"}"
+adb shell "am start -n $P/com.monirul.noor.MainActivity --ez later true --es selftest '$EV'" > smoke-out/start-azan.txt 2>&1
+sleep 3
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell input keyevent KEYCODE_SLEEP
 sleep 3
-adb shell "am start -n $P/com.monirul.noor.MainActivity --es selftest '$EV'" > smoke-out/start-azan.txt 2>&1
-sleep 8
+adb shell dumpsys power | grep -E "mWakefulness=" > smoke-out/power-before.txt
+sleep 22
+adb shell dumpsys power | grep -E "mWakefulness=" > smoke-out/power-after.txt
 adb exec-out screencap -p > smoke-out/2-azan.png
 adb shell dumpsys activity services $P | head -40 > smoke-out/services.txt
 adb shell dumpsys activity activities | grep -E "AdhanActivity|ResumedActivity|topResumedActivity" | head > smoke-out/activities.txt
