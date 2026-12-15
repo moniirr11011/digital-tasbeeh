@@ -30,6 +30,13 @@ final class Scheduler {
     return PendingIntent.getBroadcast(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
   }
 
+  /** The adhan is set the way alarm-clock apps set a wake-up alarm: Android and phone makers treat that as untouchable. */
+  static void arm(Context c, AlarmManager am, String kind, long t, PendingIntent p, boolean exact) {
+    if (exact && "azan".equals(kind)) am.setAlarmClock(new AlarmManager.AlarmClockInfo(t, Notes.open(c, "namaz", 5)), p);
+    else if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+  }
+
   static synchronized int schedule(Context c) {
     c = c.getApplicationContext();
     AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
@@ -56,8 +63,7 @@ final class Scheduler {
       PendingIntent p = pi(c, id, o.toString());
       long t = o.optLong("t");
       try {
-        if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
-        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+        arm(c, am, o.optString("k"), t, p, exact);
       } catch (SecurityException e) {
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
       }

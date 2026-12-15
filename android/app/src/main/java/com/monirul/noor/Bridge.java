@@ -25,6 +25,7 @@ final class Bridge {
       o.put("exact", Scheduler.exactAllowed(a));
       o.put("fsi", Notes.canFullScreen(a));
       o.put("playing", AdhanService.playing);
+      o.put("batt", ((android.os.PowerManager) a.getSystemService(android.content.Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(a.getPackageName()));
     } catch (Exception e) { /* partial info is fine */ }
     return o.toString();
   }
@@ -53,6 +54,11 @@ final class Bridge {
     if (Build.VERSION.SDK_INT >= 34) open(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + a.getPackageName())));
   }
 
+  /** Android's own one-tap question: "let this app run in the background without battery limits?" */
+  @JavascriptInterface public void askBattery() {
+    open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + a.getPackageName())));
+  }
+
   @JavascriptInterface public void appSettings() {
     open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName())));
   }
@@ -69,8 +75,7 @@ final class Bridge {
       android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService(android.content.Context.ALARM_SERVICE);
       android.app.PendingIntent p = Scheduler.pi(a, o.optInt("id", 999001), ev);
       long t = o.optLong("t", System.currentTimeMillis() + 10000);
-      if (Scheduler.exactAllowed(a)) am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, t, p);
-      else am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, t, p);
+      Scheduler.arm(a, am, o.optString("k"), t, p, Scheduler.exactAllowed(a));
       return true;
     } catch (Exception e) { return false; }
   }
