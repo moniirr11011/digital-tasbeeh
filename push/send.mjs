@@ -44,7 +44,24 @@ function offsetMin(ms, tz) { const p = localParts(ms, tz); return Math.round((Da
 function hadithFor(ms, tz) { const p = localParts(ms, tz), off = offsetMin(ms, tz); const mid = Date.UTC(p.year, p.month - 1, p.day) - off * 60000; return HADITH[hdPick(Math.floor(mid / 864e5), HADITH.length)]; }
 // same rule as the app (index.html hdPick)
 function hdPick(n, len) { const g = (a, b) => b ? g(b, a % b) : a; let k = 113; while (g(k, len) !== 1) k++; return ((n * k) % len + len) % len; }
-function at9(dayMs, tz) { const p = localParts(dayMs, tz), off = offsetMin(dayMs, tz); return Date.UTC(p.year, p.month - 1, p.day, 9, 0) - off * 60000; }
+function atHM(dayMs, tz, h, m) { const p = localParts(dayMs, tz), off = offsetMin(dayMs, tz); return Date.UTC(p.year, p.month - 1, p.day, h, m) - off * 60000; }
+const at9 = (dayMs, tz) => atHM(dayMs, tz, 9, 0);
+function localDayNo(ms, tz) { const p = localParts(ms, tz), off = offsetMin(ms, tz); return Math.floor((Date.UTC(p.year, p.month - 1, p.day) - off * 60000) / 864e5); }
+// Ayah of the day — same pick as the app's home card (index.html dailyAyah)
+const QURAN = JSON.parse(fs.readFileSync('quran.json', 'utf8'));
+const QSTART = []; { let c = 0; for (const q of QURAN) { QSTART.push(c); c += q[4].length; } }
+const TRC = {};
+function ayahFor(n, lang) { let g = (n * 2654435761) % 6236; if (g < 0) g += 6236; let s = 1; while (s < 114 && g >= QSTART[s]) s++; const a = g - QSTART[s - 1] + 1;
+  const tr = lang === 'bn' ? 'zhoque' : 'kanz'; const k = tr + s; if (!TRC[k]) { try { TRC[k] = JSON.parse(fs.readFileSync(`tr/${tr}/${s}.json`, 'utf8')); } catch (e) { TRC[k] = []; } }
+  return { s, a, name: QURAN[s - 1][1], t: TRC[k][a - 1] || '' }; }
+// occasional reminders (every 3rd day at 4:30 PM local) and Jumu'ah (Friday 11:00 AM local)
+const NUDGE = [
+  ['📿', 'কয়েক মিনিট যিকির করবেন?', 'A few minutes of dhikr?', 'তাসবিহ খুলে সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার পড়ুন', 'Open the tasbih and say SubhanAllah, Alhamdulillah, Allahu Akbar', 'tasbih'],
+  ['📖', 'আজ কুরআনের কয়েকটি আয়াত', 'A few ayat of the Quran today', 'যেখানে থেমেছিলেন সেখান থেকে পড়ুন', 'Pick up where you left off', 'quran'],
+  ['🤲', 'দোয়া ও যিকির', 'Dua and dhikr', 'সকাল-সন্ধ্যার আযকার একবার দেখে নিন', 'Take a moment for your daily adhkar', 'adhkar'],
+  ['✨', 'আল্লাহর ৯৯ নাম', 'The 99 Names of Allah', 'আজ একটি নাম ও তার অর্থ জেনে নিন', 'Learn one Name and its meaning today', 'names'],
+  ['🕌', 'আজকের নামাজের হিসাব', 'Today’s prayers', 'যে ওয়াক্তগুলো পড়েছেন, টিক দিয়ে রাখুন', 'Tick the prayers you have prayed', 'namaz'],
+  ['🏛️', 'ইসলামের ৫টি স্তম্ভ', 'The 5 Pillars of Islam', 'কুরআন ও সহিহ হাদিস থেকে সংক্ষেপে', 'In brief, from the Quran and sahih hadith', 'pillars']];
 
 const jobs = [];
 for (const [id, s] of Object.entries(cache.subs)) {
@@ -67,7 +84,7 @@ for (const [id, s] of Object.entries(cache.subs)) {
       if (ms > from && ms > now - 20 * 60000 && ms <= to) {
         const name = lang === 'bn' ? BN[k] : tx(lang, EN[k]);
         jobs.push([id, s, { kind: k, open: 'namaz', tag: 'pray', title: `🕌 ${name} · ${hm(ms, tz, lang)}`,
-          body: (lang === 'bn' ? 'নামাজের সময় হয়েছে' : tx(lang, 'It’s time to pray')) + (city ? ` — ${city}` : '') }]);
+          body: (lang === 'bn' ? 'আযানের সময় — নামাজের সময় হয়েছে' : tx(lang, 'Adhan time — it’s time to pray')) + (city ? ` — ${city}` : '') }]);
       }
     }
     // the uploaded schedule is about to run out (app not opened for ~4 weeks): one gentle nudge
@@ -86,13 +103,35 @@ for (const [id, s] of Object.entries(cache.subs)) {
       }
     }
   }
+  if (s.ay) {
+    for (const dms of [from, to]) {
+      const t = atHM(dms, tz, 19, 30);
+      if (t > from && t > now - 3 * 3600000 && t <= to && !jobs.some(j => j[0] === id && j[2].kind === 'ayah')) {
+        const A = ayahFor(localDayNo(t, tz), lang); let txt = A.t; if (txt.length > 200) txt = txt.slice(0, 197) + '…';
+        const ref = (lang === 'bn' ? 'সূরা ' : 'Surah ') + A.name + ' ' + (lang === 'bn' ? bnDig(A.s + ':' + A.a) : A.s + ':' + A.a);
+        jobs.push([id, s, { kind: 'ayah', open: 'home', tag: 'ayah', title: '📖 ' + (lang === 'bn' ? 'আজকের আয়াত' : tx(lang, 'Ayah of the day')), body: txt ? `${txt} — ${ref}` : ref }]);
+      }
+    }
+  }
+  if (s.ng) {
+    for (const dms of [from, to]) {
+      const dn = localDayNo(dms, tz), p = localParts(dms, tz), wd = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+      if (wd === 5) { const t = atHM(dms, tz, 11, 0);
+        if (t > from && t > now - 3600000 && t <= to && !jobs.some(j => j[0] === id && j[2].kind === 'nudge'))
+          jobs.push([id, s, { kind: 'nudge', open: 'namaz', tag: 'nudge', title: lang === 'bn' ? '🕌 আজ জুমার দিন' : '🕌 ' + tx(lang, 'It’s Friday — Jumu‘ah today'), body: lang === 'bn' ? 'জুমার নামাজের প্রস্তুতি নিন' : tx(lang, 'Get ready for the Jumu‘ah prayer') }]); }
+      else if (dn % 3 === 0) { const t = atHM(dms, tz, 16, 30);
+        if (t > from && t > now - 3600000 && t <= to && !jobs.some(j => j[0] === id && j[2].kind === 'nudge')) {
+          const N = NUDGE[Math.floor(dn / 3) % NUDGE.length];
+          jobs.push([id, s, { kind: 'nudge', open: N[5], tag: 'nudge', title: N[0] + ' ' + (lang === 'bn' ? N[1] : tx(lang, N[2])), body: lang === 'bn' ? N[3] : tx(lang, N[4]) }]); } }
+    }
+  }
 }
 
 let ok = 0, gone = 0, fail = 0;
 for (let i = 0; i < jobs.length; i += 50) {
   await Promise.all(jobs.slice(i, i + 50).map(async ([id, s, msg]) => {
     if (DRY) { console.log('WOULD SEND', id.slice(0, 8), JSON.stringify(msg)); ok++; return; }
-    try { await webpush.sendNotification(s.s, JSON.stringify(msg), { TTL: msg.kind === 'hadith' ? 6 * 3600 : 1800, urgency: msg.kind === 'hadith' ? 'normal' : 'high' }); ok++; }
+    try { await webpush.sendNotification(s.s, JSON.stringify(msg), { TTL: ['hadith', 'ayah', 'nudge'].includes(msg.kind) ? 6 * 3600 : 1800, urgency: ['hadith', 'ayah', 'nudge'].includes(msg.kind) ? 'normal' : 'high' }); ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { gone++; delete cache.subs[id]; await db.doc('push/' + id).delete().catch(() => {}); }
       else { fail++; console.log('send error', e.statusCode || '', String(e.body || e.message).slice(0, 120)); }
