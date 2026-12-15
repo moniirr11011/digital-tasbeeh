@@ -62,6 +62,19 @@ final class Bridge {
     try { AlarmReceiver.handle(a, ev, true); } catch (Exception e) { /* ignore */ }
   }
 
+  /** arm one alert on its own alarm (kept apart from the daily list, so a refresh of the list cannot remove it) */
+  @JavascriptInterface public boolean testLater(String ev) {
+    try {
+      JSONObject o = new JSONObject(ev);
+      android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService(android.content.Context.ALARM_SERVICE);
+      android.app.PendingIntent p = Scheduler.pi(a, o.optInt("id", 999001), ev);
+      long t = o.optLong("t", System.currentTimeMillis() + 10000);
+      if (Scheduler.exactAllowed(a)) am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, t, p);
+      else am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, t, p);
+      return true;
+    } catch (Exception e) { return false; }
+  }
+
   @JavascriptInterface public void stopAdhan() {
     try { a.startService(new Intent(a, AdhanService.class).setAction(AdhanService.STOP)); } catch (Exception e) { /* ignore */ }
   }

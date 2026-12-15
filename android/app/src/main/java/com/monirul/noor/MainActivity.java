@@ -47,10 +47,10 @@ public class MainActivity extends Activity {
       if (Build.VERSION.SDK_INT >= 30) {
         android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
         v.setPadding(s.left, s.top, s.right, s.bottom);
-      } else {
-        v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+        return WindowInsets.CONSUMED;      // the page must not add the same gaps a second time
       }
-      return in;
+      v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+      return in.consumeSystemWindowInsets();
     });
 
     WebSettings s = web.getSettings();

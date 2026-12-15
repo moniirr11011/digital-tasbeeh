@@ -126,6 +126,7 @@ textarea{font:14px/1.4 monospace;width:100%;min-height:120px;border-radius:12px;
 .bis{font-family:"Amiri Quran",Amiri,serif;font-size:21px;color:var(--gold);direction:rtl;margin-bottom:2px}
 .view[hidden]{display:none}
 .app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html.native #hmInst,html.native [data-st="install"]{display:none!important}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px max(6px,env(safe-area-inset-bottom))}
 .bnav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(540px,100%)}
 .bnav button{min-height:56px;border:0;border-radius:14px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute)}
@@ -2235,7 +2236,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=65;
+const APPVER=66;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -4473,6 +4474,7 @@ function nativeSheet(){const i=nInfo(),row=(ok,t,s,id,btn)=>`<div><b>${ok?'✅':
     ${row(i.notif,L('নোটিফিকেশন','Notifications'),L('আযান ও মনে করিয়ে দেওয়া দেখাতে','Needed to show the azan and reminders'),'nsN',L('অনুমতি দিন','Allow'))}
     ${row(i.exact,L('ঠিক সময়ে অ্যালার্ম','Alarms at the exact minute'),L('আযান যেন এক মিনিটও দেরি না করে (“Alarms & reminders”)','So the azan is never late (“Alarms & reminders”)'),'nsE',L('চালু করুন','Turn on'))}
     ${row(i.fsi,L('পুরো স্ক্রিনে আযান','Full-screen azan'),L('লক স্ক্রিনের ওপর আযানের পাতা দেখাতে','To show the azan page over the lock screen'),'nsF',L('চালু করুন','Turn on'))}
+    <div><b>🔋 ${L('ব্যাটারি: “Unrestricted” ও Autostart','Battery: “Unrestricted” and Autostart')}</b><span>${L('কিছু ফোন (Xiaomi, Oppo, Vivo, Realme, Samsung) অ্যাপ বন্ধ করলে অ্যালার্মও বন্ধ করে দেয়। অ্যাপের সেটিংসে Battery → Unrestricted দিন, আর “Autostart” থাকলে চালু করুন।','Some phones (Xiaomi, Oppo, Vivo, Realme, Samsung) stop an app’s alarms when you close it. In the app’s settings choose Battery → Unrestricted, and switch on “Autostart” if your phone has it.')}</span><button class="onbb" style="margin-top:8px;background:#5b6b73" id="nsB">${L('অ্যাপের সেটিংস খুলুন','Open app settings')}</button></div>
     <div><b>🔔 ${L('এখনই পরীক্ষা করুন','Test it now')}</b><span>${L('ঠিক যেভাবে আসবে সেভাবে — অ্যাপ বন্ধ করেও দেখতে পারেন (১০ সেকেন্ড পরে বাজবে)','Exactly as it will arrive — you can close the app to check (rings after 10 seconds)')}</span>
       <button class="onbb" style="margin-top:8px" id="nsT">${L('১০ সেকেন্ড পরে আযান','Azan in 10 seconds')}</button><button class="onbb" style="margin-top:8px;background:#5b6b73" id="nsR">${L('১০ সেকেন্ড পরে রিমাইন্ডার','Reminder in 10 seconds')}</button></div>
     <div><span>${L('সব নোটিফিকেশন একসাথে বন্ধ/চালু করতে নিচের সুইচগুলো ব্যবহার করুন। অ্যাপ সংস্করণ ','Use the switches below to turn each alert on or off. App version ')}${esc(i.v||'')}</span></div></div>`);
@@ -4481,8 +4483,9 @@ function nativeSheet(){const i=nInfo(),row=(ok,t,s,id,btn)=>`<div><b>${ok?'✅':
   const tst=k=>{const t=Date.now()+10000,p=FARD.find(x=>+timesFor(new Date())[x]>Date.now())||'fajr',name=L(...NZN[p]),az=azCfg(),v=azVoice(az.snd),mode=azMode()==='off'?'pop':azMode();
     const e=k==='azan'?{id:999001,t,k:'azan',tag:'azan',open:'namaz',p,mode,lang:S.lang==='bn'?'bn':'en',voice:p==='fajr'&&az.fajrAz!==false?'khalaf-fajr':(v?v[3].replace(/^azan\//,'').replace(/\.mp3$/,''):'khalaf-1'),title:'🕌 '+name+' · '+L('পরীক্ষা','test'),body:L('আযানের সময় — নামাজের সময় হয়েছে','Adhan time — it’s time to pray'),fsTitle:name+' · '+L('পরীক্ষা','test'),fsSub:L('নামাজের সময় হয়েছে','It’s time to pray')}
       :{id:999002,t,k:'note',tag:'pre',open:'namaz',lang:S.lang==='bn'?'bn':'en',title:'⏰ '+L(name+' — আর ১০ মিনিট (পরীক্ষা)',name+' in 10 minutes (test)'),body:L(RMH[p].b,RMH[p].e)+' — '+L(RMH[p].rb,RMH[p].re)};
-    const cur=(window.__nativeEvents||[]).filter(x=>x.id<999000);window.IbadahNative.schedule(JSON.stringify(cur.concat([e])));closeSheet();toast(L('১০ সেকেন্ড পরে আসবে — চাইলে অ্যাপ বন্ধ করুন','Coming in 10 seconds — close the app if you like'))};
-  b('nsT',()=>tst('azan'));b('nsR',()=>tst('note'))}
+    if(!nInfo().exact){toast(L('আগে “ঠিক সময়ে অ্যালার্ম” চালু করুন','First turn on “Alarms at the exact minute”'));return}
+    if(window.IbadahNative.testLater)window.IbadahNative.testLater(JSON.stringify(e));else{const cur=(window.__nativeEvents||[]).filter(x=>x.id<999000);window.IbadahNative.schedule(JSON.stringify(cur.concat([e])))}closeSheet();toast(L('১০ সেকেন্ড পরে আসবে — চাইলে অ্যাপ বন্ধ করুন','Coming in 10 seconds — close the app if you like'))};
+  b('nsB',()=>{window.IbadahNative.appSettings()});b('nsT',()=>tst('azan'));b('nsR',()=>tst('note'))}
 if(NATIVE){window.nativeOpen=v=>{if($('v-'+v))show(v)};
   window.nativeBack=()=>{try{if(!$('qSheet').hidden){closeSheet();return true}if($('azOv')&&!$('azOv').hidden){$('azOv').hidden=true;azStopSound();return true}if(S.view!=='home'){show('home');return true}}catch(e){}return false};
   window.nativeChanged=()=>{try{if(S.view==='settings')renderSettings()}catch(e){}nativeSync()};window.nativeSync=nativeSync;window.nativeSheet=nativeSheet;
