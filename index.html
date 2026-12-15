@@ -2210,6 +2210,12 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 
 <script>
 {
+/* Native Android app: Android itself handles notifications, alarms and the adhan (window.IbadahNative). */
+const NATIVE=!!(window.IbadahNative&&window.IbadahNative.info);
+const nInfo=()=>{try{return JSON.parse(window.IbadahNative.info())}catch(e){return {}}};
+if(NATIVE&&!('Notification' in window)){window.Notification={get permission(){return nInfo().notif?'granted':'default'},
+  requestPermission(){return new Promise(res=>{try{window.IbadahNative.askNotif()}catch(e){}let n=0;const t=setInterval(()=>{if(nInfo().notif||++n>120){clearInterval(t);res(nInfo().notif?'granted':'default')}},500)})}}}
+if(NATIVE&&!navigator.share){try{navigator.share=async d=>{window.IbadahNative.share((d&&d.title)||'Ibadah 360',[d&&d.text,d&&d.url].filter(Boolean).join('\n'))}}catch(e){}}
 if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nf');
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
 /* languages: Bangla and English are built in; the others are dictionaries keyed by the English text (lang/<code>.json), kept on the phone after the first download */
@@ -2229,7 +2235,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=64;
+const APPVER=65;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2546,7 +2552,7 @@ function openMeth(){const auto=autoMeth(),cur=S.pmeth&&PMETH[S.pmeth]?S.pmeth:'a
   $('qShB').onclick=e=>{const b=e.target.closest('[data-pm],[data-asr]');if(!b)return;if(b.dataset.pm)S.pmeth=b.dataset.pm==='auto'?'':b.dataset.pm;if(b.dataset.asr)S.asr=b.dataset.asr;save();locChanged();openMeth()}}
 const nm=k=>(PN.find(x=>x[0]===k)||[k,k])[1];
 function nmDay(k){return S.nm[k]||{}}
-function toggleNm(day,p){S.nm[day]=S.nm[day]||{};S.nm[day][p]=S.nm[day][p]?0:1;save();renderNamaz();nmMirror()}
+function toggleNm(day,p){S.nm[day]=S.nm[day]||{};S.nm[day][p]=S.nm[day][p]?0:1;save();renderNamaz();nmMirror();nativePrayed()}
 function nmStreak(){let n=0,d=new Date();const full=k=>FARD.every(p=>nmDay(k)[p]);if(!full(dk(d)))d.setDate(d.getDate()-1);while(full(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
 let tick=null;
 /* namaz banner: current period, its time range, and a drawn sky scene that changes with the waqt */
@@ -3121,7 +3127,7 @@ function renderSettings(){sjCard();if($('stUname'))$('stUname').textContent=S.un
   {const m=azMode();document.querySelectorAll('#stAzMode [data-st]').forEach(b=>{const on=b.dataset.st==='azm-'+m;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)});
    const np='Notification' in window?Notification.permission:'na',pl=$('stNotif');pl.className='pill '+({granted:'ok',denied:'bad',default:'wait'}[np]||'');pl.textContent={granted:L('অনুমতি আছে ✓','Allowed ✓'),denied:L('বন্ধ','Blocked'),default:L('অনুমতি দিন','Allow'),na:L('নেই','N/A')}[np];
    $('stNotifS').textContent={granted:L('আযান ও মনে করিয়ে দেওয়া পৌঁছাবে','Azan and reminders can reach you'),denied:L('ফোনের সেটিংস থেকে চালু করতে চাপুন','Tap to see how to turn it on'),default:L('আযান পেতে চাপুন ও “Allow” দিন','Tap and choose “Allow” to get the azan'),na:''}[np];
-   $('stAzHint').textContent=m==='off'?L('আযান বন্ধ — শুধু অ্যাপে নামাজের সময় দেখাবে।','Azan is off — prayer times show only inside the app.'):(m==='full'?L('নামাজের সময় হলে আযানের পাতা পুরো স্ক্রিনে খুলবে ও আযান বাজবে।','At prayer time the azan page opens full-screen and the azan plays.'):L('নামাজের সময় হলে ছোট পপ-আপ আসবে ও আযান বাজবে।','At prayer time a small pop-up appears and the azan plays.'))+' '+L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে কাজ করে; অ্যাপ পুরোপুরি বন্ধ থাকলে ফোন আযান বাজাতে দেয় না।','Works while the app is open or recently used; when the app is fully closed the phone does not let it play.')}
+   $('stAzHint').textContent=m==='off'?L('আযান বন্ধ — শুধু অ্যাপে নামাজের সময় দেখাবে।','Azan is off — prayer times show only inside the app.'):(m==='full'?L('নামাজের সময় হলে আযানের পাতা পুরো স্ক্রিনে খুলবে ও আযান বাজবে।','At prayer time the azan page opens full-screen and the azan plays.'):L('নামাজের সময় হলে ছোট পপ-আপ আসবে ও আযান বাজবে।','At prayer time a small pop-up appears and the azan plays.'))+' '+(NATIVE?L('অ্যাপ বন্ধ থাকলেও আযান বাজবে।','The azan plays even when the app is closed.'):L('অ্যাপ খোলা বা সম্প্রতি ব্যবহৃত থাকলে কাজ করে; অ্যাপ পুরোপুরি বন্ধ থাকলে ফোন আযান বাজাতে দেয় না।','Works while the app is open or recently used; when the app is fully closed the phone does not let it play.'))}
   if($('stLang'))$('stLang').textContent=langLabel();
   {const c=pnCfg(),np='Notification' in window?Notification.permission:'na',ok=np==='granted'&&pushOK();$('stPnP').setAttribute('aria-pressed',!!c.pray);$('stPnH').setAttribute('aria-pressed',!!c.had);$('stPnA').setAttribute('aria-pressed',!!c.ay);$('stPnN').setAttribute('aria-pressed',!!c.ng);$('stPnR').setAttribute('aria-pressed',!!c.pre);$('stPnC').setAttribute('aria-pressed',!!c.chk);$('stPnQ').setAttribute('aria-pressed',!!c.qr);
    const why=!pushOK()?L('এই ফোনে সম্ভব নয়','Not possible on this phone'):np!=='granted'?L('আগে নোটিফিকেশনের অনুমতি দিন','Allow notifications first'):'';
@@ -3146,7 +3152,7 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='rmd')openRmd();
   else if(k==='loc')openLocPicker();
   else if(k.startsWith('azm-'))setAzMode(k.slice(4));
-  else if(k==='notif'){if('Notification' in window&&Notification.permission==='granted')notifManage();else notifAsk()}
+  else if(k==='notif'){if(NATIVE)nativeSheet();else if('Notification' in window&&Notification.permission==='granted')notifManage();else notifAsk()}
   else if(k==='pnpray'||k==='pnhad'||k==='pnay'||k==='pnng'||k==='pnpre'||k==='pnchk'||k==='pnqr'){const c=pnCfg(),f={pnpray:'pray',pnhad:'had',pnay:'ay',pnng:'ng',pnpre:'pre',pnchk:'chk',pnqr:'qr'}[k];c[f]=!c[f];S.pn=c;save();renderSettings();if(c[f]&&'Notification' in window&&Notification.permission!=='granted')notifAsk().then(()=>pushSync(true));else pushSync(true)}
   else if(k==='lang')openLang();
   else if(k==='locauto'){if(S.loc.gps&&S.locAuto!==false){S.locAuto=false;save();renderSettings();toast(L('শহর স্থির রাখা হলো: ','City fixed: ')+locName())}else askLoc().then(()=>renderSettings())}
@@ -4362,7 +4368,7 @@ function azFromNote(p){if(!FARD.includes(p))return;const n=new Date(),at=timesFo
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.az)azFromNote(e.data.az)});
 {const q=new URLSearchParams(location.search).get('az');if(q)setTimeout(()=>azFromNote(q),1500)}
 // check every 15 s: fire once per prayer per day, within 3 minutes of its start (so a phone waking from sleep still gets it)
-function azCheck(){const c=azCfg();if(!c.on||!(S.consent&&S.consent.v===1))return;const n=new Date(),T=timesFor(n);
+function azCheck(){if(NATIVE)return;const c=azCfg();if(!c.on||!(S.consent&&S.consent.v===1))return;const n=new Date(),T=timesFor(n);
   for(const p of FARD){const at=T[p];if(!c.p[p])continue;const k=dk(n)+'-'+p;if(n>=at&&n-at<180000&&S.azLast!==k){S.azLast=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}azShow(p,at);break}}}
 setInterval(azCheck,15000);setTimeout(azCheck,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)azCheck()});
 $('azStop').onclick=azClose;$('azX').onclick=azClose;$('azMute').onclick=()=>{azStopSound();$('azTap').hidden=true};$('azQ').onclick=()=>{azClose();show('quran')};$('azK').onclick=()=>{azClose();show('qibla')};
@@ -4410,7 +4416,7 @@ function notifLabel(){if(!('Notification' in window))return L('এই ফোন�
 /* ---------- push notifications (prayer times + hadith of the day), delivered even when the app is closed.
    Privacy: the phone uploads only a notification address, its time zone, language and the next 30 days of prayer times — never the location. */
 const VAPIDK='BO442xqh30OZ64aMpwxa9NuWUSZ_Uul-Yg8JHLO5rAtbCNixevdqslY61OIUUjjmuxNOz81IspCDWs00LzWjMH8';
-const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!(window.crypto&&crypto.subtle);
+const pushOK=()=>NATIVE||'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!(window.crypto&&crypto.subtle);
 const pnCfg=()=>Object.assign({pray:true,pre:true,chk:true,had:true,ay:true,qr:true,ng:true},S.pn||{});
 function nmMirror(){try{caches.open('ib-state').then(c=>c.put('nm',new Response(JSON.stringify({d:today(),p:nmDay(today())}))))}catch(e){}}setTimeout(nmMirror,3000);
 async function sha40(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,40)}
@@ -4418,7 +4424,7 @@ const b64u=t=>{const q='='.repeat((4-t.length%4)%4),b=atob((t+q).replace(/-/g,'+
 function pushSched(){const out=[],now=Date.now();for(let i=0;i<30;i++){const d=new Date(now+i*864e5),t=timesFor(d),fri=tzParts(t.dhuhr,locTZ())&&new Date(t.dhuhr).toLocaleDateString('en-US',{timeZone:locTZ(),weekday:'short'})==='Fri';
   for(const k of ['fajr','dhuhr','asr','maghrib','isha']){const ms=+t[k];if(ms>now-40*60000)out.push([k==='dhuhr'&&fri?'jumuah':k,Math.round(ms/60000)])}}return out}
 let pushBusy=false;
-async function pushSync(force){if(pushBusy||!pushOK()||Notification.permission!=='granted'||!S.loc)return;pushBusy=true;
+async function pushSync(force){if(NATIVE){nativeSync();return}if(pushBusy||!pushOK()||Notification.permission!=='granted'||!S.loc)return;pushBusy=true;
   try{const c=pnCfg(),reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
     if(!sub){if(!c.pray&&!c.had&&!c.pre&&!c.chk&&!c.ay&&!c.qr&&!c.ng)return;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPIDK)})}
     const l=S.loc,data={v:1,adm:!!(S.adk&&S.adk.m),ade:!!(S.adk&&S.adk.e),s:sub.toJSON(),tz:locTZ(),lang:S.lang||'en',city:l.en||l.name||'',cityBn:l.bn||'',pray:!!c.pray,pre:!!c.pre,chk:!!c.chk,qr:!!c.qr,had:!!c.had,ay:!!c.ay,ng:!!c.ng,sch:(c.pray||c.pre||c.chk||(S.adk&&(S.adk.m||S.adk.e)))?pushSched():[]};
@@ -4428,6 +4434,62 @@ async function pushSync(force){if(pushBusy||!pushOK()||Notification.permission!=
     const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/push/${id}?key=${FB_CFG.apiKey}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(data)},u:{integerValue:String(Date.now())}}})});
     if(r.ok)localStorage.setItem('pushH',h)}catch(e){}finally{pushBusy=false}}
 setTimeout(()=>pushSync(),5000);window.pushSync=pushSync;
+/* ---------- Native Android app: hand the coming alerts to Android ---------- */
+const N_NUDGE=[['📿','আজ কিছু যিকির করেছেন?','A moment for dhikr','সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার — তাসবিহ খুলুন','SubhanAllah, Alhamdulillah, Allahu Akbar — open the tasbih','tasbih'],
+  ['🤲','দোয়া ও যিকির','Dua and dhikr','সকাল-সন্ধ্যার আযকার একবার দেখে নিন','Take a moment for your daily adhkar','adhkar'],
+  ['✨','আল্লাহর ৯৯ নাম','The 99 Names of Allah','আজ একটি নাম ও তার অর্থ জেনে নিন','Learn one Name and its meaning today','names']];
+let nSyncBusy=false;
+async function nativeSync(){if(!NATIVE||nSyncBusy||!S.loc)return;nSyncBusy=true;
+  try{const c=pnCfg(),az=azCfg(),mode=azMode(),lang=S.lang==='bn'?'bn':'en',ev=[],now=Date.now(),cut=s=>s.length>220?s.slice(0,217)+'…':s;
+    const voice=p=>{if(p==='fajr'&&az.fajrAz!==false)return 'khalaf-fajr';const v=azVoice(az.snd);return v?v[3].replace(/^azan\//,'').replace(/\.mp3$/,''):(az.snd==='chime'?'':'khalaf-1')};
+    let HD=null;if(c.had){try{HADITH=HADITH||await getJSON('hadith.json');HD=HADITH}catch(e){}}
+    if(c.ay){try{await loadQuran()}catch(e){}}
+    for(let i=0;i<8;i++){const d=new Date(now+i*864e5),day=new Date(d.getFullYear(),d.getMonth(),d.getDate()),dn=dayNo(d),T=timesFor(d),fri=day.getDay()===5,base=(dn%20000)*100;
+      const at=(h,m)=>new Date(day.getFullYear(),day.getMonth(),day.getDate(),h,m).getTime();
+      const add=(slot,t,o)=>{if(t>now)ev.push(Object.assign({id:base+slot,t:Math.round(t),lang},o))};
+      FARD.forEach((p,pi)=>{const t=+T[p];if(!t)return;const jm=p==='dhuhr'&&fri,name=jm?L('জুমা','Jumu’ah'):L(...NZN[p]),tm=hm(T[p]).replace(/[⁦⁩]/g,''),city=locName();
+        if(c.pre){const r=RMH[jm?'jumua':p];if(r)add(1+pi*4,t-600000,{k:'note',tag:'pre',open:'namaz',title:'⏰ '+L(name+' — আর ১০ মিনিট · ',name+' in 10 minutes · ')+tm,body:cut(L(r.b,r.e))+' — '+L(r.rb,r.re)})}
+        const ring=mode!=='off'&&az.p&&az.p[p],vc=voice(p);
+        if(ring&&vc)add(2+pi*4,t,{k:'azan',tag:'azan',open:'namaz',p,mode,voice:vc,title:'🕌 '+name+' · '+tm,body:L('আযানের সময় — নামাজের সময় হয়েছে','Adhan time — it’s time to pray')+(city?' — '+city:''),fsTitle:name+' · '+tm,fsSub:L('নামাজের সময় হয়েছে','It’s time to pray')+(city?' · '+city:'')});
+        else if(c.pray||ring)add(2+pi*4,t,{k:'note',tag:'pray',open:'namaz',title:'🕌 '+name+' · '+tm,body:L('আযানের সময় — নামাজের সময় হয়েছে','Adhan time — it’s time to pray')+(city?' — '+city:'')});
+        if(c.chk)add(3+pi*4,t+1200000,{k:'chk',tag:'chk',open:'namaz',p,day:dk(day),title:'🤲 '+L(name+(name.endsWith('া')?'র':'ের')+' নামাজ পড়েছেন?','Have you prayed '+name+'?'),body:L('না পড়ে থাকলে এখনো সময় আছে — এখনই পড়ে নিন। পড়ে থাকলে অ্যাপে টিক দিন।','If not, there is still time: pray now. If you have, tick it in the app.')});
+        if(S.adk&&((S.adk.m&&p==='fajr')||(S.adk.e&&p==='asr')))add(4+pi*4,t+(p==='fajr'?20:15)*60000,{k:'note',tag:'adk',open:'adhkar',title:p==='fajr'?'🌅 '+L('সকালের আযকার','Morning adhkar'):'🌇 '+L('সন্ধ্যার আযকার','Evening adhkar'),body:L('আযকার পড়ার সময় — অ্যাপ খুলে শুরু করুন','Time for your adhkar — open the app to begin')})});
+      if(c.had&&HD){const x=HD[hdPick(dn,HD.length)],ref=(x.c==='bukhari'?L('সহিহ বুখারি ','Sahih al-Bukhari '):L('সহিহ মুসলিম ','Sahih Muslim '))+bn(x.n);
+        add(30,at(9,0),{k:'note',ch:'daily',tag:'hadith',open:'home',title:'📜 '+L('আজকের হাদিস','Hadith of the day'),body:cut(L(x.b,x.e))+' — '+ref})}
+      if(c.ay&&typeof QURAN!=='undefined'&&QURAN){try{let g=(dn*2654435761)%6236;if(g<0)g+=6236;const s=qStart.findIndex((st,k)=>g>=st&&(k===113||g<qStart[k+1]))+1,a=g-qStart[s-1]+1;
+          let tr='';try{tr=(await getJSON('tr/'+(lang==='bn'?'zhoque':'kanz')+'/'+s+'.json'))[a-1]}catch(e){}
+          add(31,at(19,30),{k:'note',ch:'daily',tag:'ayah',open:'home',title:'📖 '+L('আজকের আয়াত','Ayah of the day'),body:(tr?cut(tr)+' — ':'')+L('সূরা ','Surah ')+QURAN[s-1][1]+' '+bn(s)+':'+bn(a)})}catch(e){}}
+      if(c.qr)add(32,at(21,0),{k:'note',ch:'daily',tag:'quran',open:'quran',title:L('📖 আজ কুরআন পড়েছেন?','📖 Time for the Quran'),body:L('কয়েকটি আয়াত হলেও পড়ুন — যেখানে থেমেছিলেন সেখান থেকে শুরু করুন','Read even a few ayat today — pick up where you left off')});
+      if(c.ng){if(fri)add(33,at(11,0),{k:'note',ch:'daily',tag:'nudge',open:'namaz',title:L('🕌 আজ জুমার দিন','🕌 It’s Friday — Jumu‘ah today'),body:L('জুমার নামাজের প্রস্তুতি নিন','Get ready for the Jumu‘ah prayer')});
+        else if(dn%3===0){const N=N_NUDGE[Math.floor(dn/3)%N_NUDGE.length];add(33,at(16,30),{k:'note',ch:'daily',tag:'nudge',open:N[5],title:N[0]+' '+L(N[1],N[2]),body:L(N[3],N[4])})}}}
+    window.IbadahNative.schedule(JSON.stringify(ev));nativePrayed();window.__nativeEvents=ev;
+  }catch(e){window.__nativeErr=String(e)}finally{nSyncBusy=false}}
+function nativePrayed(){if(!NATIVE)return;try{window.IbadahNative.setPrayed(today(),FARD.filter(p=>nmDay(today())[p]).join(','))}catch(e){}}
+function nativeTheme(){if(!NATIVE)return;try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[15,31,38],hex='#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('');
+  window.IbadahNative.theme(document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),hex)}catch(e){}}
+/* permissions + "test it now" for the native app */
+function nativeSheet(){const i=nInfo(),row=(ok,t,s,id,btn)=>`<div><b>${ok?'✅':'⚠️'} ${t}</b><span>${s}</span>${ok?'':`<button class="onbb" style="margin-top:8px" id="${id}">${btn}</button>`}</div>`;
+  openSheet(L('আযান ও নোটিফিকেশন — ফোনের অনুমতি','Azan & notifications — phone permissions'),`<div class="nzlist" data-notr>
+    ${row(i.notif,L('নোটিফিকেশন','Notifications'),L('আযান ও মনে করিয়ে দেওয়া দেখাতে','Needed to show the azan and reminders'),'nsN',L('অনুমতি দিন','Allow'))}
+    ${row(i.exact,L('ঠিক সময়ে অ্যালার্ম','Alarms at the exact minute'),L('আযান যেন এক মিনিটও দেরি না করে (“Alarms & reminders”)','So the azan is never late (“Alarms & reminders”)'),'nsE',L('চালু করুন','Turn on'))}
+    ${row(i.fsi,L('পুরো স্ক্রিনে আযান','Full-screen azan'),L('লক স্ক্রিনের ওপর আযানের পাতা দেখাতে','To show the azan page over the lock screen'),'nsF',L('চালু করুন','Turn on'))}
+    <div><b>🔔 ${L('এখনই পরীক্ষা করুন','Test it now')}</b><span>${L('ঠিক যেভাবে আসবে সেভাবে — অ্যাপ বন্ধ করেও দেখতে পারেন (১০ সেকেন্ড পরে বাজবে)','Exactly as it will arrive — you can close the app to check (rings after 10 seconds)')}</span>
+      <button class="onbb" style="margin-top:8px" id="nsT">${L('১০ সেকেন্ড পরে আযান','Azan in 10 seconds')}</button><button class="onbb" style="margin-top:8px;background:#5b6b73" id="nsR">${L('১০ সেকেন্ড পরে রিমাইন্ডার','Reminder in 10 seconds')}</button></div>
+    <div><span>${L('সব নোটিফিকেশন একসাথে বন্ধ/চালু করতে নিচের সুইচগুলো ব্যবহার করুন। অ্যাপ সংস্করণ ','Use the switches below to turn each alert on or off. App version ')}${esc(i.v||'')}</span></div></div>`);
+  const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  b('nsN',()=>{window.IbadahNative.askNotif()});b('nsE',()=>{window.IbadahNative.askExact()});b('nsF',()=>{window.IbadahNative.askFullScreen()});
+  const tst=k=>{const t=Date.now()+10000,p=FARD.find(x=>+timesFor(new Date())[x]>Date.now())||'fajr',name=L(...NZN[p]),az=azCfg(),v=azVoice(az.snd),mode=azMode()==='off'?'pop':azMode();
+    const e=k==='azan'?{id:999001,t,k:'azan',tag:'azan',open:'namaz',p,mode,lang:S.lang==='bn'?'bn':'en',voice:p==='fajr'&&az.fajrAz!==false?'khalaf-fajr':(v?v[3].replace(/^azan\//,'').replace(/\.mp3$/,''):'khalaf-1'),title:'🕌 '+name+' · '+L('পরীক্ষা','test'),body:L('আযানের সময় — নামাজের সময় হয়েছে','Adhan time — it’s time to pray'),fsTitle:name+' · '+L('পরীক্ষা','test'),fsSub:L('নামাজের সময় হয়েছে','It’s time to pray')}
+      :{id:999002,t,k:'note',tag:'pre',open:'namaz',lang:S.lang==='bn'?'bn':'en',title:'⏰ '+L(name+' — আর ১০ মিনিট (পরীক্ষা)',name+' in 10 minutes (test)'),body:L(RMH[p].b,RMH[p].e)+' — '+L(RMH[p].rb,RMH[p].re)};
+    const cur=(window.__nativeEvents||[]).filter(x=>x.id<999000);window.IbadahNative.schedule(JSON.stringify(cur.concat([e])));closeSheet();toast(L('১০ সেকেন্ড পরে আসবে — চাইলে অ্যাপ বন্ধ করুন','Coming in 10 seconds — close the app if you like'))};
+  b('nsT',()=>tst('azan'));b('nsR',()=>tst('note'))}
+if(NATIVE){window.nativeOpen=v=>{if($('v-'+v))show(v)};
+  window.nativeBack=()=>{try{if(!$('qSheet').hidden){closeSheet();return true}if($('azOv')&&!$('azOv').hidden){$('azOv').hidden=true;azStopSound();return true}if(S.view!=='home'){show('home');return true}}catch(e){}return false};
+  window.nativeChanged=()=>{try{if(S.view==='settings')renderSettings()}catch(e){}nativeSync()};window.nativeSync=nativeSync;window.nativeSheet=nativeSheet;
+  setTimeout(nativeSync,3500);setTimeout(nativeTheme,800);setInterval(nativeTheme,4000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)nativeSync()});
+  document.documentElement.classList.add('native')}
+
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.open&&$('v-'+d.open))show(d.open)});
 {const o=new URLSearchParams(location.search).get('open');if(o&&/^[a-z]+$/.test(o))setTimeout(()=>{if($('v-'+o))show(o)},300)}
 
