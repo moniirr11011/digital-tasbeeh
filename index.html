@@ -2228,7 +2228,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=60;
+const APPVER=61;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -3139,7 +3139,7 @@ $('v-settings').addEventListener('click',async e=>{
   else if(k==='rmd')openRmd();
   else if(k==='loc')openLocPicker();
   else if(k.startsWith('azm-'))setAzMode(k.slice(4));
-  else if(k==='notif')notifAsk();
+  else if(k==='notif'){if('Notification' in window&&Notification.permission==='granted')notifManage();else notifAsk()}
   else if(k==='pnpray'||k==='pnhad'||k==='pnay'||k==='pnng'||k==='pnpre'||k==='pnchk'||k==='pnqr'){const c=pnCfg(),f={pnpray:'pray',pnhad:'had',pnay:'ay',pnng:'ng',pnpre:'pre',pnchk:'chk',pnqr:'qr'}[k];c[f]=!c[f];S.pn=c;save();renderSettings();if(c[f]&&'Notification' in window&&Notification.permission!=='granted')notifAsk().then(()=>pushSync(true));else pushSync(true)}
   else if(k==='lang')openLang();
   else if(k==='locauto'){if(S.loc.gps&&S.locAuto!==false){S.locAuto=false;save();renderSettings();toast(L('শহর স্থির রাখা হলো: ','City fixed: ')+locName())}else askLoc().then(()=>renderSettings())}
@@ -4395,6 +4395,9 @@ function openAzan(){const c=azCfg();
 async function notifAsk(){if(!('Notification' in window)){toast(L('এই ফোনে নোটিফিকেশন নেই','Notifications are not available on this phone'));return 'na'}
   if(Notification.permission==='denied'){notifHelp();return 'denied'}
   try{const r=await Notification.requestPermission();renderSettings();if(r==='granted'){S.permFU=null;save();toast(L('নোটিফিকেশন চালু হয়েছে','Notifications are on'));pushSync(true)}else if(r==='denied')notifHelp();return r}catch(e){return 'err'}}
+function notifManage(){const c=pnCfg(),any=['pray','pre','chk','had','ay','qr','ng'].some(f=>c[f]);
+  openSheet(L('নোটিফিকেশনের অনুমতি','Notification permission'),`<div class="nzlist" data-notr><div><b>${L('অনুমতি দেওয়া আছে ✓','Allowed ✓')}</b><span>${L('এই অনুমতি ফোন নিজে রাখে — অ্যাপের ভেতর থেকে তা তুলে নেওয়া যায় না। নিচের বোতামে এই অ্যাপের সব নোটিফিকেশন একসাথে বন্ধ বা চালু করতে পারেন।','The phone itself holds this permission — an app cannot take it back from inside. Use the button below to switch all of this app’s notifications off or on together.')}</span></div><div><b>${L('ফোন থেকে পুরোপুরি বন্ধ করতে','To block it completely from the phone')}</b><span>${L('ফোনের Settings → Apps → Ibadah 360 → Notifications → বন্ধ করুন','Phone Settings → Apps → Ibadah 360 → Notifications → turn off')}</span></div></div><button class="onbb" id="nmTg">${any?L('🔕 সব নোটিফিকেশন বন্ধ করুন','🔕 Turn off all notifications'):L('🔔 সব নোটিফিকেশন চালু করুন','🔔 Turn on all notifications')}</button>`);
+  $('nmTg').onclick=()=>{const v=!any,n=pnCfg();['pray','pre','chk','had','ay','qr','ng'].forEach(f=>n[f]=v);S.pn=n;save();closeSheet();renderSettings();pushSync(true);toast(v?L('সব নোটিফিকেশন চালু','All notifications on'):L('সব নোটিফিকেশন বন্ধ','All notifications off'))}}
 function notifHelp(){openSheet(L('নোটিফিকেশন বন্ধ আছে','Notifications are turned off'),`<div class="nzlist" data-notr><div><b>${L('ফোনের সেটিংস থেকে চালু করুন','Turn them on in your phone settings')}</b><span>${L('১. ফোনের Settings খুলুন<br>২. Apps → Ibadah 360 → Notifications<br>৩. “Allow notifications” চালু করুন<br>৪. অ্যাপে ফিরে আসুন — সেটিংসে “অনুমতি আছে” দেখাবে','1. Open your phone’s Settings<br>2. Apps → Ibadah 360 → Notifications<br>3. Turn on “Allow notifications”<br>4. Come back to the app — Settings will show “Allowed”')}</span></div></div><button class="onbb" id="nhOk">${L('ঠিক আছে','OK')}</button>`);$('nhOk').onclick=closeSheet}
 function notifLabel(){if(!('Notification' in window))return L('এই ফোনে নেই','Not available');return {granted:L('অনুমতি আছে','Allowed'),denied:L('বন্ধ','Blocked')}[Notification.permission]||L('অনুমতি চাওয়া হয়নি','Not asked yet')}
 /* ---------- push notifications (prayer times + hadith of the day), delivered even when the app is closed.
