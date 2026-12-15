@@ -8,6 +8,10 @@ on:
         description: Send a test notification to every device
         type: boolean
         default: false
+      only:
+        description: With test - only the device whose id starts with this
+        type: string
+        default: ''
 concurrency:
   group: push
   cancel-in-progress: false
@@ -34,6 +38,7 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
           TEST: ${{ inputs.test && '1' || '' }}
+          ONLY: ${{ inputs.only }}
       - name: Save subscriber cache
         if: always()
         uses: actions/cache/save@v4

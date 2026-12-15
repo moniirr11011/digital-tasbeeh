@@ -165,7 +165,11 @@ for (const [id, s] of Object.entries(cache.subs)) {
 }
 
 const TEST = process.env.TEST === '1';   // manual run with "test" ticked: one test notification to every device, nothing else
-if (TEST) { jobs.length = 0;
+const ONLY = (process.env.ONLY || '').trim();   // with TEST: send a plainly-labelled test to the one device whose id starts with this
+if (TEST && ONLY) { jobs.length = 0;
+  for (const [id, s] of Object.entries(cache.subs)) if (id.startsWith(ONLY) && s && s.s && s.s.endpoint)
+    jobs.push([id, s, { kind: 'test', open: 'home', tag: 'test' + ONLY, title: '🕌 Ibadah 360 — test ' + ONLY.slice(0, 2).toUpperCase(), body: 'Test notification ' + ONLY.slice(0, 2).toUpperCase() + ' · ' + new Date(now).toISOString().slice(11, 16) + ' UTC' }]);
+} else if (TEST) { jobs.length = 0;
   for (const [id, s] of Object.entries(cache.subs)) { if (!s || !s.s || !s.s.endpoint) continue; const bn = (s.lang || 'en') === 'bn';
     const tz = s.tz || 'UTC', lang = s.lang || 'en', A = ayahFor(localDayNo(now, tz), lang); let txt = A.t; if (txt.length > 200) txt = txt.slice(0, 197) + '…';
     const ref = (bn ? 'সূরা ' : 'Surah ') + A.name + ' ' + (bn ? bnDig(A.s + ':' + A.a) : A.s + ':' + A.a);
