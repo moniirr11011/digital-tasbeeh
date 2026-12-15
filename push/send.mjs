@@ -130,7 +130,9 @@ for (const [id, s] of Object.entries(cache.subs)) {
 const TEST = process.env.TEST === '1';   // manual run with "test" ticked: one test notification to every device, nothing else
 if (TEST) { jobs.length = 0;
   for (const [id, s] of Object.entries(cache.subs)) { if (!s || !s.s || !s.s.endpoint) continue; const bn = (s.lang || 'en') === 'bn';
-    jobs.push([id, s, { kind: 'test', open: 'home', tag: 'test', title: '🕌 Ibadah 360', body: bn ? 'নোটিফিকেশন চালু আছে ✓ নামাজের সময় এখানে জানানো হবে' : 'Notifications are working ✓ Prayer times will arrive here' }]); } }
+    const tz = s.tz || 'UTC', lang = s.lang || 'en', A = ayahFor(localDayNo(now, tz), lang); let txt = A.t; if (txt.length > 200) txt = txt.slice(0, 197) + '…';
+    const ref = (bn ? 'সূরা ' : 'Surah ') + A.name + ' ' + (bn ? bnDig(A.s + ':' + A.a) : A.s + ':' + A.a);
+    jobs.push([id, s, { kind: 'ayah', open: 'home', tag: 'ayah', title: '📖 ' + (bn ? 'আজকের আয়াত' : tx(lang, 'Ayah of the day')), body: txt ? `${txt} — ${ref}` : ref }]); } }
 for (const [id, s, m] of jobs) console.log('job', id.slice(0, 6), m.kind, s.city || '', s.lang || '');
 let ok = 0, gone = 0, fail = 0;
 for (let i = 0; i < jobs.length; i += 50) {
