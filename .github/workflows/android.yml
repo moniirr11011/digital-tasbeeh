@@ -1,0 +1,33 @@
+name: Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+concurrency:
+  group: android
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+      - name: Build the test app
+        run: gradle -p android :app:assembleDebug --no-daemon --stacktrace
+      - name: Publish the test app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ibadah360-test.apk
+          gh release view native-test >/dev/null 2>&1 || gh release create native-test --prerelease --title "Ibadah 360 — native test build" --notes "Test build of the native Android app. Installs beside the Play Store app as “Ibadah 360 test”."
+          gh release upload native-test ibadah360-test.apk --clobber

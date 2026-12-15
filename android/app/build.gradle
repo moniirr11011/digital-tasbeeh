@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+// Ibadah 360 — native Android app. The screens are the same web app; everything that must work while the
+// app is closed (adhan sound, full-screen adhan, reminders) is done by Android itself in the Java code.
+android {
+  namespace 'com.monirul.noor'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'com.monirul.noor'
+    minSdk 26
+    targetSdk 36
+    versionCode 20
+    versionName '2.0.0'
+  }
+  signingConfigs {
+    debug { storeFile file('../test.keystore'); storePassword 'android'; keyAlias 'test'; keyPassword 'android' }
+    release {
+      if (System.getenv('KS_FILE')) {
+        storeFile file(System.getenv('KS_FILE')); storePassword System.getenv('KS_PASS')
+        keyAlias System.getenv('KS_ALIAS'); keyPassword System.getenv('KEY_PASS')
+      }
+    }
+  }
+  buildTypes {
+    debug {                       // test build: installs beside the Play Store app
+      applicationIdSuffix '.dev'; versionNameSuffix '-test'
+      resValue 'string', 'app_name', 'Ibadah 360 test'
+      signingConfig signingConfigs.debug
+    }
+    release {
+      minifyEnabled false
+      resValue 'string', 'app_name', 'Ibadah 360'
+      if (System.getenv('KS_FILE')) signingConfig signingConfigs.release
+    }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  sourceSets { main { res.srcDirs += [layout.buildDirectory.dir('gen-res').get().asFile] } }
+  lint { abortOnError false; checkReleaseBuilds false }
+}
+
+// adhan recordings and the icon come straight from the web app's folder, so there is one copy of each
+tasks.register('webAssets', Copy) {
+  into layout.buildDirectory.dir('gen-res')
+  from('../../azan') { include '*.mp3'; rename { it.replace('-', '_') }; into 'raw' }
+  from('../..') { include 'icon-512.png'; rename { 'ic_app.png' }; into 'drawable-nodpi' }
+  from('../..') { include 'icon-maskable-512.png'; rename { 'ic_app_fg.png' }; into 'drawable-nodpi' }
+}
+preBuild.dependsOn 'webAssets'

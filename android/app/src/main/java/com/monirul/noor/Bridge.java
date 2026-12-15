@@ -1,0 +1,82 @@
+package com.monirul.noor;
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
+import android.webkit.JavascriptInterface;
+import org.json.JSONObject;
+
+/** What the app's screens can ask Android to do. Exposed to the page as window.IbadahNative. */
+final class Bridge {
+  private final MainActivity a;
+  Bridge(MainActivity a) { this.a = a; }
+
+  /** {v, sdk, notif, exact, fsi, playing} */
+  @JavascriptInterface public String info() {
+    JSONObject o = new JSONObject();
+    try {
+      o.put("v", a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName);
+      o.put("sdk", Build.VERSION.SDK_INT);
+      o.put("notif", Build.VERSION.SDK_INT < 33 ? Notes.nm(a).areNotificationsEnabled()
+          : a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED && Notes.nm(a).areNotificationsEnabled());
+      o.put("exact", Scheduler.exactAllowed(a));
+      o.put("fsi", Notes.canFullScreen(a));
+      o.put("playing", AdhanService.playing);
+    } catch (Exception e) { /* partial info is fine */ }
+    return o.toString();
+  }
+
+  /** the full list of upcoming alerts; returns how many were armed */
+  @JavascriptInterface public int schedule(String json) {
+    Store.setEvents(a, json);
+    try { return Scheduler.schedule(a); } catch (Exception e) { return -1; }
+  }
+
+  @JavascriptInterface public void setPrayed(String day, String csv) { Store.setPrayed(a, day, csv); }
+
+  @JavascriptInterface public void askNotif() {
+    a.runOnUiThread(() -> {
+      if (Build.VERSION.SDK_INT >= 33 && a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+          && a.shouldAskNotif()) a.requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, MainActivity.REQ_NOTIF);
+      else open(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName()));
+    });
+  }
+
+  @JavascriptInterface public void askExact() {
+    if (Build.VERSION.SDK_INT >= 31) open(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.getPackageName())));
+  }
+
+  @JavascriptInterface public void askFullScreen() {
+    if (Build.VERSION.SDK_INT >= 34) open(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + a.getPackageName())));
+  }
+
+  @JavascriptInterface public void appSettings() {
+    open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName())));
+  }
+
+  /** play one alert right now, exactly as it would arrive */
+  @JavascriptInterface public void test(String ev) {
+    try { AlarmReceiver.handle(a, ev, true); } catch (Exception e) { /* ignore */ }
+  }
+
+  @JavascriptInterface public void stopAdhan() {
+    try { a.startService(new Intent(a, AdhanService.class).setAction(AdhanService.STOP)); } catch (Exception e) { /* ignore */ }
+  }
+
+  @JavascriptInterface public void share(String title, String text) {
+    Intent s = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, text);
+    a.runOnUiThread(() -> { try { a.startActivity(Intent.createChooser(s, title)); } catch (Exception e) { /* ignore */ } });
+  }
+
+  @JavascriptInterface public void theme(boolean dark, String bg) { a.runOnUiThread(() -> a.applyTheme(dark, bg)); }
+
+  private void open(Intent i) {
+    a.runOnUiThread(() -> {
+      try { a.startActivity(i); }
+      catch (Exception e) { try { a.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName()))); } catch (Exception x) { /* ignore */ } }
+    });
+  }
+}
