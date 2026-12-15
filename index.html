@@ -2228,7 +2228,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=61;
+const APPVER=62;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2436,7 +2436,11 @@ function locChanged(){try{if(typeof qbReset==='function')qbReset()}catch(e){}
 function setLoc(l,quiet){S.loc=l;save();locChanged();if(!quiet)toast(L('অবস্থান: ','Location: ')+locName(l))}
 function setCity(id){const c=CITIES.find(x=>x[0]===id);if(!c)return;S.locAuto=false;setLoc({name:c[1],bn:c[1],en:CITY_EN[id]||c[1],lat:c[2],lng:c[3],city:id,cc:'BD',tz:'Asia/Dhaka'})}
 async function geoPerm(){try{return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){return 'unknown'}}
-function gpsPos(fresh){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej({code:9});try{navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:false,timeout:20000,maximumAge:fresh?0:900000})}catch(e){rej({code:9})}})}
+function gpsTry(o){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej({code:9});try{navigator.geolocation.getCurrentPosition(res,rej,o)}catch(e){rej({code:9})}})}
+/* quick network fix first (a recent one is fine), then GPS, then any position the phone still remembers */
+async function gpsPos(fresh){try{return await gpsTry({enableHighAccuracy:false,timeout:fresh?10000:20000,maximumAge:fresh?120000:900000})}catch(e){if(!fresh||(e&&(e.code===1||e.code===9)))throw e}
+  try{return await gpsTry({enableHighAccuracy:true,timeout:20000,maximumAge:0})}catch(e){if(e&&e.code===1)throw e}
+  return gpsTry({enableHighAccuracy:false,timeout:8000,maximumAge:864e5})}
 async function gpsApply(p,quiet){const lat=p.coords.latitude,lng=p.coords.longitude;let n=null;try{n=await nearestPlace(lat,lng)}catch(e){}
   const old=S.loc,l={name:n?(n.bn||n.en):L('আমার অবস্থান','My location'),en:n?n.en:'My location',bn:n?n.bn:'',lat,lng,city:'gps',gps:1,cc:n?n.cc:(old.cc||''),tz:n?n.tz:DEV_TZ};
   const moved=!old||!old.gps||kmBetween(old.lat,old.lng,lat,lng)>3||old.en!==l.en;S.locAuto=true;S.locConsent='gps';
@@ -2446,8 +2450,10 @@ async function askLoc(){
   if(await geoPerm()==='denied'){locDeniedHelp();return false}
   toast(L('অবস্থান খোঁজা হচ্ছে…','Finding your location…'));
   try{const p=await gpsPos(true);await gpsApply(p);return true}
-  catch(e){if(e&&e.code===1)locDeniedHelp();else toast(L('অবস্থান পাওয়া যায়নি — আবার চেষ্টা করুন বা শহর বেছে নিন','Could not get your location — try again or choose a city'));return false}
+  catch(e){if(e&&e.code===1)locDeniedHelp();else locOffHelp();return false}
 }
+window.askLoc=askLoc;
+function locOffHelp(){openSheet(L('অবস্থান পাওয়া যায়নি','Could not get your location'),`<div class="nzlist" data-notr><div><b>${L('ফোনের Location (GPS) চালু আছে কি?','Is the phone’s Location (GPS) switched on?')}</b><span>${L('১. স্ক্রিনের ওপর থেকে নিচে টানুন<br>২. “Location” আইকন চালু করুন<br>৩. জানালার কাছে বা খোলা জায়গায় গিয়ে আবার চেষ্টা করুন','1. Swipe down from the top of the screen<br>2. Switch on the “Location” icon<br>3. Move near a window or outdoors and try again')}</span></div><div><b>${L('অথবা','Or')}</b><span>${L('শহর নিজে বেছে নিন — নামাজের সময় একই রকম সঠিক থাকবে','Choose your city yourself — prayer times stay just as accurate')}</span></div></div><button class="onbb" id="loRetry">${L('আবার চেষ্টা করুন','Try again')}</button>`);$('loRetry').onclick=()=>{closeSheet();askLoc().then(ok=>{if(ok)renderSettings()})}}
 function locDeniedHelp(){openSheet(L('অবস্থানের অনুমতি বন্ধ আছে','Location access is turned off'),`<div class="nzlist" data-notr>
   <div><b>${L('ফোনের সেটিংস থেকে চালু করুন','Turn it on in your phone settings')}</b><span>${L('১. ফোনের Settings খুলুন<br>২. Apps → Ibadah 360 → Permissions (অনুমতি)<br>৩. Location → "Allow only while using the app" বেছে নিন<br>৪. অ্যাপে ফিরে এসে আবার "লোকেশন অ্যাক্সেস" চাপুন','1. Open your phone’s Settings<br>2. Apps → Ibadah 360 → Permissions<br>3. Location → choose “Allow only while using the app”<br>4. Come back and tap “Location access” again')}</span></div>
   <div><b>${L('অথবা নিজে শহর বেছে নিন','Or choose your city yourself')}</b><span>${L('অনুমতি ছাড়াও যেকোনো দেশের যেকোনো শহর বেছে নিতে পারেন।','You can pick any city in any country without giving access.')}</span></div></div>
