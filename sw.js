@@ -1,6 +1,6 @@
 // Offline support. Pages are fetched fresh when online (network-first),
 // so updates show up straight away; the saved copy is used only when offline.
-const C = 'tasbeeh-v59';
+const C = 'tasbeeh-v60';
 const FILES = ['./', './index.html', './manifest.json','./quran.json', './azkar.json', './names.json', './icon-192.png', './icon-512.png',
   './fonts/noto-naskh-arabic-400.woff2', './fonts/dseg7-bold.woff2', './fonts/amiri-quran.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2',
   './fonts/hind-400.woff2', './fonts/hind-600.woff2', './fonts/hind-700.woff2', './fonts/hind-latin-400.woff2'];
@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'ib-state').map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -40,6 +40,12 @@ self.addEventListener('push', e => {
     const open = list.find(w => w.visibilityState === 'visible');
     // the app is on screen: its own azan/pop-up handles prayer times, so don't double up
     if (open && ['fajr','dhuhr','asr','maghrib','isha','jumuah'].includes(d.kind)) { open.postMessage({ pushShown: 1, kind: d.kind, title: d.title }); return; }
+    // "have you prayed?" check: if that prayer is already ticked on this phone, show a quiet confirmation instead
+    if (d.kind === 'chk') return caches.open('ib-state').then(c => c.match('nm')).then(r => r ? r.json() : null).catch(() => null).then(st => {
+      const n = new Date(), day = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+      const done = st && st.d === day && st.p && st.p[d.p];
+      return self.registration.showNotification((done ? d.t2 : d.title) || 'Ibadah 360', { body: (done ? d.b2 : d.body) || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'chk', renotify: !done, silent: !!done, data: { open: 'namaz' } });
+    });
     return self.registration.showNotification(d.title || 'Ibadah 360', {
       body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || d.kind || 'ib360',
       renotify: true, data: { open: d.open || 'home' }

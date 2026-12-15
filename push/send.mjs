@@ -18,7 +18,7 @@ const now = +process.env.DRY_NOW || Date.now();
 const metaRef = db.doc('pushmeta/state');
 const meta = (await metaRef.get()).data() || {};
 let from = Math.max(meta.to || now - 15 * 60000, now - 3 * 3600000);   // never replay more than 3 h
-const to = now + 12 * 60000;                                            // a little ahead: runs can be late
+const to = now + 5 * 60000;                                             // the timer fires every 10 min: each alert lands within ~5 min of its time
 if (to <= from) { console.log('window empty'); process.exit(0); }
 
 // subscriptions: local cache + only the documents changed since the last run (keeps Firestore reads tiny)
@@ -63,6 +63,7 @@ const NUDGE = [
   ['🕌', 'আজকের নামাজের হিসাব', 'Today’s prayers', 'যে ওয়াক্তগুলো পড়েছেন, টিক দিয়ে রাখুন', 'Tick the prayers you have prayed', 'namaz'],
   ['🏛️', 'ইসলামের ৫টি স্তম্ভ', 'The 5 Pillars of Islam', 'কুরআন ও সহিহ হাদিস থেকে সংক্ষেপে', 'In brief, from the Quran and sahih hadith', 'pillars']];
 
+const RMH = JSON.parse(fs.readFileSync('push/rmh.json', 'utf8'));   // one sahih hadith per prayer (same ones the app shows)
 const jobs = [];
 for (const [id, s] of Object.entries(cache.subs)) {
   if (!s || !s.s || !s.s.endpoint) continue;
@@ -87,6 +88,42 @@ for (const [id, s] of Object.entries(cache.subs)) {
           body: (lang === 'bn' ? 'আযানের সময় — নামাজের সময় হয়েছে' : tx(lang, 'Adhan time — it’s time to pray')) + (city ? ` — ${city}` : '') }]);
       }
     }
+  }
+  // 10 minutes before each prayer: a short reminder with a sahih hadith on that prayer
+  if (s.pre ?? s.pray) {
+    for (const [k, m] of s.sch || []) {
+      const ms = m * 60000 - 10 * 60000, h = RMH[k];
+      if (h && ms > from && ms > now - 8 * 60000 && ms <= to) {
+        const name = lang === 'bn' ? BN[k] : tx(lang, EN[k]); let txt = lang === 'bn' ? h.b : h.e; if (txt.length > 210) txt = txt.slice(0, 207) + '…';
+        jobs.push([id, s, { kind: 'pre', open: 'namaz', tag: 'pre', title: '⏰ ' + (lang === 'bn' ? `${name} — আর ১০ মিনিট · ${hm(m * 60000, tz, lang)}` : `${name} in 10 minutes · ${hm(m * 60000, tz, lang)}`),
+          body: `${txt} — ${lang === 'bn' ? h.rb : h.re}` }]);
+      }
+    }
+  }
+  // 20 minutes after each prayer time: a gentle check. The phone itself decides which wording to show
+  // (it knows whether the prayer is ticked; that never leaves the phone).
+  if (s.chk ?? s.pray) {
+    for (const [k, m] of s.sch || []) {
+      const ms = m * 60000 + 20 * 60000;
+      if (ms > from && ms > now - 15 * 60000 && ms <= to) {
+        const name = lang === 'bn' ? BN[k] : tx(lang, EN[k]);
+        jobs.push([id, s, { kind: 'chk', p: k === 'jumuah' ? 'dhuhr' : k, open: 'namaz', tag: 'chk',
+          title: lang === 'bn' ? `🤲 ${name}${name.endsWith('া') ? 'র' : 'ের'} নামাজ পড়েছেন?` : `🤲 Have you prayed ${name}?`,
+          body: lang === 'bn' ? 'পড়ে থাকলে আল্লাহ কবুল করুন — অ্যাপে টিক দিন। না পড়লে এখনো সময় আছে, এখনই পড়ে নিন।' : 'If you have, may Allah accept it — tick it in the app. If not, there is still time: pray now.',
+          t2: lang === 'bn' ? `✓ ${name} আদায় হয়েছে` : `✓ ${name} prayed`, b2: lang === 'bn' ? 'আল্লাহ কবুল করুন।' : 'May Allah accept it.' }]);
+      }
+    }
+  }
+  // every evening at 9: open the Quran
+  if (s.qr ?? s.ng) {
+    for (const dms of [from, to]) {
+      const t = atHM(dms, tz, 21, 0);
+      if (t > from && t > now - 3600000 && t <= to && !jobs.some(j => j[0] === id && j[2].kind === 'quran'))
+        jobs.push([id, s, { kind: 'quran', open: 'quran', tag: 'quran', title: lang === 'bn' ? '📖 আজ কুরআন পড়েছেন?' : '📖 Time for the Quran',
+          body: lang === 'bn' ? 'কয়েকটি আয়াত হলেও পড়ুন — যেখানে থেমেছিলেন সেখান থেকে শুরু করুন' : 'Read even a few ayat today — pick up where you left off' }]);
+    }
+  }
+  if (s.pray) {
     // the uploaded schedule is about to run out (app not opened for ~4 weeks): one gentle nudge
     const last = (s.sch || []).reduce((a, x) => Math.max(a, x[1] * 60000), 0);
     if (last && last - 864e5 > from && last - 864e5 <= to)
