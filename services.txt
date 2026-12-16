@@ -1,0 +1,40 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{ef101db u0 com.monirul.noor.dev/com.monirul.noor.AdhanService}
+    intent={cmp=com.monirul.noor.dev/com.monirul.noor.AdhanService}
+    packageName=com.monirul.noor.dev
+    processName=com.monirul.noor.dev
+    baseDir=/data/app/~~ZlUd1o_wfFlRjSHg2Wddww==/com.monirul.noor.dev-a5WXay7t8nL5MnXqnjLeEg==/base.apk
+    dataDir=/data/user/0/com.monirul.noor.dev
+    app=ProcessRecord{98077a0 2984:com.monirul.noor.dev/u0a192}
+    mAllowWhileInUsePermissionInFgsReason=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=com.monirul.noor.dev
+    recentCallingUid=10192
+    allowStartForeground=ALARM_MANAGER_ALARM_CLOCK
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: com.monirul.noor.dev; callingUid: 10192; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=com.monirul.noor.dev/com.monirul.noor.AdhanService (has extras) }; code:ALARM_MANAGER_ALARM_CLOCK; tempAllowListReason:<f473ede com.monirul.noor.EVENT/u0,reasonCode:ALARM_MANAGER_ALARM_CLOCK,duration:10000,callingUid:10192>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=7001 types=00000002 foregroundNoti=Notification(channel=azan_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0xff13b3a6 category=alarm actions=1 vis=PUBLIC)
+    createTime=-10s866ms startingBgTimeout=--
+    lastActivity=-10s864ms restartTime=-10s864ms createdFromFg=false
+    startRequested=true delayedStop=false stopIfKilled=true callStart=true lastStartId=1
+ startCommandResult=2
+
+  * ServiceRecord{e84a397 u0 com.monirul.noor.dev/org.chromium.content.app.SandboxedProcessService0:0}
+    intent={cmp=com.monirul.noor.dev/org.chromium.content.app.SandboxedProcessService0:0}
+    packageName=com.monirul.noor.dev
+    processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+    baseDir=/data/app/~~nEIzf8fjGe8vJ0VeF_YMSQ==/com.google.android.webview-g0CAZ51Jl9StOl5js07JiQ==/WebViewGoogle.apk
+    dataDir=/data/user/0/com.google.android.webview
+    app=ProcessRecord{88fa896 3343:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0}
+    isolationHostProc=ProcessRecord{88fa896 3343:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    allowUiJobScheduling=false
+    recentCallingPackage=com.monirul.noor.dev
+    recentCallingUid=10192
+    allowStartForeground=PROC_STATE_TOP
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.monirul.noor.dev; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.monirul.noor.dev/org.chromium.content.app.SandboxedProcessService0:0 (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-1m8s916ms startingBgTimeout=--
+    lastActivity=-1m6s842ms restartTime=-1m8s623ms createdFromFg=true
+    Bindings:

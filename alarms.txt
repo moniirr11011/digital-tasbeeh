@@ -1,0 +1,80 @@
+      whenElapsed=+1h58m48s875ms maxWhenElapsed=+2h58m48s875ms
+      operation=PendingIntent{1302f63: PendingIntentRecord{9868760 com.google.android.gms/com.google.android.gms.location_base broadcastIntent}}
+    RTC_WAKEUP #24: Alarm{fc71419 type 0 origWhen 1797411600000 whenElapsed 8321947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 09:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+2h17m30s823ms app_standby=-26s200ms device_idle=-- battery_saver=-26s200ms tare=-26s200ms
+      whenElapsed=+2h17m30s823ms maxWhenElapsed=+2h17m30s823ms
+      operation=PendingIntent{4395cde: PendingIntentRecord{86c5ebf com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #25: Alarm{1bcb98c type 0 origWhen 1797413160000 whenElapsed 9881947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 09:26:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+2h43m30s823ms app_standby=-26s192ms device_idle=-- battery_saver=-26s192ms tare=-26s192ms
+      whenElapsed=+2h43m30s823ms maxWhenElapsed=+2h43m30s823ms
+      operation=PendingIntent{c2bd8d5: PendingIntentRecord{47a68ea com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #26: Alarm{31227db type 0 origWhen 1797413760000 whenElapsed 10481947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 09:36:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+2h53m30s823ms app_standby=-26s171ms device_idle=-- battery_saver=-- tare=-26s171ms
+      whenElapsed=+2h53m30s823ms maxWhenElapsed=+2h53m30s823ms
+      Alarm clock:
+        triggerTime=2026-12-16 09:36:00.000
+        showIntent=PendingIntent{541e278: PendingIntentRecord{de2d51 com.monirul.noor.dev startActivity}}
+      operation=PendingIntent{e0e29b6: PendingIntentRecord{58166b7 com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #27: Alarm{deeae24 type 0 origWhen 1797414960000 whenElapsed 11681947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 09:56:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+3h13m30s823ms app_standby=-26s160ms device_idle=-- battery_saver=-26s160ms tare=-26s160ms
+      whenElapsed=+3h13m30s823ms maxWhenElapsed=+3h13m30s823ms
+      operation=PendingIntent{b874d8d: PendingIntentRecord{a4b2b42 com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #28: Alarm{3bb753 type 3 origWhen 14431034 whenElapsed 14431034 com.google.android.gms}
+      tag=*alarm*:CMAlarm
+      type=ELAPSED origWhen=+3h59m19s910ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3h59m19s910ms app_standby=-1s872ms device_idle=-- battery_saver=-34s501ms tare=-39s837ms
+      whenElapsed=+3h59m19s910ms maxWhenElapsed=+4h59m19s910ms
+--
+      whenElapsed=+3h59m41s838ms maxWhenElapsed=+6h59m41s838ms
+      operation=PendingIntent{f64b98e: PendingIntentRecord{4075af com.google.android.gms/com.google.android.gms.westworld startService}}
+    RTC_WAKEUP #30: Alarm{3a79dbc type 0 origWhen 1797418920000 whenElapsed 15641946 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 11:02:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+4h19m30s822ms app_standby=-26s141ms device_idle=-- battery_saver=-26s141ms tare=-26s141ms
+      whenElapsed=+4h19m30s822ms maxWhenElapsed=+4h19m30s822ms
+      operation=PendingIntent{bd5a145: PendingIntentRecord{176e09a com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #31: Alarm{928bdcb type 0 origWhen 1797419520000 whenElapsed 16241947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 11:12:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+4h29m30s823ms app_standby=-26s136ms device_idle=-- battery_saver=-- tare=-26s136ms
+      whenElapsed=+4h29m30s823ms maxWhenElapsed=+4h29m30s823ms
+      Alarm clock:
+        triggerTime=2026-12-16 11:12:00.000
+        showIntent=PendingIntent{62ed9a8: PendingIntentRecord{de2d51 com.monirul.noor.dev startActivity}}
+      operation=PendingIntent{8340cc1: PendingIntentRecord{8526c66 com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #32: Alarm{5036ba7 type 0 origWhen 1797420720000 whenElapsed 17441946 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 11:32:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+4h49m30s822ms app_standby=-26s119ms device_idle=-- battery_saver=-26s119ms tare=-26s119ms
+      whenElapsed=+4h49m30s822ms maxWhenElapsed=+4h49m30s822ms
+      operation=PendingIntent{76be854: PendingIntentRecord{eb3b3fd com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #33: Alarm{608e8f2 type 0 origWhen 1797423660000 whenElapsed 20381947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 12:21:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+5h38m30s823ms app_standby=-26s106ms device_idle=-- battery_saver=-26s106ms tare=-26s106ms
+      whenElapsed=+5h38m30s823ms maxWhenElapsed=+5h38m30s823ms
+      operation=PendingIntent{5f11b43: PendingIntentRecord{6c935c0 com.monirul.noor.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #34: Alarm{48c92f9 type 0 origWhen 1797424260000 whenElapsed 20981947 com.monirul.noor.dev}
+      tag=*walarm*:com.monirul.noor.EVENT
+      type=RTC_WAKEUP origWhen=2026-12-16 12:31:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+5h48m30s823ms app_standby=-26s87ms device_idle=-- battery_saver=-- tare=-26s87ms
+      whenElapsed=+5h48m30s823ms maxWhenElapsed=+5h48m30s823ms
+      Alarm clock:
+        triggerTime=2026-12-16 12:31:00.000
+        showIntent=PendingIntent{a38a23e: PendingIntentRecord{de2d51 com.monirul.noor.dev startActivity}}

@@ -1,0 +1,10 @@
+  * Task{e13465f #9 type=standard I=com.monirul.noor.dev/com.monirul.noor.AdhanActivity U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    mLastPausedActivity: ActivityRecord{8529efe u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity t9}
+    topResumedActivity=ActivityRecord{8529efe u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity t9}
+    * Hist  #0: ActivityRecord{8529efe u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity t9}
+      Intent { flg=0x10840000 cmp=com.monirul.noor.dev/com.monirul.noor.AdhanActivity (has extras) }
+      rootOfTask=true task=Task{e13465f #9 type=standard I=com.monirul.noor.dev/com.monirul.noor.AdhanActivity}
+      mActivityComponent=com.monirul.noor.dev/com.monirul.noor.AdhanActivity
+      windows=[Window{c2a276b u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity}]
+    Resumed: ActivityRecord{8529efe u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity t9}
+  ResumedActivity: ActivityRecord{8529efe u0 com.monirul.noor.dev/com.monirul.noor.AdhanActivity t9}
