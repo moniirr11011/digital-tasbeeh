@@ -143,13 +143,13 @@ html body .nzc.live{aspect-ratio:5/6.6}
 /* five-prayer card carousel (Namaz tab): tall cards, swipe sideways, opens on the current prayer */
 .nzcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - min(36vw,150px)) 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .nzcar::-webkit-scrollbar{display:none}
-html body .nzc{flex:0 0 min(72vw,300px);aspect-ratio:5/6;scroll-snap-align:center;scroll-snap-stop:always;border-radius:22px;position:relative;overflow:hidden;color:#fff!important;text-align:center;padding:14px 10px 0;box-shadow:0 10px 22px rgba(4,20,30,.28);transform:scale(.93);opacity:.82;transition:transform .25s,opacity .25s;display:flex;flex-direction:column;border:0}
+html body .nzc{flex:0 0 min(72vw,300px);aspect-ratio:5/6;scroll-snap-align:center;scroll-snap-stop:always;border-radius:22px;position:relative;overflow:hidden;color:#fff!important;text-align:center;padding:14px 10px 0;box-shadow:0 12px 26px rgba(4,20,60,.35);transform:scale(.93);opacity:.9;transition:transform .25s,opacity .25s;display:flex;flex-direction:column;border:0}
 html body .nzc.on{transform:none;opacity:1}
-html body .nzc.fajr{background:linear-gradient(165deg,#1c2f7a,#0d5c7a 55%,#0b3d4f)!important}
-html body .nzc.dhuhr{background:linear-gradient(165deg,#0a5fb0,#0a8f93 55%,#075a5c)!important}
-html body .nzc.asr{background:linear-gradient(165deg,#0b6a6f,#0e7a52 55%,#0a4a3a)!important}
-html body .nzc.maghrib{background:linear-gradient(165deg,#5a1f6e,#1d3a86 55%,#0c2a5a)!important}
-html body .nzc.isha{background:linear-gradient(165deg,#101a4a,#0b2f5f 55%,#071d3a)!important}
+html body .nzc.fajr{background:linear-gradient(165deg,#3a1fb8,#0a6fe0 50%,#00b7a8)!important}
+html body .nzc.dhuhr{background:linear-gradient(165deg,#0057ff,#00a8e8 50%,#00c98d)!important}
+html body .nzc.asr{background:linear-gradient(165deg,#00a35a,#00b89c 50%,#0077c8)!important}
+html body .nzc.maghrib{background:linear-gradient(165deg,#8a1fc4,#e02d7a 52%,#ff7a2f)!important}
+html body .nzc.isha{background:linear-gradient(165deg,#1a1fb0,#2d3ff0 50%,#7a2fd0)!important}
 .nzc h3{margin:0;font-size:29px;line-height:1.1;font-weight:800;font-style:italic;color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.35);letter-spacing:.2px}
 .nzc .nzct{font-size:19px;font-weight:800;margin-top:2px;color:#fff!important}
 .nzc .nzcs{font-size:12.5px;opacity:.92;margin-top:1px;color:#fff!important;min-height:17px}
@@ -1219,12 +1219,12 @@ html[data-theme=dark] body .nzpin{background:rgba(19,179,166,0.16)!important}
 [data-theme=dark] .nzc.urgent .nzcl{color:#ffd24a!important}
 [data-theme=dark] .nzc .nzcx span{background:rgba(0,0,0,0.28);color:#ffffff!important}
 [data-theme=dark] .nzc .nzcx span.fb{background:rgba(190,30,45,0.55)}
-html[data-theme=dark] body .nzc{color:#ffffff!important;box-shadow:0 10px 22px rgba(0,0,0,0.616)}
-html[data-theme=dark] body .nzc.fajr{background:linear-gradient(165deg,#1c2f7a,#0d5c7a 55%,#0b3d4f)!important}
-html[data-theme=dark] body .nzc.dhuhr{background:linear-gradient(165deg,#0a5fb0,#0a8f93 55%,#075a5c)!important}
-html[data-theme=dark] body .nzc.asr{background:linear-gradient(165deg,#0b6a6f,#0e7a52 55%,#0a4a3a)!important}
-html[data-theme=dark] body .nzc.maghrib{background:linear-gradient(165deg,#5a1f6e,#1d3a86 55%,#0c2a5a)!important}
-html[data-theme=dark] body .nzc.isha{background:linear-gradient(165deg,#101a4a,#0b2f5f 55%,#071d3a)!important}
+html[data-theme=dark] body .nzc{color:#ffffff!important;box-shadow:0 12px 26px rgba(0,0,0,0.77)}
+html[data-theme=dark] body .nzc.fajr{background:linear-gradient(165deg,#3a1fb8,#0a6fe0 50%,#00b7a8)!important}
+html[data-theme=dark] body .nzc.dhuhr{background:linear-gradient(165deg,#0057ff,#00a8e8 50%,#00c98d)!important}
+html[data-theme=dark] body .nzc.asr{background:linear-gradient(165deg,#00a35a,#00b89c 50%,#0077c8)!important}
+html[data-theme=dark] body .nzc.maghrib{background:linear-gradient(165deg,#8a1fc4,#e02d7a 52%,#ff7a2f)!important}
+html[data-theme=dark] body .nzc.isha{background:linear-gradient(165deg,#1a1fb0,#2d3ff0 50%,#7a2fd0)!important}
 [data-theme=dark] .nzc h3{color:#ffffff!important;text-shadow:0 2px 8px rgba(0,0,0,0.77)}
 [data-theme=dark] .nzc .nzct{color:#ffffff!important}
 [data-theme=dark] .nzc .nzcs{color:#ffffff!important}
@@ -2288,7 +2288,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=70;
+const APPVER=71;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2723,27 +2723,53 @@ $('wqLocB').addEventListener('click',()=>openLocPicker());
 
 
 /* ---------- five-prayer card carousel ---------- */
-const NZC_SKY={fajr:['#16235e','#3b4fa0','#f29c7a'],dhuhr:['#2f8fe6','#7cc4f5','#d8f0ff'],asr:['#3d8fd0','#f3c27a','#ffe2a8'],maghrib:['#3a1d66','#d4526a','#ffb347'],isha:['#050b26','#0f2256','#1d3f7a']};
+const NZC_SKY={fajr:['#1a1464','#5b3fd6','#ff9e7a'],dhuhr:['#0a6bff','#4fc3ff','#c9f1ff'],asr:['#ff9d2e','#ffc94d','#fff0b8'],maghrib:['#4a148c','#ff3d77','#ffb13b'],isha:['#050a3a','#1a2fa8','#4b2fb8']};
+/* one different picture per prayer: dawn mosque · the Kaaba at midday · an open Quran · sunset skyline with lanterns · prayer mat under the night sky */
+function nzcScene(p){
+  const star=(x,y,r,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${o}"/>`;
+  const lantern=(x,y)=>`<path d="M${x} 30V${y}" stroke="#ffe7a6" stroke-width="1.2"/><path d="M${x-5} ${y}h10l2 4h-14z" fill="#c98a1b"/><rect x="${x-6}" y="${y+4}" width="12" height="17" rx="3" fill="#ffd257"/><rect x="${x-6}" y="${y+4}" width="12" height="17" rx="3" fill="none" stroke="#c98a1b" stroke-width="1.4"/><path d="M${x-4} ${y+21}h8l-4 6z" fill="#c98a1b"/><circle cx="${x}" cy="${y+12}" r="13" fill="#ffd257" opacity=".22"/>`;
+  if(p==='fajr')return [[70,70,1.6,.8],[98,48,1.1,.7],[150,60,1.7,.8],[172,92,1.1,.6],[120,84,1.2,.7],[84,112,1,.5]].map(a=>star(...a)).join('')
+    +'<circle cx="120" cy="214" r="54" fill="#ffb37a" opacity=".35"/><circle cx="120" cy="212" r="28" fill="#ffe1a8"/>'
+    +'<path d="M40 250v-40l30-22 26 18 24-30 26 30 24-16 30 22v38z" fill="#2a1f7a" opacity=".55"/>'
+    +'<g fill="#0b0f3a"><rect x="62" y="168" width="9" height="82"/><path d="M59 168h15l-7.500-16z"/><rect x="169" y="168" width="9" height="82"/><path d="M166 168h15l-7.500-16z"/><path d="M86 250v-44c0-24 16-40 34-52c18 12 34 28 34 52v44z"/><rect x="118.500" y="140" width="3" height="16"/><circle cx="120" cy="138" r="3.500"/><rect x="76" y="214" width="88" height="36"/></g>'
+    +'<g fill="#ffd98a"><path d="M112 250v-18a8 8 0 0 1 16 0v18z"/><rect x="90" y="226" width="7" height="12" rx="3.500"/><rect x="143" y="226" width="7" height="12" rx="3.500"/></g>';
+  if(p==='dhuhr')return '<circle cx="84" cy="72" r="40" fill="#fff6b0" opacity=".35"/><circle cx="84" cy="72" r="20" fill="#fffbe0"/><ellipse cx="160" cy="92" rx="24" ry="8" fill="#fff" opacity=".85"/><ellipse cx="146" cy="100" rx="16" ry="6" fill="#fff" opacity=".7"/>'
+    +'<rect x="40" y="150" width="160" height="62" fill="#f7efdc"/><g fill="#d9c9a3">'+[52,76,100,124,148,172].map(x=>`<path d="M${x} 212v-34a9 9 0 0 1 18 0v34z"/>`).join('')+'</g><rect x="40" y="146" width="160" height="6" fill="#e8dcbd"/>'
+    +'<rect x="40" y="208" width="160" height="42" fill="#efe6d2"/><ellipse cx="120" cy="232" rx="78" ry="14" fill="#e3d8be"/>'
+    +'<path d="M84 122l16-11h72l-16 11z" fill="#2b2b2b"/><rect x="84" y="122" width="72" height="104" fill="#0d0d0f"/><path d="M156 122l16-11v96l-16 19z" fill="#1c1c20"/>'
+    +'<rect x="84" y="146" width="72" height="10" fill="#f0c04a"/><path d="M156 146l16-10v9l-16 11z" fill="#d7a531"/><path d="M90 149h60M90 153h60" stroke="#8a6a12" stroke-width=".8"/>'
+    +'<rect x="128" y="182" width="17" height="36" rx="1.500" fill="#f0c04a"/><rect x="131" y="186" width="11" height="29" fill="#d7a531"/>';
+  if(p==='asr')return '<circle cx="120" cy="166" r="84" fill="#fff6c8" opacity=".5"/><g stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"><path d="M120 150V60"/><path d="M104 152L70 76"/><path d="M136 152l34-76"/><path d="M92 160L52 118"/><path d="M148 160l40-42"/></g>'
+    +[[78,96],[166,100],[132,66],[100,58]].map(([x,y])=>`<path d="M${x} ${y-6}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>`).join('')
+    +'<path d="M40 226h160v24H40z" fill="#c8791f" opacity=".5"/>'
+    +'<g stroke="#6b3a12" stroke-width="10" stroke-linecap="round"><path d="M84 242l66-62"/><path d="M156 242L90 180"/></g><g stroke="#a8641f" stroke-width="3" stroke-linecap="round"><path d="M86 240l62-58"/><path d="M154 240L92 182"/></g>'
+    +'<path d="M120 172c-16-13-36-13-52-6v40c16-7 36-7 52 6z" fill="#0b7a55"/><path d="M120 172c16-13 36-13 52-6v40c-16-7-36-7-52 6z" fill="#0b7a55"/>'
+    +'<path d="M120 168c-15-12-33-12-48-6v36c15-6 33-6 48 6z" fill="#fffdf4"/><path d="M120 168c15-12 33-12 48-6v36c-15-6-33-6-48 6z" fill="#fff6dc"/>'
+    +'<g stroke="#b9a268" stroke-width="1.300" stroke-linecap="round" fill="none"><path d="M80 172c11-3 22-2 33 4"/><path d="M80 179c11-3 22-2 33 4"/><path d="M80 186c11-3 22-2 33 4"/><path d="M127 176c11-6 22-7 33-4"/><path d="M127 183c11-6 22-7 33-4"/><path d="M127 190c11-6 22-7 33-4"/></g><path d="M120 168v36" stroke="#d9c58d" stroke-width="1.500"/>';
+  if(p==='maghrib')return '<circle cx="120" cy="204" r="62" fill="#ffb13b" opacity=".4"/><circle cx="120" cy="204" r="36" fill="#ffe27a"/>'
+    +lantern(84,84)+lantern(156,70)
+    +'<g fill="#3a0f5e" opacity=".75"><path d="M40 250v-34h14v-22l8-10 8 10v22h16v-14c0-12 8-20 16-26c8 6 16 14 16 26v14h18v-30l7-12 7 12v30h16v-16c0-8 6-14 12-18c6 4 12 10 12 18v50z"/></g>'
+    +'<g fill="#1c0733"><rect x="56" y="186" width="8" height="64"/><path d="M53 186h14l-7-15z"/><rect x="176" y="178" width="8" height="72"/><path d="M173 178h14l-7-15z"/><path d="M92 250v-30c0-18 13-30 28-40c15 10 28 22 28 40v30z"/><rect x="118.500" y="168" width="3" height="14"/><circle cx="120" cy="166" r="3"/><rect x="40" y="232" width="160" height="18"/></g>'
+    +'<g fill="#ffd257"><path d="M114 250v-14a6 6 0 0 1 12 0v14z"/><rect x="98" y="234" width="5" height="9" rx="2.500"/><rect x="137" y="234" width="5" height="9" rx="2.500"/></g>';
+  return [[66,84,1.6,.9],[92,56,1.1,.8],[110,96,1.3,.8],[170,66,1.2,.7],[178,118,1.6,.9],[72,128,1,.6],[150,134,1.1,.7],[130,48,1,.7]].map(a=>star(...a)).join('')
+    +'<circle cx="150" cy="84" r="34" fill="#9db7ff" opacity=".18"/><path d="M162 56a30 30 0 1 0 14 54a25 25 0 1 1-14-54z" fill="#fff4c4"/>'
+    +lantern(78,96)
+    +'<path d="M40 204h160v46H40z" fill="#0a1150"/><path d="M40 204h160" stroke="#2a3bd0" stroke-width="2"/>'
+    +'<path d="M92 196h56l18 54H74z" fill="#b3122f"/><path d="M97 201h46l14 44H83z" fill="none" stroke="#ffd257" stroke-width="2"/>'
+    +'<path d="M108 240v-18c0-8 6-12 12-17c6 5 12 9 12 17v18z" fill="#7d0c20" stroke="#ffd257" stroke-width="1.500"/>'
+    +'<g fill="#ffd257"><rect x="90" y="246" width="3" height="4"/><rect x="98" y="246" width="3" height="4"/><rect x="106" y="246" width="3" height="4"/><rect x="131" y="246" width="3" height="4"/><rect x="139" y="246" width="3" height="4"/><rect x="147" y="246" width="3" height="4"/></g>'
+    +'<circle cx="162" cy="226" r="9" fill="none" stroke="#8ff0d0" stroke-width="3" stroke-dasharray=".1 4.600" stroke-linecap="round"/><path d="M162 235v8" stroke="#8ff0d0" stroke-width="1.500"/>'}
 function nzcArt(p){const s=NZC_SKY[p],id='nzc'+p;
-  const stars=(p==='isha'||p==='fajr')?[[70,70],[98,48],[150,60],[172,92],[120,84],[84,110],[160,128],[136,40]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.1:1.7}" fill="#fff" opacity="${p==='isha'?.9:.5}"/>`).join(''):'';
-  const orb={fajr:'<circle cx="120" cy="206" r="26" fill="#ffd9a0" opacity=".9"/><circle cx="120" cy="206" r="46" fill="#ffb37a" opacity=".25"/>',
-    dhuhr:'<circle cx="120" cy="70" r="22" fill="#fff7c2"/><circle cx="120" cy="70" r="38" fill="#fff3a0" opacity=".3"/><ellipse cx="78" cy="112" rx="26" ry="9" fill="#fff" opacity=".8"/><ellipse cx="166" cy="96" rx="20" ry="7" fill="#fff" opacity=".7"/>',
-    asr:'<circle cx="160" cy="118" r="20" fill="#ffe08a"/><circle cx="160" cy="118" r="36" fill="#ffd27a" opacity=".3"/><ellipse cx="84" cy="96" rx="24" ry="8" fill="#fff" opacity=".55"/>',
-    maghrib:'<circle cx="120" cy="196" r="30" fill="#ffcf6b"/><circle cx="120" cy="196" r="52" fill="#ff9f5a" opacity=".3"/>',
-    isha:'<path d="M138 52a30 30 0 1 0 22 50a24 24 0 1 1-22-50z" fill="#fff3c4"/>'}[p];
   return `<svg viewBox="0 0 240 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
     <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset=".6" stop-color="${s[1]}"/><stop offset="1" stop-color="${s[2]}"/></linearGradient>
-    <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7df9e6"/><stop offset=".5" stop-color="#27c2ff"/><stop offset="1" stop-color="#3be08f"/></linearGradient>
-    <filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8dfff0"/><stop offset=".5" stop-color="#2bd4ff"/><stop offset="1" stop-color="#4dff9e"/></linearGradient>
+    <filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
     <clipPath id="${id}c"><path d="M52 250V128C52 84 84 58 120 30C156 58 188 84 188 128V250Z"/></clipPath></defs>
-    <circle cx="120" cy="140" r="108" fill="none" stroke="url(#${id}r)" stroke-width="9" opacity=".55" filter="url(#${id}g)"/>
-    <circle cx="120" cy="140" r="108" fill="rgba(255,255,255,.05)" stroke="url(#${id}r)" stroke-width="3.5"/>
-    <circle cx="120" cy="140" r="96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 7"/>
-    <g clip-path="url(#${id}c)"><rect x="40" y="20" width="160" height="230" fill="url(#${id}s)"/>${stars}${orb}
-      <g fill="${p==='dhuhr'||p==='asr'?'#0d3b4a':'#07131f'}"><rect x="62" y="168" width="9" height="82"/><path d="M59 168h15l-7.500-16z"/><rect x="169" y="168" width="9" height="82"/><path d="M166 168h15l-7.500-16z"/>
-        <path d="M86 250v-44c0-24 16-40 34-52c18 12 34 28 34 52v44z"/><rect x="118.500" y="140" width="3" height="16"/><circle cx="120" cy="138" r="3.500"/><rect x="76" y="214" width="88" height="36"/></g>
-      <g fill="#ffd98a" opacity="${p==='dhuhr'||p==='asr'?.0:.95}"><path d="M112 250v-18a8 8 0 0 1 16 0v18z"/><rect x="90" y="226" width="7" height="12" rx="3.500"/><rect x="143" y="226" width="7" height="12" rx="3.500"/></g></g>
-    <path d="M52 250V128C52 84 84 58 120 30C156 58 188 84 188 128V250" fill="none" stroke="url(#${id}r)" stroke-width="4"/></svg>`}
+    <circle cx="120" cy="140" r="108" fill="none" stroke="url(#${id}r)" stroke-width="13" opacity=".7" filter="url(#${id}g)"/>
+    <circle cx="120" cy="140" r="108" fill="rgba(255,255,255,.07)" stroke="url(#${id}r)" stroke-width="4"/>
+    <circle cx="120" cy="140" r="96" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.200" stroke-dasharray="2 7"/>
+    <g clip-path="url(#${id}c)"><rect x="40" y="20" width="160" height="230" fill="url(#${id}s)"/>${nzcScene(p)}</g>
+    <path d="M52 250V128C52 84 84 58 120 30C156 58 188 84 188 128V250" fill="none" stroke="url(#${id}r)" stroke-width="4.500"/></svg>`}
 let nzcBuilt=false,nzcTarget='',nzcUser=0,nzcLive=null,nzcPrev='';
 /* the live countdown on the current (or next) prayer's card — runs every second with the page's own clock */
 function nzcTick(n){const v=nzcLive,c=$('nzCar');if(!v||!c||!v.to)return;const el=c.querySelector('[data-p="'+v.p+'"]');if(!el)return;
