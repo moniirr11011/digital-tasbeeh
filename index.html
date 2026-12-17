@@ -127,6 +127,19 @@ textarea{font:14px/1.4 monospace;width:100%;min-height:120px;border-radius:12px;
 .view[hidden]{display:none}
 .app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 html.native #hmInst,html.native [data-st="install"]{display:none!important}
+html body #wqTop{display:none!important}
+.nzhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 4px;font-size:12.5px;line-height:1.35;opacity:.92}
+.nzhd span{flex:1;min-width:150px}
+html body .nzpin{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;height:auto!important;min-width:0;white-space:nowrap;flex:0 0 auto;border:0;border-radius:99px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;background:rgba(19,179,166,.16)!important;color:inherit!important}
+.nzc .nzcl{font-size:38px;line-height:1.05;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-top:2px;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.nzc .nzcl i{font-style:normal;opacity:.55;margin:0 1px}
+.nzc.urgent .nzcl{color:#ffd24a!important}
+.nzc .nzcx{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:5px}
+.nzc .nzcx span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.28);color:#fff!important;white-space:nowrap}
+.nzc .nzcx span.fb{background:rgba(190,30,45,.55)}
+.nzc .nzcx span.h{background:none;opacity:.8;padding:3px 2px}
+html body .nzc.live{aspect-ratio:5/6.6}
+.nzcar{align-items:center}
 /* five-prayer card carousel (Namaz tab): tall cards, swipe sideways, opens on the current prayer */
 .nzcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - min(36vw,150px)) 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .nzcar::-webkit-scrollbar{display:none}
@@ -1201,6 +1214,11 @@ html body #wqTop .wqnx .c.fb{background:#fff0f0!important;color:#9b1c22!importan
 [data-theme=dark] .sheet{background:rgba(0,0,0,0.55)}
 [data-theme=dark] .pri{color:#e6ba56!important}
 [data-theme=dark] .toast{color:#e6ba56}
+html[data-theme=dark] body .nzpin{background:rgba(19,179,166,0.16)!important}
+[data-theme=dark] .nzc .nzcl{color:#ffffff!important;text-shadow:0 2px 10px rgba(0,0,0,0.77)}
+[data-theme=dark] .nzc.urgent .nzcl{color:#ffd24a!important}
+[data-theme=dark] .nzc .nzcx span{background:rgba(0,0,0,0.28);color:#ffffff!important}
+[data-theme=dark] .nzc .nzcx span.fb{background:rgba(190,30,45,0.55)}
 html[data-theme=dark] body .nzc{color:#ffffff!important;box-shadow:0 10px 22px rgba(0,0,0,0.616)}
 html[data-theme=dark] body .nzc.fajr{background:linear-gradient(165deg,#1c2f7a,#0d5c7a 55%,#0b3d4f)!important}
 html[data-theme=dark] body .nzc.dhuhr{background:linear-gradient(165deg,#0a5fb0,#0a8f93 55%,#075a5c)!important}
@@ -1940,6 +1958,7 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
   </section>
 
   <section class="view" id="v-namaz" hidden>
+    <div class="nzhd" data-notr><button class="nzpin" id="nzLocB" aria-label="অবস্থান বদলান">📍 <b id="nzLoc"></b></button><span id="nzDate"></span></div>
     <div class="nzcar" id="nzCar" data-notr aria-label="Five daily prayers"></div><div class="nzdots" id="nzDots" data-notr></div>
     <div class="wqtop" id="wqTop">
       <div class="wqhd"><button class="wqpin" id="wqLocB" aria-label="অবস্থান বদলান">📍 <b id="wqLoc"></b></button><span id="wqDate"></span></div>
@@ -2269,7 +2288,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=69;
+const APPVER=70;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2667,6 +2686,7 @@ function renderNz(now,T){
     // ring drains as the time passes; dot sits at the leading edge
     const arc=$('wqArc');arc.style.strokeDasharray=`${(1-el)*1000} 1000`;arc.style.strokeDashoffset=-el*1000;
     $('wqDotG').style.transform=`rotate(${el*360}deg)`;
+    nzcTick(n);
     const str=pad2(Math.floor(s/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60);
     $('wqClk').innerHTML=[...str].map((ch,j)=>ch===':'?'<i>:</i>':`<span class="${nzPrev&&nzPrev[j]!==ch?'ch':''}">${bn(ch)}</span>`).join('');nzPrev=str;
     $('wqTop').classList.toggle('urgent',!fb&&C.k!=='morning'&&s<=15*60);
@@ -2724,28 +2744,41 @@ function nzcArt(p){const s=NZC_SKY[p],id='nzc'+p;
         <path d="M86 250v-44c0-24 16-40 34-52c18 12 34 28 34 52v44z"/><rect x="118.500" y="140" width="3" height="16"/><circle cx="120" cy="138" r="3.500"/><rect x="76" y="214" width="88" height="36"/></g>
       <g fill="#ffd98a" opacity="${p==='dhuhr'||p==='asr'?.0:.95}"><path d="M112 250v-18a8 8 0 0 1 16 0v18z"/><rect x="90" y="226" width="7" height="12" rx="3.500"/><rect x="143" y="226" width="7" height="12" rx="3.500"/></g></g>
     <path d="M52 250V128C52 84 84 58 120 30C156 58 188 84 188 128V250" fill="none" stroke="url(#${id}r)" stroke-width="4"/></svg>`}
-let nzcBuilt=false,nzcTarget='',nzcUser=0;
+let nzcBuilt=false,nzcTarget='',nzcUser=0,nzcLive=null,nzcPrev='';
+/* the live countdown on the current (or next) prayer's card — runs every second with the page's own clock */
+function nzcTick(n){const v=nzcLive,c=$('nzCar');if(!v||!c||!v.to)return;const el=c.querySelector('[data-p="'+v.p+'"]');if(!el)return;
+  const s=Math.max(0,Math.ceil((v.to-n)/1000)),str=pad2(Math.floor(s/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60);if(str===nzcPrev)return;nzcPrev=str;
+  el.querySelector('.nzcl').innerHTML=[...str].map(ch=>ch===':'?'<i>:</i>':bn(ch)).join('');el.classList.toggle('urgent',v.cur&&s<=900)}
 function nzcDur(ms){const m=Math.max(1,Math.round(ms/60000)),h=Math.floor(m/60),r=m%60;return L((h?bn(h)+' ঘ ':'')+bn(r)+' মি',(h?h+' h ':'')+r+' min')}
 function nzcMark(){const c=$('nzCar');if(!c)return;const mid=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;[...c.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
   [...c.children].forEach((el,i)=>el.classList.toggle('on',i===best));[...$('nzDots').children].forEach((el,i)=>el.classList.toggle('on',i===best))}
 function nzcGo(p,smooth){const c=$('nzCar'),el=c&&c.querySelector('[data-p="'+p+'"]');if(!el)return;c.scrollTo({left:el.offsetLeft-(c.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'});setTimeout(nzcMark,smooth?350:30)}
 function nzCar(now,T,curP,nextP,done){const c=$('nzCar');if(!c)return;
   if(!nzcBuilt||c.dataset.lang!==S.lang){c.dataset.lang=S.lang;nzcBuilt=true;nzcTarget='';
-    c.innerHTML=FARD.map(p=>`<article class="nzc ${p}" data-p="${p}"><span class="nzcn" hidden>${L('এখন','Now')}</span><h3></h3><div class="nzct"></div><div class="nzcs"></div>${nzcArt(p)}<button class="nzck" data-p="${p}"></button></article>`).join('');
+    c.innerHTML=FARD.map(p=>`<article class="nzc ${p}" data-p="${p}"><span class="nzcn" hidden>${L('এখন','Now')}</span><h3></h3><div class="nzct"></div><div class="nzcl" hidden></div><div class="nzcs"></div><div class="nzcx" hidden></div>${nzcArt(p)}<button class="nzck" data-p="${p}"></button></article>`).join('');
     $('nzDots').innerHTML=FARD.map(()=>'<i></i>').join('');
     let st=0;c.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(nzcMark,60)},{passive:true});
     c.addEventListener('pointerdown',()=>{nzcUser=Date.now()},{passive:true});
     c.addEventListener('click',e=>{const b=e.target.closest('.nzck');if(b){const was=!!nmDay(today())[b.dataset.p];toggleNm(today(),b.dataset.p);if(!was)buzz(30);return}const a=e.target.closest('.nzc');if(a&&!a.classList.contains('on'))nzcGo(a.dataset.p,true)})}
   const tm=new Date(now);tm.setDate(tm.getDate()+1);const END={fajr:T.sunrise,dhuhr:T.asr,asr:T.maghrib,maghrib:T.isha,isha:timesFor(tm).fajr},fri=now.getDay()===5;
-  FARD.forEach(p=>{const el=c.querySelector('[data-p="'+p+'"]'),t=T[p],cur=p===curP;
-    el.querySelector('h3').textContent=p==='dhuhr'&&fri?L('জুমা','Jumu‘ah'):L(...NZN[p]);
-    el.querySelector('.nzct').textContent=hm(t);
-    el.querySelector('.nzcs').textContent=cur?L('চলছে · শেষ ','Now · until ')+hm(END[p]):t>now?nzcDur(t-now)+L(' পরে',' from now'):L('শেষ হয়েছে ','Ended ')+hm(END[p]);
-    el.querySelector('.nzcn').hidden=!cur;
+  const C=curPeriod(now),fb=C.k.startsWith('fb'),tgt0=curP||nextP,tgtT=curP?null:(T[nextP]>now?T[nextP]:timesFor(tm).fajr);
+  nzcLive={p:tgt0,to:curP?END[curP]:tgtT,cur:!!curP};nzcPrev='';
+  $('nzLoc').textContent=locName();$('nzDate').textContent=$('wqDate').textContent;
+  FARD.forEach(p=>{const el=c.querySelector('[data-p="'+p+'"]'),t=T[p],cur=p===curP,live=p===tgt0,name=p==='dhuhr'&&fri?L('জুমা','Jumu‘ah'):L(...NZN[p]);
+    el.classList.toggle('live',live);if(!live)el.classList.remove('urgent');
+    el.querySelector('h3').textContent=name;
+    el.querySelector('.nzct').textContent=cur?hm(t)+' – '+hm(END[p]):hm(t);
+    el.querySelector('.nzcl').hidden=!live;
+    el.querySelector('.nzcs').textContent=cur?$('wqLeftL').textContent
+      :live?(fb?'⛔ '+L('নিষিদ্ধ সময় — এখন কোনো নামাজ শুরু করবেন না · শেষ ','Forbidden time — don’t start any salah now · ends ')+hm(C.to)+(C.k==='fb-set'?' · '+$('wqNote').textContent:''):L(name+' শুরু হতে বাকি','until '+name+' begins'))
+      :t>now?nzcDur(t-now)+L(' পরে',' from now'):L('শেষ হয়েছে ','Ended ')+hm(END[p]);
+    const x=el.querySelector('.nzcx');x.hidden=!live;if(live)x.innerHTML=`<span class="h">${L('এরপর','Up next')}</span>`+C.up.map(([q,a])=>`<span class="${q.startsWith('fb')?'fb':''}">${nzIco(q)} ${q.startsWith('fb')?L('নিষিদ্ধ','Forbidden'):nzName(q)} ${hm(a)}</span>`).join('');
+    const bd=el.querySelector('.nzcn');bd.hidden=!live;bd.textContent=cur?L('এখন','Now'):fb?L('নিষিদ্ধ সময়','Forbidden'):L('এরপর','Next');
     const k=el.querySelector('.nzck');k.setAttribute('aria-pressed',!!done[p]);k.textContent=done[p]?L('✓ পড়েছি','✓ Prayed'):L('পড়েছি?','Prayed?');k.hidden=t>now});
+  nzcTick(now);
   /* open on the prayer whose time it is now (or the next one); follow the clock unless the person has just swiped */
   const tgt=curP||nextP;if(tgt!==nzcTarget||(Date.now()-nzcUser>90000&&!c.querySelector('.nzc.on[data-p="'+tgt+'"]'))){const first=!nzcTarget;nzcTarget=tgt;requestAnimationFrame(()=>nzcGo(tgt,!first))}else nzcMark()}
-window.nzcGo=nzcGo;
+window.nzcGo=nzcGo;$('nzLocB').addEventListener('click',()=>$('wqLocB').click());
 function renderNamaz(){
   if($('v-namaz').hidden)return;wqTheme();
   $('locName').textContent=flagOf(S.loc.cc)+' '+locName();
