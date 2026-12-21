@@ -160,6 +160,20 @@ html body .nzc .nzck[aria-pressed="true"]{background:#19c37d!important;color:#ff
 .nzdots{display:flex;justify-content:center;gap:6px;margin:0 0 12px}
 .nzdots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.25;transition:all .2s}
 .nzdots i.on{opacity:.9;width:18px;border-radius:99px}
+/* header D1: one-row green bar with a gold-rimmed arch crest */
+html body header.d1{display:flex!important;align-items:center;gap:10px;margin:calc(-1 * max(12px,env(safe-area-inset-top))) -14px 12px;padding:calc(max(12px,env(safe-area-inset-top)) + 2px) 12px 12px;background:linear-gradient(180deg,#0b6b5c,#13b3a6)!important;border-radius:0 0 24px 24px;box-shadow:0 6px 16px rgba(11,107,92,.25)}
+html[data-theme=dark] body header.d1{background:linear-gradient(180deg,#063f37,#0d7f72)!important;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html body header.d1 .d1m{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+html body header.d1 .d1c{width:42px;height:48px;flex:none;border-radius:21px 21px 9px 9px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px #f2c14e,0 5px 12px rgba(0,0,0,.25)}
+html body header.d1 .d1c img{width:33px;height:33px;border-radius:8px;display:block}
+html body header.d1 h1.d1t{font-size:21px!important;line-height:1!important;font-weight:800;letter-spacing:1.4px;margin:0;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff;white-space:nowrap}
+html body header.d1 h1.d1t span{color:#f2c14e!important;-webkit-text-fill-color:#f2c14e}
+html body header.d1 .d1s{font-size:11.5px;margin-top:4px;color:#d9fbf5!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body header.d1 .hb{width:38px;height:38px;flex:none;border-radius:50%;border:0!important;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.16)!important;color:#fff!important;cursor:pointer;box-shadow:none!important}
+html body header.d1 .hb svg{width:19px;height:19px}
+html body header.d1 .hb[aria-pressed="false"]{opacity:.55}
+html body .hizam{display:none!important}
+html:root[data-theme] body header.d1 .d1c{background:#fff!important;box-shadow:0 0 0 2.5px #f2c14e,0 5px 12px rgba(0,0,0,.35)!important}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px max(6px,env(safe-area-inset-bottom))}
 .bnav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(540px,100%)}
 .bnav button{min-height:56px;border:0;border-radius:14px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute)}
@@ -1231,6 +1245,12 @@ html[data-theme=dark] body .nzc.isha{background:linear-gradient(165deg,#1a1fb0,#
 [data-theme=dark] .nzc .nzcn{background:#534722;color:#ffca3d!important}
 html[data-theme=dark] body .nzc .nzck{background:rgba(24,24,24,0.94)!important;color:#56e6e6!important;box-shadow:0 3px 10px rgba(0,0,0,0.66)}
 html[data-theme=dark] body .nzc .nzck[aria-pressed="true"]{background:#19c37d!important;color:#ffffff!important}
+html[data-theme=dark] body header.d1{background:linear-gradient(180deg,#0b6b5c,#13b3a6)!important;box-shadow:0 6px 16px rgba(0,0,0,0.55)}
+html[data-theme=dark] body header.d1 .d1c{background:#181818;box-shadow:0 0 0 2.5px rgba(0,0,0,0.85),0 5px 12px rgba(0,0,0,0.55)}
+html[data-theme=dark] body header.d1 h1.d1t{color:#ffffff!important;-webkit-text-fill-color:#ffffff}
+html[data-theme=dark] body header.d1 h1.d1t span{color:#f2c14e!important;-webkit-text-fill-color:#f2c14e}
+html[data-theme=dark] body header.d1 .d1s{color:#d9fbf5!important}
+html[data-theme=dark] body header.d1 .hb{background:rgba(24,24,24,0.16)!important;color:#ffffff!important}
 [data-theme=dark] .nx{background:linear-gradient(135deg,rgba(70,61,38,0.14),rgba(31,143,104,0.12))}
 [data-theme=dark] .chk[aria-pressed=true]{color:#ffffff}
 [data-theme=dark] .ok{color:#bfe8d5}
@@ -1844,14 +1864,11 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="brand"><img class="kaaba" src="icon-192.png" alt="" width="40" height="40"><div><h1>Ibadah 360</h1><div class="sub">আপনার প্রতিদিনের ইসলামিক সাথী</div></div></div>
-    <div style="display:flex;gap:6px">
-      <button class="ib" id="snd" aria-pressed="true" aria-label="শব্দ">🔊</button>
-      <button class="ib" id="vib" aria-pressed="true" aria-label="কম্পন">📳</button>
-    </div>
+  <header class="d1" data-notr>
+    <button class="hb" id="snd" aria-pressed="true" aria-label="শব্দ"></button>
+    <div class="d1m"><span class="d1c"><img src="icon-192.png" alt="" width="34" height="34"></span><div><h1 class="d1t">IBADAH <span>360</span></h1><div class="d1s" id="hdHij"></div></div></div>
+    <button class="hb" id="vib" aria-pressed="true" aria-label="কম্পন"></button>
   </header>
-  <div class="hizam" aria-hidden="true"></div>
 
   <section class="view" id="v-home" hidden>
     <p class="hgreet2" id="hmGreet" data-notr></p>
@@ -2263,6 +2280,9 @@ html[data-theme=dark]:root:not(#z) .hhad2 .chip{background:rgba(255,255,255,.2);
 
 <script>
 {
+const HDRI={snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>',
+  vib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg>'};
 /* Native Android app: Android itself handles notifications, alarms and the adhan (window.IbadahNative). */
 const NATIVE=!!(window.IbadahNative&&window.IbadahNative.info);
 const nInfo=()=>{try{return JSON.parse(window.IbadahNative.info())}catch(e){return {}}};
@@ -2288,7 +2308,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=72;
+const APPVER=73;
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
 {id:'subhan',n:1,c:'tasbih',t:33,ar:'سُبْحَانَ اللَّهِ',pr:'সুবহানাল্লাহ',mn:'আল্লাহ পবিত্র ও সকল ত্রুটি থেকে মুক্ত।',fz:'প্রতি ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ ও ৩৩ বার আল্লাহু আকবার, আর ১০০ পূর্ণ করতে একবার “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…” বললে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।',src:'সহিহ মুসলিম ৫৯৭'},
@@ -2375,7 +2395,7 @@ function render(){
   const items=Object.entries(Lg).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
   $('todayList').innerHTML=items.length?items.map(([id,v])=>{const x=all().find(y=>y.id===id);return `<li><span>${esc(x?(x.pr||x.bn):id)}</span><b>${bn(v)}</b></li>`}).join(''):'<li><span>আজ এখনো শুরু হয়নি — বৃত্তে চাপ দিয়ে শুরু করুন</span></li>';
   $('snd').setAttribute('aria-pressed',S.snd);$('vib').setAttribute('aria-pressed',S.vib);
-  $('snd').textContent=S.snd?'🔊':'🔇';
+  $('snd').innerHTML=S.snd?HDRI.snd:HDRI.mute;$('vib').innerHTML=HDRI.vib;
   beadCount();machCount();
 }
 let ac;
@@ -2422,6 +2442,8 @@ $('reset').addEventListener('click',()=>{const d=cur();sheet(`<h3>“${esc(d.pr|
 $('add').addEventListener('click',()=>sheet(`<h3>নিজের যিকির যোগ করুন</h3><input id="nb" maxlength="60" placeholder="উচ্চারণ / নাম (বাংলায়)"><input id="na" maxlength="300" dir="rtl" placeholder="আরবি (ঐচ্ছিক)"><input id="nm" maxlength="200" placeholder="অর্থ (ঐচ্ছিক)"><input id="ns" maxlength="120" placeholder="সূত্র — যেমন: সহিহ মুসলিম ২৬৯৯ (ঐচ্ছিক)"><input id="nt" type="number" inputmode="numeric" min="1" placeholder="প্রস্তাবিত সংখ্যা (যেমন ৩৩)">${S.custom.some(c=>c.id===S.cur)?'<button class="ib" id="del" style="color:#e2735f">বর্তমান নিজস্ব যিকিরটি মুছুন</button>':''}${btns('যোগ করুন')}`,()=>{const n=$('nb').value.trim();if(!n){toast('নাম লিখুন');return false}const id='c'+Date.now(),t=parseInt($('nt').value,10);S.custom.push({id,c:'mine',pr:n,ar:$('na').value.trim(),mn:$('nm').value.trim(),src:$('ns').value.trim()||'নিজের যোগ করা',fz:'',t:t>0?t:33});S.cur=id;S.cat='mine';S.tmode=0;S.seq=null;save();render()}));
 $('wipe').addEventListener('click',()=>sheet(`<h3>সব হিসাব মুছে ফেলবেন?</h3><p class="sub" style="margin:0">সব যিকিরের গণনা, আজকের ও ৭ দিনের হিসাব, সর্বমোট এবং ধারাবাহিকতা (streak) শূন্য হবে। নিজের যোগ করা যিকিরগুলো থাকবে। এটি ফেরত আনা যাবে না।</p>${btns('হ্যাঁ, সব মুছুন','#b3402e')}`,()=>{S.count={};S.log={};S.total=0;S.seq=null;undoStack=[];save();render();toast('সব হিসাব মুছে ফেলা হয়েছে')}));
 $('snd').addEventListener('click',()=>{S.snd=!S.snd;save();render()});
+/* header: today's Hijri date under the name */
+{let hdLast='';const hdrDate=()=>{try{const s=hijStr(new Date(),true);if(s!==hdLast){hdLast=s;$('hdHij').textContent=s}}catch(e){}};setTimeout(hdrDate,0);setInterval(hdrDate,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hdrDate()});window.hdrDate=hdrDate}
 $('vib').addEventListener('click',()=>{S.vib=!S.vib;save();render()});
 
 // Prayer times: University of Islamic Sciences, Karachi (Fajr 18°, Isha 18°), Hanafi Asr (shadow ×2)
