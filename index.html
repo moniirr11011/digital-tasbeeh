@@ -2439,7 +2439,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=78;
+const APPVER=79;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4927,7 +4927,8 @@ function proSheet(go,fromSave){const used=S.pro&&S.pro.trialEnd,left=proTrialLef
   if($('proBuy'))$('proBuy').onclick=()=>{if(NATIVE&&window.IbadahNative.buyPro){proAfterBuy=go||null;try{window.IbadahNative.buyPro()}catch(e){}}else toast(L('প্রিমিয়াম কিনতে Play Store থেকে Ibadah 360 অ্যাপটি ইনস্টল করুন','To buy Premium, install Ibadah 360 from the Play Store'))}}
 /* Home: today's plan progress with tick boxes, or a card that invites people to try plans */
 function homePlans(){const B=$('hmPlan');if(!B)return;const now=today(),act=(S.plans||[]).filter(p=>plState(p).status==='on');
-  if(act.length){B.className='hplan';B.hidden=false;
+  if(act.length){B.hidden=true;return}/* the floating tracker shows plan progress now, so Home has no second copy */
+  if(false){B.className='hplan';B.hidden=false;
     B.innerHTML=act.slice(0,3).map(p=>{const st=plState(p),due=plDueTasks(p,now),D=(p.done||{})[now]||{},n=due.filter(t=>D[t.id]).length,pct=due.length?Math.round(n*100/due.length):100,all=st.totalDue?Math.round(st.doneDays*100/st.totalDue):0;
       return `<div class="hpc"><div class="hpct"><b>🎯 ${esc(p.name)}</b><button class="hpmore" data-hpo="${p.id}">${L('দিন ','Day ')}${bn(Math.min(st.len,st.idx+1))}/${bn(st.len)} ›</button></div>
         <div class="hpbar"><i style="width:${pct}%"></i></div><small class="hpsub">${due.length?L('আজ '+bn(n)+'/'+bn(due.length)+' সম্পন্ন','Today '+n+' of '+due.length+' done'):L('আজ কোনো আমল নেই','Nothing due today')} · ${L('মোট ','Overall ')}${bn(all)}%${st.streak?' · 🔥 '+bn(st.streak):''}</small>
