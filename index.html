@@ -1255,6 +1255,19 @@ html body #wqTop .wqnx .c.fb{background:#fff0f0!important;color:#9b1c22!importan
 .hplan.promo{position:relative;padding:16px;border-radius:22px;background:linear-gradient(135deg,#0e5f6b,#0b8a86 55%,#19b3a8);color:#fff;box-shadow:0 12px 26px -14px rgba(11,138,134,.8)}.hpp{display:flex;gap:12px;align-items:flex-start}.hppi{font-size:34px;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
 .hpp b{display:block;font-size:17px;margin:6px 0 4px}.hpp small{font-size:13px;opacity:.92;line-height:1.5}.hpnew{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ff5d6c;margin-right:6px}
 .hpgo{background:#fff!important;color:#0b6e6b!important;box-shadow:none!important;min-height:46px;margin-top:4px}.hpx{position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:22px;opacity:.8;cursor:pointer}
+#plFloat{position:fixed;right:12px;z-index:45;touch-action:none;transition:top .25s}#plFloat.lft{right:auto;left:12px}#plFloat.drag{transition:none;opacity:.9}#plFloat[hidden]{display:none}
+body:has(#qSheet:not([hidden])) #plFloat,body:has(#sheet.open) #plFloat{display:none}
+.pfb{position:relative;width:62px;height:62px;border:0;border-radius:50%;padding:0;cursor:pointer;background:conic-gradient(#19b3a8 calc(var(--p)*1%),#dbe9eb 0);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(11,110,107,.6);animation:pfpop .4s ease-out}
+.pfb b{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center;font:700 12px/1.05 inherit;color:#0b6e6b}.pfb b i{font-style:normal;font-size:18px}
+.pfb em{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff5d6c;color:#fff;font:800 11px/20px inherit;font-style:normal;box-shadow:0 0 0 2px #fff}.pfb em.nw{animation:pfpulse 1.6s infinite}
+@keyframes pfpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes pfpulse{50%{transform:scale(1.15)}}
+.pfp{width:min(280px,calc(100vw - 24px));border-radius:20px;background:#fff;box-shadow:0 18px 40px -12px rgba(0,40,40,.5);overflow:hidden;border:1px solid #d7ebe9;animation:pfpop .25s ease-out}
+#plFloat.open{transform:translateY(calc(-100% + 62px))}
+.pfh{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;background:linear-gradient(135deg,#0e5f6b,#0b8a86);color:#fff;font-size:18px}.pfh div{flex:1;min-width:0;display:flex;flex-direction:column}.pfh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfh small{font-size:11.5px;opacity:.9}.pfh button{border:0;background:rgba(255,255,255,.18);color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.pfbar{height:6px;background:#d5e9e7}.pfbar i{display:block;height:100%;background:#ffd76a;transition:width .3s}
+.pfp ul{list-style:none;margin:0;padding:8px;display:grid;gap:6px;max-height:44vh;overflow:auto}.pfp li button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:12px;background:#f4faf9;padding:9px 10px;font:600 13.5px inherit;color:var(--ink);text-align:left;cursor:pointer}
+.pfp li i{width:22px;height:22px;border-radius:7px;border:2px solid #9bb9be;display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px;flex:none}.pfp li .d i{background:#19b3a8;border-color:#19b3a8}.pfp li .d span{color:#6b858b;text-decoration:line-through}
+.pff{display:flex;justify-content:space-between;padding:0 10px 10px}.pff button{border:0;background:none;color:#0b6e6b;font:700 12.5px inherit;cursor:pointer;padding:6px}
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
 [data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
@@ -1928,6 +1941,19 @@ html[data-theme=dark] body #wqTop .wqnx .c.fb{background:#261010!important;color
 [data-theme=dark] .hpnew{background:#4e2024}
 [data-theme=dark] .hpgo{background:#181818!important;color:#4fede9!important}
 [data-theme=dark] .hpx{color:#ffffff}
+[data-theme=dark] .pfb{background:conic-gradient(#19b3a8 calc(var(--p)*1%),#1f2627 0);box-shadow:0 10px 24px -8px rgba(0,0,0,0.85)}
+[data-theme=dark] .pfb b{background:#181818;color:#4fede9}
+[data-theme=dark] .pfb em{background:#4e2024;color:#ffffff;box-shadow:0 0 0 2px rgba(255,255,255,0.12)}
+[data-theme=dark] .pfp{background:#181818;box-shadow:0 18px 40px -12px rgba(0,0,0,0.85);border:1px solid #324644}
+[data-theme=dark] .pfh{background:linear-gradient(135deg,#0e5f6b,#0b8a86);color:#ffffff}
+[data-theme=dark] .pfh button{background:rgba(24,24,24,0.18);color:#ffffff}
+[data-theme=dark] .pfbar{background:#202928}
+[data-theme=dark] .pfbar i{background:#4b3f1e}
+[data-theme=dark] .pfp li button{background:#17201e}
+[data-theme=dark] .pfp li i{border:2px solid #445154;color:#ffffff}
+[data-theme=dark] .pfp li .d i{background:#19b3a8;border-color:#19b3a8}
+[data-theme=dark] .pfp li .d span{color:#b0b9bc}
+[data-theme=dark] .pff button{color:#4fede9}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -2413,7 +2439,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=77;
+const APPVER=78;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -2606,7 +2632,7 @@ function prayerTimes(date, lat, lng, tz, PM) {
 }
 
 /* ---------- views ---------- */
-function show(v){if(!$('v-'+v))v='home';if(v!=='qibla'&&typeof qbStop==='function')qbStop();S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua','salah','hadith','wudu','waqf','deen','saved','hajj','halal','topics','pillars','lesson','adhkar','plans'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={plans:'home',hajj:'home',halal:'home',topics:'home',pillars:'home',lesson:'home',adhkar:'home',wudu:'home',waqf:'home',deen:'home',saved:'home',hadith:'home',azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',salah:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran'){openQuranView();setTimeout(()=>{try{renderHifzCard()}catch(e){}},300)}if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();if(v==='salah')renderSalah();if(v==='hadith')openHadith();if(v==='wudu')renderWudu();if(v==='waqf')renderWaqf();if(v==='deen')renderDeen();if(v==='saved')renderSaved();if(v==='plans'&&window.renderPlans)window.renderPlans();if(v==='hajj')renderHajj();if(v==='pillars')renderPillars();if(v==='adhkar')renderAdhkar();if(v==='halal')renderHalal();if(v==='topics'){tpI=-1;renderTopics()}window.scrollTo(0,0)}
+function show(v){if(!$('v-'+v))v='home';if(v!=='qibla'&&typeof qbStop==='function')qbStop();S.view=v;save();['home','tasbih','namaz','qibla','quran','azkar','names','cal','settings','donate','zakat','qaza','durood','jumua','salah','hadith','wudu','waqf','deen','saved','hajj','halal','topics','pillars','lesson','adhkar','plans'].forEach(k=>{$('v-'+k).hidden=k!==v});{const el=$('v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}const nv={plans:'home',hajj:'home',halal:'home',topics:'home',pillars:'home',lesson:'home',adhkar:'home',wudu:'home',waqf:'home',deen:'home',saved:'home',hadith:'home',azkar:'home',names:'home',cal:'home',zakat:'home',qaza:'home',durood:'home',jumua:'home',salah:'home',donate:'settings'}[v]||v;document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));if(v==='home')renderHome();if(v==='namaz')renderNamaz();if(v==='qibla')renderQibla();if(v==='quran'){openQuranView();setTimeout(()=>{try{renderHifzCard()}catch(e){}},300)}if(v==='azkar'){openAzkar()}if(v==='names')openNames();if(v==='cal')renderCal();if(v==='settings')renderSettings();if(v==='zakat')openZakat();if(v==='qaza')renderQaza();if(v==='durood')renderDurood();if(v==='jumua')renderJumua();if(v==='salah')renderSalah();if(v==='hadith')openHadith();if(v==='wudu')renderWudu();if(v==='waqf')renderWaqf();if(v==='deen')renderDeen();if(v==='saved')renderSaved();if(v==='plans'&&window.renderPlans)window.renderPlans();if(v==='hajj')renderHajj();if(v==='pillars')renderPillars();if(v==='adhkar')renderAdhkar();if(v==='halal')renderHalal();if(v==='topics'){tpI=-1;renderTopics()}window.scrollTo(0,0);try{plFloat()}catch(e){}}
 document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
 /* ---------- location ---------- */
@@ -4908,7 +4934,7 @@ function homePlans(){const B=$('hmPlan');if(!B)return;const now=today(),act=(S.p
         ${due.length?`<div class="hptk">${due.map(t=>`<button class="pltk sm" data-htk="${p.id}|${t.id}" aria-pressed="${!!D[t.id]}"><span class="b">${D[t.id]?'✓':''}</span><span class="tx">${plType(t.type)[1]} ${esc(plTaskText(t))}</span></button>`).join('')}</div>`:''}</div>`}).join('')
       +(act.length>3?`<button class="hpall" data-hpo="">${L('সব পরিকল্পনা ›','All plans ›')}</button>`:'');
     B.querySelectorAll('[data-htk]').forEach(b=>b.onclick=()=>{const [pid,tid]=b.dataset.htk.split('|'),p=S.plans.find(x=>x.id===pid);if(!p)return;p.done=p.done||{};const D=p.done[now]=p.done[now]||{};
-      if(D[tid])delete D[tid];else{D[tid]=1;buzz(30)}save();if(plDayDone(p,now))toast(L('মাশাআল্লাহ! আজকের সব আমল পূর্ণ ✓','MashaAllah! All of today’s deeds done ✓'));homePlans();nativePrayed()});
+      if(D[tid])delete D[tid];else{D[tid]=1;buzz(30)}save();if(plDayDone(p,now))toast(L('মাশাআল্লাহ! আজকের সব আমল পূর্ণ ✓','MashaAllah! All of today’s deeds done ✓'));homePlans();nativePrayed();plFloat()});
     B.querySelectorAll('[data-hpo]').forEach(b=>b.onclick=()=>{backTo='home';show('plans')});return}
   const hideTill=S.plPromo||'';if((S.plans||[]).length||hideTill>now){B.hidden=true;return}
   B.className='hplan promo';B.hidden=false;
@@ -4916,6 +4942,37 @@ function homePlans(){const B=$('hmPlan');if(!B)return;const now=today(),act=(S.p
     <button class="onbb hpgo" id="hpGo">${L('একটি পরিকল্পনা শুরু করুন','Start a plan')}</button>`;
   $('hpGo').onclick=()=>{backTo='home';show('plans')};
   $('hpX').onclick=()=>{S.plPromo=plAdd(now,14);save();B.hidden=true}}
+/* ---------- Floating plan tracker: a small ring button (drag it anywhere) that opens into a mini panel with today's ticks ---------- */
+let plfOpen=false;
+function plfData(){const now=today(),act=(S.plans||[]).filter(p=>plState(p).status==='on');let due=0,done=0;const rows=[];
+  act.forEach(p=>{const st=plState(p),D=(p.done||{})[now]||{},ts=plDueTasks(p,now);due+=ts.length;done+=ts.filter(t=>D[t.id]).length;if(ts.length)rows.push({p,st,ts,D})});return {act,due,done,rows}}
+function plFloat(){try{let el=$('plFloat');const v=S.view,d=plfData(),now=today();
+  const newbie=!d.act.length&&!(S.plans||[]).length&&!S.plfSeen&&(!S.plfFirst||plDiff(S.plfFirst,now)<7);
+  const show=v!=='plans'&&(newbie||(d.due&&(d.done<d.due||plfOpen)));
+  if(!show){if(el)el.hidden=true;return}
+  if(newbie&&!S.plfFirst){S.plfFirst=now;save()}
+  if(!el){el=document.createElement('div');el.id='plFloat';el.setAttribute('data-notr','');document.body.appendChild(el);plfDrag(el)}
+  el.hidden=false;const pos=S.plfPos||{r:1,y:0.78};el.style.top=Math.round(Math.min(.9,Math.max(.08,pos.y))*innerHeight)+'px';el.classList.toggle('lft',!pos.r);el.classList.toggle('open',plfOpen&&!newbie);
+  const pct=d.due?Math.round(d.done*100/d.due):0,left=d.due-d.done;
+  if(newbie){el.innerHTML=`<button class="pfb" data-pf="go" style="--p:0" aria-label="${L('আমল পরিকল্পনা','Ibadah plans')}"><b><i>🎯</i></b><em class="nw">${L('নতুন','NEW')}</em></button>`;}
+  else if(!plfOpen)el.innerHTML=`<button class="pfb" data-pf="tog" style="--p:${pct}" aria-label="${L('আজকের পরিকল্পনা','Today’s plan')}"><b><i>🎯</i>${bn(d.done)}/${bn(d.due)}</b>${left?`<em>${bn(left)}</em>`:''}</button>`;
+  else{const r=d.rows[0];el.innerHTML=`<div class="pfp"><div class="pfh">🎯<div><b>${esc(d.rows.length>1?L('আজকের পরিকল্পনা','Today’s plans'):r.p.name)}</b><small>${d.rows.length>1?L(bn(d.rows.length)+'টি পরিকল্পনা',d.rows.length+' plans'):L('দিন ','Day ')+bn(Math.min(r.st.len,r.st.idx+1))+'/'+bn(r.st.len)} · ${L('আজ ','Today ')}${bn(d.done)}/${bn(d.due)}${r.st.streak?' · 🔥 '+bn(r.st.streak):''}</small></div><button data-pf="tog" aria-label="${L('ছোট করুন','Minimise')}">—</button></div>
+    <div class="pfbar"><i style="width:${pct}%"></i></div>
+    <ul>${d.rows.map(x=>x.ts.map(t=>`<li><button class="${x.D[t.id]?'d':''}" data-pft="${x.p.id}|${t.id}" aria-pressed="${!!x.D[t.id]}"><i>${x.D[t.id]?'✓':''}</i><span>${plType(t.type)[1]} ${esc(plTaskText(t))}</span></button></li>`).join('')).join('')}</ul>
+    <div class="pff"><button data-pf="go">${L('সব পরিকল্পনা ›','All plans ›')}</button><button data-pf="tog">${L('ছোট করুন ▾','Minimise ▾')}</button></div></div>`}
+  el.querySelectorAll('[data-pf]').forEach(b=>b.onclick=e=>{if(el.__moved)return;if(b.dataset.pf==='go'){S.plfSeen=1;plfOpen=false;save();backTo=S.view||'home';show('plans')}else{plfOpen=!plfOpen;buzz(15);plFloat()}});
+  el.querySelectorAll('[data-pft]').forEach(b=>b.onclick=()=>{const [pid,tid]=b.dataset.pft.split('|'),p=S.plans.find(x=>x.id===pid);if(!p)return;p.done=p.done||{};const D=p.done[now]=p.done[now]||{};
+    if(D[tid])delete D[tid];else{D[tid]=1;buzz(30)}save();nativePrayed();
+    const dd=plfData();if(dd.done>=dd.due){toast(L('মাশাআল্লাহ! আজকের সব আমল পূর্ণ ✓','MashaAllah! All of today’s deeds done ✓'));plfOpen=false}
+    plFloat();if(S.view==='home')try{homePlans()}catch(e){}})}catch(e){}}
+/* drag the button up/down and to either side; it snaps to the nearest edge and remembers where it was left */
+function plfDrag(el){let sx,sy,st,moved=false;
+  el.addEventListener('pointerdown',e=>{if(plfOpen)return;sx=e.clientX;sy=e.clientY;st=el.getBoundingClientRect().top;moved=false;el.__moved=false;el.__pid=e.pointerId});
+  el.addEventListener('pointermove',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<8)return;if(!moved)try{el.setPointerCapture(el.__pid)}catch(x){}moved=true;el.__moved=true;el.classList.add('drag');
+    el.style.top=Math.min(innerHeight-90,Math.max(60,st+dy))+'px';el.style.transform=`translateX(${dx}px)`});
+  const end=e=>{if(sx==null)return;if(moved){el.classList.remove('drag');el.style.transform='';S.plfPos={r:e.clientX>innerWidth/2?1:0,y:parseFloat(el.style.top)/innerHeight};save();plFloat();setTimeout(()=>el.__moved=false,50)}sx=null};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+setInterval(()=>{if(!document.hidden)plFloat()},60000);addEventListener('resize',()=>plFloat());setTimeout(plFloat,1500);
 let nSyncBusy=false;
 async function nativeSync(){if(!NATIVE||nSyncBusy||!S.loc)return;nSyncBusy=true;
   try{const c=pnCfg(),az=azCfg(),mode=azMode(),lang=S.lang==='bn'?'bn':'en',ev=[],now=Date.now(),cut=s=>s.length>220?s.slice(0,217)+'…':s;

@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /** Builds the notifications. */
 final class Notes {
   private Notes() {}
-  static final String CH_AZAN = "azan_v1", CH_REM = "reminders_v1", CH_DAILY = "daily_v1";
+  static final String CH_AZAN = "azan_v1", CH_REM = "reminders_v2", CH_DAILY = "daily_v2";
   static final int ID_AZAN = 7001;
 
   static NotificationManager nm(Context c) { return (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); }
@@ -28,10 +28,22 @@ final class Notes {
     a.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
     a.setBypassDnd(false);
     nm.createNotificationChannel(a);
-    NotificationChannel r = new NotificationChannel(CH_REM, "Prayer reminders", NotificationManager.IMPORTANCE_HIGH);
-    r.setDescription("Before and after each prayer");
+    // v2 channels: Android never lets an app change an existing channel's sound, so the old silent-prone ones are replaced.
+    // Both now pop up AND ring with the phone's notification sound and vibrate.
+    for (String old : new String[] {"reminders_v1", "daily_v1"}) try { nm.deleteNotificationChannel(old); } catch (Exception e) { /* */ }
+    android.media.AudioAttributes aa = new android.media.AudioAttributes.Builder()
+        .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+    Uri snd = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+    long[] vib = {0, 250, 150, 250};
+    NotificationChannel r = new NotificationChannel(CH_REM, "Prayer & plan reminders", NotificationManager.IMPORTANCE_HIGH);
+    r.setDescription("Before and after each prayer, and your ibadah plan reminders");
+    r.setSound(snd, aa); r.enableVibration(true); r.setVibrationPattern(vib); r.enableLights(true);
+    r.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
     nm.createNotificationChannel(r);
-    NotificationChannel d = new NotificationChannel(CH_DAILY, "Daily ayah, hadith and Quran", NotificationManager.IMPORTANCE_DEFAULT);
+    NotificationChannel d = new NotificationChannel(CH_DAILY, "Daily ayah, hadith and Quran", NotificationManager.IMPORTANCE_HIGH);
+    d.setSound(snd, aa); d.enableVibration(true); d.setVibrationPattern(vib);
+    d.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
     nm.createNotificationChannel(d);
   }
 
@@ -57,6 +69,7 @@ final class Notes {
         .setStyle(new Notification.BigTextStyle().bigText(body))
         .setShowWhen(true)
         .setAutoCancel(true)
+        .setCategory(Notification.CATEGORY_REMINDER)
         .setContentIntent(open(c, o.optString("open", "home"), o.optInt("id", 1)));
   }
 
