@@ -1268,6 +1268,7 @@ body:has(#qSheet:not([hidden])) #plFloat,body:has(#sheet.open) #plFloat{display:
 .pfp ul{list-style:none;margin:0;padding:8px;display:grid;gap:6px;max-height:44vh;overflow:auto}.pfp li button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:12px;background:#f4faf9;padding:9px 10px;font:600 13.5px inherit;color:var(--ink);text-align:left;cursor:pointer}
 .pfp li i{width:22px;height:22px;border-radius:7px;border:2px solid #9bb9be;display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px;flex:none}.pfp li .d i{background:#19b3a8;border-color:#19b3a8}.pfp li .d span{color:#6b858b;text-decoration:line-through}
 .pff{display:flex;justify-content:space-between;padding:0 10px 10px}.pff button{border:0;background:none;color:#0b6e6b;font:700 12.5px inherit;cursor:pointer;padding:6px}
+.pfideas{display:flex;flex-direction:column;gap:6px}.pfideas>span{font-size:13.5px;font-weight:700;color:#0b6e6b}.pfich{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:170px;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.pfideas small{float:right;color:#5d7a82;font-weight:600}.pfich::-webkit-scrollbar{display:none}.pfich button{white-space:normal;text-align:left;border:1.5px solid #bfe3df;background:linear-gradient(180deg,#f2fbf9,#e4f6f3);color:var(--ink);border-radius:14px;padding:9px 11px;font:600 12.5px/1.35 inherit;cursor:pointer}
 /*DARK-START*/
 :root[data-theme=dark]{--bg:#06231b;--bg2:#0a3227;--card:rgba(24,24,24,0.055);--line:rgba(101,86,48,0.18);--ink:#f4ecd8;--mute:#a9bfb4;--gold:#e9c97a;--gold2:#ebd6a5;--em:#69deb5;--glow:rgba(0,0,0,0.85)}
 [data-theme=dark] .bar{background:rgba(127,127,127,0.2)}
@@ -1954,6 +1955,9 @@ html[data-theme=dark] body #wqTop .wqnx .c.fb{background:#261010!important;color
 [data-theme=dark] .pfp li .d i{background:#19b3a8;border-color:#19b3a8}
 [data-theme=dark] .pfp li .d span{color:#b0b9bc}
 [data-theme=dark] .pff button{color:#4fede9}
+[data-theme=dark] .pfideas>span{color:#4fede9}
+[data-theme=dark] .pfideas small{color:#b4bfc2}
+[data-theme=dark] .pfich button{border:1.5px solid #344d4b;background:linear-gradient(180deg,#15221f,#192623)}
 /* hand-tuned dark rules (after generated ones) */
 [data-theme=dark] .tgl{background:#3b4649;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 [data-theme=dark] .tgl::after{background:#e9eef0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -2439,7 +2443,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=79;
+const APPVER=80;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4754,7 +4758,21 @@ const PL_TPL=[
  ['🕋','প্রতি শুক্রবার সূরা আল-কাহফ','Surah Al-Kahf every Friday',{days:84,tasks:[{type:'quran',unit:'surah',kind:'kahf',qty:1,on:{t:'fri'},times:['09:00']}]}],
  ['💚','প্রতিদিন ১০০ বার দরুদ','100 durood every day',{days:40,tasks:[{type:'durood',qty:100,times:['13:00','20:00']}]}],
  ['🤲','প্রতিদিন ১০০ বার ইস্তিগফার','100 istighfar every day',{days:40,tasks:[{type:'istighfar',qty:100,times:['07:00','22:00']}]}],
- ['💝','প্রতিদিন সদকা','Sadaqah every day',{days:30,tasks:[{type:'sadaqah',qty:10,times:['10:00']}]}]];
+ ['💝','প্রতিদিন সদকা','Sadaqah every day',{days:30,tasks:[{type:'sadaqah',qty:10,times:['10:00']}]}],
+ ['🌄','৪০ দিন জামাতে ফজর (তাকবীরে উলা সহ)','Fajr in congregation for 40 days (first takbir)',{days:40,miss:'restart',tasks:[{type:'custom',label:'জামাতে ফজর — তাকবীরে উলা',labelEn:'Fajr in congregation — first takbir',times:['04:45']}]}],
+ ['☀️','৩০ দিন ইশরাক ও চাশত','Ishraq and Duha for 30 days',{days:30,tasks:[{type:'salah',kind:'ishraq',qty:2,times:['06:45']},{type:'salah',kind:'duha',qty:4,times:['10:00']}]}],
+ ['🌇','৪০ দিন আওয়াবীন','Awwabin for 40 days',{days:40,tasks:[{type:'salah',kind:'awwabin',qty:6,times:['18:00']}]}],
+ ['🌅','প্রতিদিন সকালে সূরা ইয়াসিন','Surah Ya-Sin every morning',{days:30,tasks:[{type:'quran',unit:'surah',kind:'yasin',qty:1,times:['06:30']}]}],
+ ['🌙','প্রতি রাতে সূরা আল-ওয়াকিয়া','Surah Al-Waqi‘ah every night',{days:30,tasks:[{type:'quran',unit:'surah',kind:'waqiah',qty:1,times:['21:00']}]}],
+ ['📗','প্রতিদিন ৫ পৃষ্ঠা কুরআন','5 pages of Quran a day',{days:90,tasks:[{type:'quran',unit:'page',qty:5,times:['07:00','20:30']}]}],
+ ['🌤','সকাল-সন্ধ্যার আযকার (৪০ দিন)','Morning & evening adhkar for 40 days',{days:40,tasks:[{type:'dhikr',label:'সকালের আযকার',labelEn:'Morning adhkar',qty:1,times:['06:30']},{type:'dhikr',label:'সন্ধ্যার আযকার',labelEn:'Evening adhkar',qty:1,times:['17:30']}]}],
+ ['🕋','প্রতি নামাজের পর আয়াতুল কুরসি','Ayat al-Kursi after every prayer',{days:40,tasks:[{type:'custom',label:'প্রতি ফরজ নামাজের পর আয়াতুল কুরসি (৫ বার)',labelEn:'Ayat al-Kursi after each fard prayer (5 times)',times:['13:30','21:00']}]}],
+ ['📿','প্রতি নামাজের পর তাসবিহে ফাতিমা','Tasbih Fatimah after every prayer',{days:40,tasks:[{type:'dhikr',label:'সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৪ — প্রতি নামাজের পর',labelEn:'SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34 — after each prayer',qty:5,times:['13:30','21:00']}]}],
+ ['💚','প্রতি শুক্রবার ১০০০ দরুদ','1000 durood every Friday',{days:84,tasks:[{type:'durood',qty:1000,on:{t:'fri'},times:['10:00','16:00']}]}],
+ ['🤲','প্রতি শুক্রবার সদকা','Sadaqah every Friday',{days:84,tasks:[{type:'sadaqah',qty:100,on:{t:'fri'},times:['12:00']}]}],
+ ['✨','৯৯ দিনে আল্লাহর ৯৯ নাম শিখুন','Learn the 99 Names of Allah in 99 days',{days:99,tasks:[{type:'custom',label:'আল্লাহর একটি নাম ও অর্থ মুখস্থ করা',labelEn:'Learn one Name of Allah and its meaning',times:['08:00']}]}],
+ ['🌙','প্রতি রাতে ঘুমের আগের আমল','Bedtime sunnah every night',{days:30,tasks:[{type:'custom',label:'ঘুমের আগে আয়াতুল কুরসি, তিন কুল ও তাসবিহে ফাতিমা',labelEn:'Before sleep: Ayat al-Kursi, the three Quls and Tasbih Fatimah',times:['22:30']}]}],
+ ['🌌','সালাতুত তাসবিহ — প্রতি শুক্রবার','Salatut Tasbih every Friday',{days:84,tasks:[{type:'salah',kind:'tasbih',qty:4,on:{t:'fri'},times:['21:30']}]}]];
 const plDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const plAdd=(k,n)=>{const d=plDate(k);d.setDate(d.getDate()+n);return dk(d)};
 const plDiff=(a,b)=>Math.round((plDate(b)-plDate(a))/864e5);
@@ -4764,7 +4782,7 @@ function plTaskText(t){const n=bn(t.qty||0);switch(t.type){
   case 'salah':{const k=PL_SALAH.find(x=>x[0]===t.kind)||PL_SALAH[0];return L(k[1]+' নামাজ — '+n+' রাকাত',k[2]+' — '+n+' rak‘ah')}
   case 'fast':return L('রোজা রাখা','Keep the fast');
   case 'quran':{if(t.unit==='surah'){const s=PL_SURAH.find(x=>x[0]===t.kind);return s?L(s[1]+' পড়া','Read '+s[2]):(t.label||L('সূরা পড়া','Read a surah'))}const u=PL_QUNIT.find(x=>x[0]===t.unit)||PL_QUNIT[0];return L('কুরআন — '+n+' '+u[1],'Quran — '+n+' '+u[2])}
-  case 'dhikr':return L((t.label||'যিকির')+' — '+n+' বার',(t.label||'Dhikr')+' — '+n+' times');
+  case 'dhikr':return (t.qty||0)<=1?(t.label||L('যিকির','Dhikr')):L((t.label||'যিকির')+' — '+n+' বার',(t.label||'Dhikr')+' — '+n+' times');
   case 'durood':return L('দরুদ — '+n+' বার','Durood — '+n+' times');
   case 'istighfar':return L('ইস্তিগফার — '+n+' বার','Istighfar — '+n+' times');
   case 'sadaqah':return L('সদকা — ৳'+n,'Sadaqah — ৳'+n);
@@ -4817,14 +4835,16 @@ function plDetail(id){const p=(S.plans||[]).find(x=>x.id===id);if(!p)return;cons
   $('plE').onclick=()=>{closeSheet();plOpenEditor(id)};
   if($('plStop'))$('plStop').onclick=()=>{p.ended=now;save();closeSheet();renderPlans();nativeSync()};
   $('plDel').onclick=()=>{if(!confirm(L('এই পরিকল্পনা ও এর সব টিক মুছে যাবে। নিশ্চিত?','This plan and all its ticks will be deleted. Are you sure?')))return;S.plans=S.plans.filter(x=>x.id!==id);save();closeSheet();renderPlans();nativeSync()}}
+const plTplTasks=T=>(T.tasks||[]).map(t=>{const x=Object.assign({},t);if(x.labelEn){x.label=S.lang==='bn'?x.label:x.labelEn;delete x.labelEn}return x});
 const plNewTask=type=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,qty:{salah:2,quran:1,dhikr:100,durood:100,istighfar:100,sadaqah:10}[type]||1,kind:type==='salah'?'nafl':type==='quran'?'mulk':'',unit:type==='quran'?'page':'',label:'',on:{t:'all'},times:[{salah:'21:00',fast:'04:00',quran:'21:00'}[type]||'20:00']});
 function plOpenEditor(id,tpl){const src=id?(S.plans||[]).find(x=>x.id===id):null;
   plEdit=src?JSON.parse(JSON.stringify(src)):Object.assign({id:'p'+Date.now().toString(36),name:'',note:'',start:today(),days:40,miss:'continue',chkT:'21:30',tasks:[],done:{},created:Date.now()},tpl||{});
-  plEdit.tasks=(plEdit.tasks||[]).map(t=>Object.assign(plNewTask(t.type),t));plEditor()}
+  plEdit.tasks=(plEdit.tasks||[]).map(t=>{const x=Object.assign({},t);if(x.labelEn){x.label=S.lang==='bn'?x.label:x.labelEn;delete x.labelEn}return Object.assign(plNewTask(x.type),x)});plEditor()}
 function plEditor(){const p=plEdit,tm=dk(new Date(Date.now()+864e5));
   const dayChips=[7,21,30,40,41,90].map(n=>`<button data-pd="${n}" aria-pressed="${p.days===n}">${bn(n)}</button>`).join('');
   const tasks=p.tasks.map((t,i)=>plTaskForm(t,i)).join('');
   openSheet(L(p.created&&(S.plans||[]).some(x=>x.id===p.id)?'পরিকল্পনা পরিবর্তন':'নতুন পরিকল্পনা',(S.plans||[]).some(x=>x.id===p.id)?'Edit plan':'New plan'),`<div class="plf" data-notr>
+   <div class="pfideas"><span>💡 ${L('ধারণা থেকে বেছে নিন — চাপলে আমলগুলো যোগ হবে','Pick an idea — tap to add its deeds')} <small>${bn(PL_TPL.length)} ›</small></span><div class="pfich">${PL_TPL.map(([i,b,e],j)=>`<button data-pid="${j}">${i} ${L(b,e)}</button>`).join('')}</div></div>
    <label>${L('নাম','Name')}<input id="pfN" maxlength="60" value="${esc(p.name)}" placeholder="${L('যেমন: ৪১ দিনের মানত','e.g. My 41-day vow')}"></label>
    <label>${L('নিয়ত / নোট (ঐচ্ছিক)','Intention / note (optional)')}<input id="pfNote" maxlength="140" value="${esc(p.note||'')}" placeholder="${L('যেমন: মায়ের সুস্থতার জন্য','e.g. for my mother’s health')}"></label>
    <div class="pfrow"><span>${L('শুরু','Start')}</span><div class="pfch"><button data-ps="${today()}" aria-pressed="${p.start===today()}">${L('আজ','Today')}</button><button data-ps="${tm}" aria-pressed="${p.start===tm}">${L('আগামীকাল','Tomorrow')}</button><input type="date" id="pfS" value="${p.start}"></div></div>
@@ -4841,6 +4861,10 @@ function plEditor(){const p=plEdit,tm=dk(new Date(Date.now()+864e5));
   B.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{pull();p.days=+b.dataset.pd;plEditor()});
   B.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{pull();p.miss=b.dataset.pm;plEditor()});
   B.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{pull();p.chkT='';plEditor()});
+  B.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{pull();const T=PL_TPL[+b.dataset.pid],c=T[3];
+    plTplTasks(c).forEach(t=>p.tasks.push(Object.assign(plNewTask(t.type),JSON.parse(JSON.stringify(t)),{id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)})));
+    if(!p.name)p.name=L(T[1],T[2]);if(!p.tasks.length||p.tasks.length===plTplTasks(c).length){p.days=c.days||p.days;if(c.miss)p.miss=c.miss}
+    buzz(20);toast(L('যোগ হয়েছে: ','Added: ')+L(T[1],T[2]));plEditor();setTimeout(()=>{const l=B.querySelector('[data-ti="'+(p.tasks.length-1)+'"]');if(l)l.scrollIntoView({block:'center'})},60)});
   B.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{pull();p.tasks.push(plNewTask(b.dataset.pa));plEditor();setTimeout(()=>{const l=B.querySelector('[data-ti="'+(p.tasks.length-1)+'"]');if(l)l.scrollIntoView({block:'center'})},50)});
   B.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{pull();p.tasks.splice(+b.dataset.tdel,1);plEditor()});
   B.querySelectorAll('[data-ton]').forEach(b=>b.onclick=()=>{pull();const [i,v]=b.dataset.ton.split('|'),t=p.tasks[+i];t.on={t:v,wd:t.on.wd||[1,4],hd:t.on.hd||[13,14,15]};plEditor()});
