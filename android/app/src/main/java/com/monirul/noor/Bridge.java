@@ -36,6 +36,14 @@ final class Bridge {
     try { return Scheduler.schedule(a); } catch (Exception e) { return -1; }
   }
 
+  /** Premium through Google Play: state as JSON, the Play payment sheet, and Play's own subscription page */
+  @JavascriptInterface public String proState() { return a.billing == null ? "{\"active\":false,\"ready\":false,\"err\":\"noplay\"}" : a.billing.state(); }
+  @JavascriptInterface public void buyPro() { if (a.billing != null) a.billing.buy(); }
+  @JavascriptInterface public void proRefresh() { if (a.billing != null) a.billing.refresh(); }
+  @JavascriptInterface public void manageSub() {
+    open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=" + Billing.PRODUCT + "&package=" + a.getPackageName())));
+  }
+
   @JavascriptInterface public void setPrayed(String day, String csv) { Store.setPrayed(a, day, csv); }
 
   @JavascriptInterface public void askNotif() {

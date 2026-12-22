@@ -2413,7 +2413,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=76;
+const APPVER=77;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4876,7 +4876,18 @@ function proTrialLeft(){const e=S.pro&&S.pro.trialEnd;return e&&e>=today()?plDif
 function isPro(){return !PAYWALL_LIVE||!!(S.pro&&S.pro.paid)||proTrialLeft()>0}
 function proBadge(){return `<em class="probadge">👑 ${L('প্রিমিয়াম','Premium')}</em>`}
 function proNeed(go){if(isPro())return go&&go(),true;proSheet(go);return false}
-function proSheet(go,fromSave){const used=S.pro&&S.pro.trialEnd,left=proTrialLeft(),price=PRO_PRICE?PRO_PRICE+' / '+L('বছর','year'):L('অল্প বার্ষিক মূল্য','A small yearly price');
+/* Google Play tells the page what the person owns: window.nativePro({active,ready,price,err,ev}) */
+let proAfterBuy=null;
+window.nativePro=o=>{try{S.pro=S.pro||{};const was=!!S.pro.paid;S.pro.paid=!!o.active;if(o.price)S.pro.price=o.price;S.pro.err=o.err||'';save();
+  if(o.ev==='bought'||(!was&&o.active)){if(!$('qSheet').hidden&&$('qShB').querySelector('.prosh'))closeSheet();toast(L('জাযাকাল্লাহু খাইরান! প্রিমিয়াম চালু হয়েছে 👑','JazakAllahu khayran! Premium is on 👑'));const g=proAfterBuy;proAfterBuy=null;g&&g()}
+  else if(o.ev==='pending')toast(L('পেমেন্ট প্রক্রিয়াধীন — সম্পন্ন হলে প্রিমিয়াম চালু হবে','Payment is pending — Premium turns on when it completes'));
+  else if(o.ev==='unavailable')toast(L('এই মুহূর্তে Play Store থেকে কেনা যাচ্ছে না। পরে আবার চেষ্টা করুন।','Buying from the Play Store isn’t available right now. Please try again later.'));
+  else if(o.ev==='error')toast(L('পেমেন্ট সম্পন্ন হয়নি। আবার চেষ্টা করুন।','The payment didn’t go through. Please try again.'));
+  if(S.view==='plans'&&window.renderPlans)window.renderPlans();if(S.view==='settings')try{renderSettings()}catch(e){}}catch(e){}};
+function proPull(){if(NATIVE&&window.IbadahNative.proState)try{window.nativePro(JSON.parse(window.IbadahNative.proState()))}catch(e){}}
+setTimeout(proPull,800);
+function proSheet(go,fromSave){const used=S.pro&&S.pro.trialEnd,left=proTrialLeft(),pp=PRO_PRICE||(S.pro&&S.pro.price)||'',price=pp?pp+' / '+L('বছর','year'):L('অল্প বার্ষিক মূল্য','A small yearly price');
+  if(S.pro&&S.pro.paid){openSheet(L('Ibadah 360 প্রিমিয়াম','Ibadah 360 Premium'),`<div class="prosh" data-notr><div class="procrown">👑</div><p class="profree">${L('আপনার প্রিমিয়াম চালু আছে। জাযাকাল্লাহু খাইরান!','Your Premium is active. JazakAllahu khayran!')}</p>${NATIVE&&window.IbadahNative.manageSub?`<button class="ib rtb" id="proMg">${L('Google Play-তে সাবস্ক্রিপশন দেখুন / বাতিল করুন','Manage or cancel on Google Play')}</button>`:''}</div>`);if($('proMg'))$('proMg').onclick=()=>window.IbadahNative.manageSub();return}
   openSheet(L('Ibadah 360 প্রিমিয়াম','Ibadah 360 Premium'),`<div class="prosh" data-notr><div class="procrown">👑</div>
    ${fromSave?`<p class="profree">${L('আপনার পরিকল্পনা তৈরি। সংরক্ষণ করতে ও রোজ রিমাইন্ডার পেতে প্রিমিয়াম দরকার।','Your plan is ready. Saving it and getting daily reminders needs Premium.')}</p>`:''}<b class="prop">${price}</b>
    <ul><li>🎯 <span><b>${L('আমার আমল পরিকল্পনা','My ibadah plans')}</b>${L('মানত, নফল, রোজা, কুরআন — নিজের মতো পরিকল্পনা, রোজ রিমাইন্ডার ও টিক','Vows, nafl, fasts, Quran — your own plans with daily reminders and ticks')}</span></li>
@@ -4887,7 +4898,7 @@ function proSheet(go,fromSave){const used=S.pro&&S.pro.trialEnd,left=proTrialLef
   const q=$('qShB');
   if($('proGo'))$('proGo').onclick=()=>{closeSheet();go&&go()};
   if($('proTry'))$('proTry').onclick=()=>{S.pro=Object.assign(S.pro||{},{trialEnd:plAdd(today(),PRO_TRIAL_DAYS-1)});save();closeSheet();toast(L('ফ্রি ট্রায়াল চালু হয়েছে','Your free trial has started'));go&&go()};
-  if($('proBuy'))$('proBuy').onclick=()=>{if(NATIVE&&window.IbadahNative.buyPro){try{window.IbadahNative.buyPro()}catch(e){}}else toast(L('পেমেন্ট শিগগিরই চালু হবে','Payment is coming soon'))}}
+  if($('proBuy'))$('proBuy').onclick=()=>{if(NATIVE&&window.IbadahNative.buyPro){proAfterBuy=go||null;try{window.IbadahNative.buyPro()}catch(e){}}else toast(L('প্রিমিয়াম কিনতে Play Store থেকে Ibadah 360 অ্যাপটি ইনস্টল করুন','To buy Premium, install Ibadah 360 from the Play Store'))}}
 /* Home: today's plan progress with tick boxes, or a card that invites people to try plans */
 function homePlans(){const B=$('hmPlan');if(!B)return;const now=today(),act=(S.plans||[]).filter(p=>plState(p).status==='on');
   if(act.length){B.className='hplan';B.hidden=false;
@@ -4962,7 +4973,7 @@ if(NATIVE){window.nativeOpen=v=>{if($('v-'+v))show(v)};
       else if(i.batt===false&&!a.b&&window.IbadahNative.askBattery){a.b=1;save();window.IbadahNative.askBattery()}
       else if(!i.exact&&!a.e){a.e=1;save();window.IbadahNative.askExact()}
       else if(i.fsi===false&&azMode()==='full'&&!a.f){a.f=1;save();window.IbadahNative.askFullScreen()}}catch(e){}};
-  let nSetT=0;window.nativeChanged=()=>{try{if(S.view==='settings')renderSettings()}catch(e){}nativeSync();clearTimeout(nSetT);nSetT=setTimeout(nativeSetup,900)};setTimeout(nativeSetup,2500);setInterval(nativeSetup,20000);window.nativeSync=nativeSync;window.nativeSheet=nativeSheet;
+  let nSetT=0;window.nativeChanged=()=>{try{if(S.view==='settings')renderSettings()}catch(e){}try{proPull()}catch(e){}nativeSync();clearTimeout(nSetT);nSetT=setTimeout(nativeSetup,900)};setTimeout(nativeSetup,2500);setInterval(nativeSetup,20000);window.nativeSync=nativeSync;window.nativeSheet=nativeSheet;
   setTimeout(nativeSync,3500);setTimeout(nativeTheme,800);setInterval(nativeTheme,4000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)nativeSync()});
   document.documentElement.classList.add('native')}

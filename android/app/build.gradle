@@ -9,8 +9,8 @@ android {
     applicationId 'com.monirul.noor'
     minSdk 26
     targetSdk 36
-    versionCode 23
-    versionName '2.0.3'
+    versionCode 24
+    versionName '2.1.0'
   }
   signingConfigs {
     debug { storeFile file('../test.keystore'); storePassword 'android'; keyAlias 'test'; keyPassword 'android' }
@@ -46,3 +46,7 @@ tasks.register('webAssets', Copy) {
   from('../..') { include 'icon-maskable-512.png'; rename { 'ic_app_fg.png' }; into 'drawable-nodpi' }
 }
 preBuild.dependsOn 'webAssets'
+
+dependencies {
+  implementation 'com.android.billingclient:billing:8.3.0'   // Premium subscription through Google Play
+}

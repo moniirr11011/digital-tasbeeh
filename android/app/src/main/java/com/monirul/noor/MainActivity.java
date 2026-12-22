@@ -28,6 +28,7 @@ public class MainActivity extends Activity {
   static final String HOME = "https://moniirr11011.github.io/digital-tasbeeh/";
   static final int REQ_NOTIF = 11, REQ_LOC = 12, REQ_FILE = 13;
   private WebView web;
+  Billing billing;
   private FrameLayout root;
   private boolean loaded, failed;
   private String pendingOpen;
@@ -65,6 +66,7 @@ public class MainActivity extends Activity {
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.setBackgroundColor(0xFF0F1F26);
     web.addJavascriptInterface(new Bridge(this), "IbadahNative");
+    try { billing = new Billing(this); } catch (Exception e) { billing = null; }   // no Play Store on this phone: the app still works
 
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -191,10 +193,13 @@ public class MainActivity extends Activity {
     super.onResume();
     web.onResume();
     if (loaded) web.evaluateJavascript("window.nativeChanged&&window.nativeChanged()", null);
+    if (billing != null) billing.refresh();
   }
+  void js(String code) { if (web != null && loaded) web.evaluateJavascript(code, null); }
   @Override protected void onPause() { web.onPause(); super.onPause(); }
   @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
   @Override protected void onDestroy() {
+    if (billing != null) billing.end();
     if (web != null) { root.removeView(web); web.destroy(); }
     super.onDestroy();
   }
