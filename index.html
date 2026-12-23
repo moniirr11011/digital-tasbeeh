@@ -2456,7 +2456,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=87;
+const APPVER=88;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4983,7 +4983,10 @@ setTimeout(rateMaybe,6000);
 const PAYWALL_LIVE=true,PRO_TRIAL_DAYS=7,PRO_PRICE='';/* PRO_PRICE e.g. '৳১৫০' once decided; payment needs Google Play Billing in the native app */
 function proTrialLeft(){const e=S.pro&&S.pro.trialEnd;return e&&e>=today()?plDiff(today(),e)+1:0}
 const PRO_OWNERS=['moniirr@gmail.com'];
-function proOwner(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&u.emailVerified&&PRO_OWNERS.includes((u.email||'').toLowerCase()))}
+function proOwnerEmail(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&PRO_OWNERS.includes((u.email||'').toLowerCase()))}
+function proOwner(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&proOwnerEmail()&&(u.emailVerified||(u.providerData||[]).some(x=>x.providerId==='google.com')))}
+async function proOwnerRefresh(){let u=null;try{u=FBUSER}catch(e){}if(!u||u.emailVerified||!proOwnerEmail())return;try{await u.reload();FBUSER=FB.auth.currentUser;if(proOwner()){toast(L('প্রিমিয়াম চালু হয়েছে','Premium is on'));try{plFloat()}catch(e){}try{homePlans()}catch(e){}}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)proOwnerRefresh()});
 function isPro(){return !PAYWALL_LIVE||proOwner()||!!(S.pro&&S.pro.paid)||proTrialLeft()>0}
 function proBadge(){return `<em class="probadge">👑 ${L('প্রিমিয়াম','Premium')}</em>`}
 function proNeed(go){if(isPro())return go&&go(),true;proSheet(go);return false}
@@ -4997,7 +5000,7 @@ window.nativePro=o=>{try{S.pro=S.pro||{};const was=!!S.pro.paid;S.pro.paid=!!o.a
   if(S.view==='plans'&&window.renderPlans)window.renderPlans();if(S.view==='settings')try{renderSettings()}catch(e){}}catch(e){}};
 function proPull(){if(NATIVE&&window.IbadahNative.proState)try{window.nativePro(JSON.parse(window.IbadahNative.proState()))}catch(e){}}
 setTimeout(proPull,800);
-function proSheet(go,fromSave){const used=S.pro&&S.pro.trialEnd,left=proTrialLeft(),pp=PRO_PRICE||(S.pro&&S.pro.price)||'',price=pp?pp+' / '+L('বছর','year'):L('অল্প বার্ষিক মূল্য','A small yearly price');
+function proSheet(go,fromSave){if(proOwnerEmail()&&!proOwner()){openSheet(L('ইমেইল যাচাই করুন','Verify your email'),'<p class="sub">'+L('moniirr@gmail.com-এ পাঠানো যাচাইয়ের লিংকে চাপুন, তারপর অ্যাপে ফিরে আসুন — প্রিমিয়াম নিজে থেকে চালু হবে।','Tap the verification link sent to moniirr@gmail.com, then come back to the app — Premium turns on by itself.')+'</p><button class="btn" id="pvRs" style="width:100%;margin-top:10px">'+L('যাচাইয়ের ইমেইল আবার পাঠান','Send the verification email again')+'</button><button class="btn" id="pvCk" style="width:100%;margin-top:8px">'+L('আমি যাচাই করেছি','I have verified')+'</button>');$('pvRs').onclick=async()=>{try{await FB.Au.sendEmailVerification(FBUSER);toast(L('পাঠানো হয়েছে — ইনবক্স ও স্প্যাম দেখুন','Sent — check inbox and spam'))}catch(e){toast(authErr(e))}};$('pvCk').onclick=async()=>{await proOwnerRefresh();if(proOwner()){closeSheet();go&&go()}else toast(L('এখনো যাচাই হয়নি','Not verified yet'))};return}const used=S.pro&&S.pro.trialEnd,left=proTrialLeft(),pp=PRO_PRICE||(S.pro&&S.pro.price)||'',price=pp?pp+' / '+L('বছর','year'):L('অল্প বার্ষিক মূল্য','A small yearly price');
   if(S.pro&&S.pro.paid){openSheet(L('Ibadah 360 প্রিমিয়াম','Ibadah 360 Premium'),`<div class="prosh" data-notr><div class="procrown">👑</div><p class="profree">${L('আপনার প্রিমিয়াম চালু আছে। জাযাকাল্লাহু খাইরান!','Your Premium is active. JazakAllahu khayran!')}</p>${NATIVE&&window.IbadahNative.manageSub?`<button class="ib rtb" id="proMg">${L('Google Play-তে সাবস্ক্রিপশন দেখুন / বাতিল করুন','Manage or cancel on Google Play')}</button>`:''}</div>`);if($('proMg'))$('proMg').onclick=()=>window.IbadahNative.manageSub();return}
   openSheet(L('Ibadah 360 প্রিমিয়াম','Ibadah 360 Premium'),`<div class="prosh" data-notr><div class="procrown">👑</div>
    ${fromSave?`<p class="profree">${L('আপনার পরিকল্পনা তৈরি। সংরক্ষণ করতে ও রোজ রিমাইন্ডার পেতে প্রিমিয়াম দরকার।','Your plan is ready. Saving it and getting daily reminders needs Premium.')}</p>`:''}<b class="prop">${price}</b>
@@ -5166,7 +5169,7 @@ function fb(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;
     Au.onAuthStateChanged(auth,async user=>{FBUSER=user;
       if(user){S.acct={uid:user.uid,email:user.email||'',name:user.displayName||'',via:(user.providerData[0]||{}).providerId||'',syncAt:(S.acct&&S.acct.uid===user.uid)?S.acct.syncAt:0};pulled=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await syncPull();pulled=true}
       else if(S.acct&&S.acct.uid){S.acct=null;save()}
-      acctRender();try{plFloat()}catch(e){}try{if(typeof homePlans==='function')homePlans()}catch(e){}
+      acctRender();proOwnerRefresh();try{plFloat()}catch(e){}try{if(typeof homePlans==='function')homePlans()}catch(e){}
     });
     return FB}).catch(e=>{FBP=null;throw e});
   return FBP}
