@@ -9,8 +9,8 @@ android {
     applicationId 'com.monirul.noor'
     minSdk 26
     targetSdk 36
-    versionCode 25
-    versionName '2.1.1'
+    versionCode 26
+    versionName '2.1.2'
   }
   signingConfigs {
     debug { storeFile file('../test.keystore'); storePassword 'android'; keyAlias 'test'; keyPassword 'android' }
@@ -49,4 +49,7 @@ preBuild.dependsOn 'webAssets'
 
 dependencies {
   implementation 'com.android.billingclient:billing:8.3.0'   // Premium subscription through Google Play
+  implementation 'androidx.credentials:credentials:1.5.0'     // Google sign-in done by Android
+  implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
 }

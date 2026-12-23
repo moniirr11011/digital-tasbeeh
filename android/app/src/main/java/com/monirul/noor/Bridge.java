@@ -44,6 +44,7 @@ final class Bridge {
     open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=" + Billing.PRODUCT + "&package=" + a.getPackageName())));
   }
 
+  @JavascriptInterface public void googleSignIn() { GSignIn.start(a); }
   @JavascriptInterface public void setPrayed(String day, String csv) { Store.setPrayed(a, day, csv); }
 
   @JavascriptInterface public void askNotif() {

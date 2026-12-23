@@ -2453,7 +2453,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=85;
+const APPVER=86;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4975,7 +4975,9 @@ setTimeout(rateMaybe,6000);
    is open to all and marked "Premium — free during launch". When it is switched on, people get a 7-day free trial first. */
 const PAYWALL_LIVE=true,PRO_TRIAL_DAYS=7,PRO_PRICE='';/* PRO_PRICE e.g. '৳১৫০' once decided; payment needs Google Play Billing in the native app */
 function proTrialLeft(){const e=S.pro&&S.pro.trialEnd;return e&&e>=today()?plDiff(today(),e)+1:0}
-function isPro(){return !PAYWALL_LIVE||!!(S.pro&&S.pro.paid)||proTrialLeft()>0}
+const PRO_OWNERS=['moniirr@gmail.com'];
+function proOwner(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&u.emailVerified&&PRO_OWNERS.includes((u.email||'').toLowerCase()))}
+function isPro(){return !PAYWALL_LIVE||proOwner()||!!(S.pro&&S.pro.paid)||proTrialLeft()>0}
 function proBadge(){return `<em class="probadge">👑 ${L('প্রিমিয়াম','Premium')}</em>`}
 function proNeed(go){if(isPro())return go&&go(),true;proSheet(go);return false}
 /* Google Play tells the page what the person owns: window.nativePro({active,ready,price,err,ev}) */
@@ -5157,7 +5159,7 @@ function fb(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;
     Au.onAuthStateChanged(auth,async user=>{FBUSER=user;
       if(user){S.acct={uid:user.uid,email:user.email||'',name:user.displayName||'',via:(user.providerData[0]||{}).providerId||'',syncAt:(S.acct&&S.acct.uid===user.uid)?S.acct.syncAt:0};pulled=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await syncPull();pulled=true}
       else if(S.acct&&S.acct.uid){S.acct=null;save()}
-      acctRender();
+      acctRender();try{plFloat()}catch(e){}try{if(typeof homePlans==='function')homePlans()}catch(e){}
     });
     return FB}).catch(e=>{FBP=null;throw e});
   return FBP}
@@ -5231,7 +5233,13 @@ function authCard(box,done){
         try{const f=await fb();await f.Au.sendPasswordResetEmail(f.auth,em);msg(L('পাসওয়ার্ড বদলানোর লিংক ইমেইলে পাঠানো হয়েছে','A password reset link was sent to your email'),true)}catch(e){msg(authErr(e))}};
       setTimeout(()=>$('auEm')&&$('auEm').focus(),60)}
     else{box.querySelector('[data-ap="email"]').onclick=()=>page('email');
-      box.querySelector('[data-ap="google"]').onclick=async()=>{const m=$('auMsg');if(NATIVE){m.classList.remove('ok');m.textContent=L('অ্যাপে Google দিয়ে সাইন ইন শিগগিরই আসছে। এখন ইমেইল দিয়ে সাইন ইন করুন।','Google sign-in inside the app is coming soon. For now, please sign in with email.');return}m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');
+      box.querySelector('[data-ap="google"]').onclick=async()=>{const m=$('auMsg');if(NATIVE){if(!window.IbadahNative.googleSignIn){m.classList.remove('ok');m.textContent=L('Google দিয়ে সাইন ইনের জন্য Play Store থেকে অ্যাপটি আপডেট করুন। এখন ইমেইল দিয়ে সাইন ইন করতে পারেন।','To sign in with Google, update the app from the Play Store. You can sign in with email meanwhile.');return}
+          m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');
+          try{const f=await fb();const r=await new Promise(res=>{window.nativeGoogle=o=>{window.nativeGoogle=null;res(o||{})};window.IbadahNative.googleSignIn()});
+            if(!r.token){m.classList.remove('ok');m.textContent=r.err==='cancel'?'':L('Google সাইন ইন হয়নি। আবার চেষ্টা করুন বা ইমেইল ব্যবহার করুন।','Google sign-in did not finish. Try again, or use email.')+(r.err&&r.err!=='cancel'?' ('+r.err.slice(0,80)+')':'');return}
+            await f.Au.signInWithCredential(f.auth,f.Au.GoogleAuthProvider.credential(r.token));toast(L('সাইন ইন হয়েছে','Signed in'));done&&done(true)}
+          catch(e){m.classList.remove('ok');m.textContent=authErr(e)}return}
+        m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');
         try{const f=await fb();const p=new f.Au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await f.Au.signInWithPopup(f.auth,p);toast(L('সাইন ইন হয়েছে','Signed in'));done&&done(true)}
         catch(e){m.classList.remove('ok');m.textContent=authErr(e)}}}
   };
