@@ -48,6 +48,9 @@ html,body{overscroll-behavior-y:none}
 @keyframes mswing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.mtas{animation:none}}
 [data-theme=dark] .mbody{filter:brightness(.92)}
+html body .ayc .bnpr,html body #qBisTr .bnpr{font-family:"Hind Siliguri",sans-serif;font-size:15.5px;line-height:1.7;color:#8a5a00;font-weight:600;margin:6px 0 2px;direction:ltr;text-align:left}
+html[data-theme=dark] body .ayc .bnpr,html[data-theme=dark] body #qBisTr .bnpr{color:#f2c46a}
+html body .rmtaw .pren{font-weight:500;opacity:.8;font-size:13.5px}
 </style>
 <style>
 /* VOICE: devotional and calm, but alive — a night-time mosque courtyard, lamplight on beads
@@ -825,7 +828,7 @@ html:root:not(#z) .hhead.dk .hnav,html:root:not(#z) .hhead.dk .chip{background:r
 .rmtip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#e9fbf4;color:#0b6f6b;font-size:14px}
 .rmstep{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700;color:#7a4a00}.rmstep span{width:24px;height:24px;border-radius:50%;background:#f6c453;display:grid;place-items:center;font-size:13px}
 .rmtaw,.rmay{padding:10px 12px;border-radius:14px;background:#fffaf0;border:1px solid #f4dfa8;margin-bottom:8px}
-.rmtaw .ar,.rmay .ar{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:right;font-size:23px;line-height:2.1;margin:0;color:#0b5e5a}
+.rmtaw .ar,.rmay .ar{font-family:"DK IndoPak","Amiri Quran",Amiri,serif;direction:rtl;text-align:right;font-size:23px;line-height:2.1;margin:0;color:#0b5e5a}
 .rmtaw .pr{margin:2px 0 0;color:#0b6f6b;font-weight:600;font-size:14.5px}.rmay .tr{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:#3b4a4f}
 .rmwhy{margin:10px 0;border-radius:14px;background:#f6f9fa;padding:2px 12px}.rmwhy summary{cursor:pointer;padding:10px 0;font-weight:700;color:#0b6f6b}.rmgr{font-size:13px;color:#5a6a70;line-height:1.6;margin:6px 0}
 .rmbtns{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px 16px;background:linear-gradient(transparent,#fff 30%)}
@@ -2453,7 +2456,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=86;
+const APPVER=87;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -3088,6 +3091,7 @@ const TFS={ikbn:{n:'তাফসীর ইবনে কাসীর (বাং�
   iken:{n:'Tafsir Ibn Kathir (English, abridged)',l:'en',src:'Tafsir Ibn Kathir, English abridged (quran.com / QUL)'}};
 const RECS=[['ar.abdulbasitmurattal',192,'আব্দুল বাসেত আব্দুস সামাদ (মুরাত্তাল)'],['ar.husary',128,'মাহমুদ খলিল আল-হুসারী (মুরাত্তাল)'],['ar.husarymujawwad',128,'মাহমুদ খলিল আল-হুসারী (মুজাওয়্যাদ)'],['ar.minshawi',128,'মুহাম্মদ সিদ্দিক আল-মিনশাভী (মুরাত্তাল)'],['ar.minshawimujawwad',64,'মুহাম্মদ সিদ্দিক আল-মিনশাভী (মুজাওয়্যাদ)'],['ar.alafasy',128,'মিশারি রশিদ আল-আফাসি'],['ar.abdurrahmaansudais',192,'আবদুর রহমান আস-সুদাইস'],['ar.shaatree',128,'আবু বকর আশ-শাত্রী'],['ar.hanirifai',192,'হানি আর-রিফাই']];
 const recOf=()=>RECS.find(r=>r[0]===S.qrec)||RECS[0];
+const pronOn=()=>S.qpron!==false;
 const trSel=()=>(Array.isArray(S.qtr)?S.qtr:['kanz']).filter(k=>TRS[k]);
 const fileCache=new Map();
 const DATA_HOME='https://moniirr11011.github.io/digital-tasbeeh/';
@@ -3120,20 +3124,22 @@ async function openSurah(n,pos){
   $('qBis').textContent=q[3];$('qBis').hidden=!q[3];$('qBisTr').innerHTML='';
   $('qPrev').disabled=n===1;$('qNext').disabled=n===114;
   const keys=trSel();
-  $('qCredit').innerHTML=L('আরবি পাঠ ও ফন্ট: DigitalKhatt IndoPak — ড. আমিন আনানে ও Tarteel (Quranic Universal Library); ফন্ট SIL OFL লাইসেন্সে। আরবি পাঠ অপরিবর্তিত রাখা হয়েছে।','Arabic text and font: DigitalKhatt IndoPak — Dr Amine Anane and Tarteel (Quranic Universal Library); font under the SIL Open Font License. The Arabic text is shown unchanged.')+keys.map(k=>'<br>অনুবাদ: '+esc(TRS[k].src)).join('')+'<br>তাফসির: '+esc(TFS[S.qtf].src)+'<br>'+L('উচ্চারণ (আজকের আয়াত): fawazahmed0/quran-api-এর লাতিন প্রতিবর্ণীকরণ, সূত্র quran411.com','Pronunciation (Ayah of the day): Latin transliteration from fawazahmed0/quran-api, source quran411.com')+'<br>তিলাওয়াত: cdn.islamic.network (alquran.cloud) থেকে সরাসরি।';
+  $('qCredit').innerHTML=L('আরবি পাঠ ও ফন্ট: DigitalKhatt IndoPak — ড. আমিন আনানে ও Tarteel (Quranic Universal Library); ফন্ট SIL OFL লাইসেন্সে। আরবি পাঠ অপরিবর্তিত রাখা হয়েছে।','Arabic text and font: DigitalKhatt IndoPak — Dr Amine Anane and Tarteel (Quranic Universal Library); font under the SIL Open Font License. The Arabic text is shown unchanged.')+(pronOn()?'<br>'+L('বাংলা উচ্চারণ: al_quran প্যাকেজ — খালিদ হাসান (MIT লাইসেন্স); ২৬:১ ও ২৬:২২৭ Falah অ্যাপের ডেটা থেকে','Bangla pronunciation: al_quran package by Khalid Hassan (MIT licence); 26:1 and 26:227 from the Falah app data'):'')+keys.map(k=>'<br>অনুবাদ: '+esc(TRS[k].src)).join('')+'<br>তাফসির: '+esc(TFS[S.qtf].src)+'<br>'+L('উচ্চারণ (আজকের আয়াত): fawazahmed0/quran-api-এর লাতিন প্রতিবর্ণীকরণ, সূত্র quran411.com','Pronunciation (Ayah of the day): Latin transliteration from fawazahmed0/quran-api, source quran411.com')+'<br>তিলাওয়াত: cdn.islamic.network (alquran.cloud) থেকে সরাসরি।';
+  let PR=null;
   const draw=tr=>{
     $('qAyat').innerHTML=q[4].map((v,i)=>{const a=i+1,bmk=(S.qbm||[]).includes(n+':'+a);
-      return `<article class="ayc" id="ay${a}" data-a="${a}"><div class="ar">${qar(v)} <span class="an">\u06dd${ad(a)}</span></div>${keys.map((k,j)=>tr&&tr[j]?trHtml(k,tr[j][i]):'').join('')}<div class="ayf"><span class="ref">${bn(n)}:${bn(a)}</span><button data-act="play" aria-label="এই আয়াত থেকে শুনুন">▶</button><button data-act="tf" aria-label="তাফসির">📖</button><button data-act="bm" aria-pressed="${bmk}" aria-label="বুকমার্ক">${bmk?'🔖':'🏷'}</button><button data-act="cp" aria-label="কপি">⧉</button><button data-act="img" aria-label="ছবি হিসেবে শেয়ার">🖼</button></div></article>`}).join('');
+      return `<article class="ayc" id="ay${a}" data-a="${a}"><div class="ar">${qar(v)} <span class="an">\u06dd${ad(a)}</span></div>${PR&&PR[i]?'<p class="tr bnpr" data-notr>'+esc(PR[i])+'</p>':''}${keys.map((k,j)=>tr&&tr[j]?trHtml(k,tr[j][i]):'').join('')}<div class="ayf"><span class="ref">${bn(n)}:${bn(a)}</span><button data-act="play" aria-label="এই আয়াত থেকে শুনুন">▶</button><button data-act="tf" aria-label="তাফসির">📖</button><button data-act="bm" aria-pressed="${bmk}" aria-label="বুকমার্ক">${bmk?'🔖':'🏷'}</button><button data-act="cp" aria-label="কপি">⧉</button><button data-act="img" aria-label="ছবি হিসেবে শেয়ার">🖼</button></div></article>`}).join('');
     applyQfs();markPlaying();
   };
   draw(null);
   const go=()=>{const a=pos&&pos.a;if(a>1){const el=$('ay'+a);if(el){el.scrollIntoView({block:'start'});return}}if(pos&&pos.f){const t=$('qAyat');window.scrollTo(0,t.offsetTop+t.offsetHeight*pos.f-120)}else window.scrollTo(0,0)};
   requestAnimationFrame(go);
   S.qpos={s:n,a:(pos&&pos.a)||1};save();
-  if(keys.length){
-    try{const tr=await Promise.all(keys.map(k=>getJSON('tr/'+k+'/'+n+'.json')));if(qCur!==n)return;
+  if(keys.length||pronOn()){
+    try{const [tr,pr]=await Promise.all([Promise.all(keys.map(k=>getJSON('tr/'+k+'/'+n+'.json'))),pronOn()?getJSON('tr/bnuc/'+n+'.json').catch(()=>null):null]);if(qCur!==n)return;PR=pr;
       if(q[3]){const b=await Promise.all(keys.map(k=>getJSON('tr/'+k+'/1.json')));$('qBisTr').innerHTML=b.map((x,j)=>'<p'+(TRS[keys[j]].g==='en'?' dir="ltr"':'')+'>'+esc(x[0])+'</p>').join('')}
-      const a=topAyah();draw(tr);if(a>1){const el=$('ay'+a);if(el)el.scrollIntoView({block:'start'})}else requestAnimationFrame(go);
+      if(q[3]&&pr){try{const b1=await getJSON('tr/bnuc/1.json');$('qBisTr').insertAdjacentHTML('afterbegin','<p class="bnpr" data-notr>'+esc(b1[0].replace(/।$/,''))+'</p>')}catch(e){}}
+      const a=topAyah();draw(keys.length?tr:null);if(a>1){const el=$('ay'+a);if(el)el.scrollIntoView({block:'start'})}else requestAnimationFrame(go);
     }catch(e){toast('অনুবাদ লোড করা যায়নি — ইন্টারনেট চালু রেখে আবার খুলুন')}
   }
 }
@@ -3164,12 +3170,13 @@ function closeSheet(){$('qSheet').hidden=true}
 $('qShX').addEventListener('click',closeSheet);$('qSheet').addEventListener('click',e=>{if(e.target===$('qSheet'))closeSheet()});
 const opt=(v,label,on,sub)=>`<button class="opt" role="${sub==='radio'?'radio':'checkbox'}" data-v="${v}" aria-checked="${on}"><span>${esc(label)}</span><i>${on?'✓':''}</i></button>`;
 $('qSelRec').addEventListener('click',()=>openSheet('তিলাওয়াতকারী নির্বাচন করুন','<div data-kind="rec">'+RECS.map(r=>opt(r[0],r[2],r[0]===recOf()[0],'radio')).join('')+'</div><p class="sub" style="font-size:12px;margin-top:10px">তিলাওয়াত শুনতে ইন্টারনেট লাগবে।</p>'));
-$('qSelTr').addEventListener('click',()=>{const s=trSel();openSheet('অনুবাদ নির্বাচন করুন','<div data-kind="tr"><div class="grp">বাংলা অনুবাদক</div>'+['mkhan','zhoque'].map(k=>opt(k,TRS[k].n,s.includes(k))).join('')+'<div class="grp">ইংরেজি অনুবাদ</div>'+opt('kanz',TRS.kanz.n,s.includes('kanz'))+'</div><p class="sub" style="font-size:12px;margin-top:10px">একাধিক বাছাই করা যায়। কোনোটি না বাছলে শুধু আরবি দেখাবে।</p>')});
+$('qSelTr').addEventListener('click',()=>{const s=trSel();openSheet('অনুবাদ নির্বাচন করুন','<div data-kind="tr"><div class="grp">বাংলা অনুবাদক</div>'+['mkhan','zhoque'].map(k=>opt(k,TRS[k].n,s.includes(k))).join('')+'<div class="grp">ইংরেজি অনুবাদ</div>'+opt('kanz',TRS.kanz.n,s.includes('kanz'))+'</div><div data-kind="pron"><div class="grp">উচ্চারণ</div>'+opt('bnuc','আরবির বাংলা উচ্চারণ',pronOn())+'</div><p class="sub" style="font-size:12px;margin-top:10px">একাধিক বাছাই করা যায়। কোনোটি না বাছলে শুধু আরবি দেখাবে।</p>')});
 $('qSelTf').addEventListener('click',()=>openSheet('তাফসির নির্বাচন করুন','<div data-kind="tf">'+Object.keys(TFS).map(k=>opt(k,TFS[k].n,S.qtf===k,'radio')).join('')+'</div><p class="sub" style="font-size:12px;margin-top:10px">যেকোনো আয়াতের নিচে 📖 চাপলে তাফসির খুলবে।</p>'));
 $('qShB').addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b)return;const kind=b.parentElement.dataset.kind,v=b.dataset.v;
   if(kind==='rec'){S.qrec=v;save();b.parentElement.querySelectorAll('.opt').forEach(o=>{const on=o===b;o.setAttribute('aria-checked',on);o.querySelector('i').textContent=on?'✓':''});if(QP.s){const wasPlaying=!$('qAud').paused;loadAyah(wasPlaying)}else updPlayer();setTimeout(closeSheet,200)}
   else if(kind==='tf'){S.qtf=v;save();closeSheet();openSurah(qCur,{a:topAyah()})}
+  else if(kind==='pron'){S.qpron=!pronOn();save();b.setAttribute('aria-checked',pronOn());b.querySelector('i').textContent=pronOn()?'✓':'';openSurah(qCur,{a:topAyah()})}
   else if(kind==='tr'){let s=trSel();s=s.includes(v)?s.filter(x=>x!==v):[...s,v];S.qtr=['mkhan','zhoque','kanz'].filter(k=>s.includes(k));save();const on=S.qtr.includes(v);b.setAttribute('aria-checked',on);b.querySelector('i').textContent=on?'✓':'';openSurah(qCur,{a:topAyah()})}
 });
 /* tafsir */
@@ -3214,7 +3221,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm','theme','hbm','abm','hifz'];
+const BK_KEYS=['qpron','count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm','theme','hbm','abm','hifz'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -3985,7 +3992,7 @@ async function rmHashr(manual,when){
   rmOpen(`<div class="rmhead hs"><span class="rmic">${when==='e'?'🌙':'🌅'}</span><div><small>${ttl}</small><b>${L('সূরা হাশর — শেষ তিন আয়াত','Surah al-Hashr — last three ayahs')}</b></div><button class="rmx" data-rmx aria-label="close">✕</button></div>
     <div class="rmbody">
       <p class="rmstep"><span>${bn(1)}</span>${L('প্রথমে ৩ বার পড়ুন:','First say 3 times:')}</p>
-      <div class="rmtaw"><p class="ar">${RM_TAW.ar}</p><p class="pr">${L(RM_TAW.pr,"A'udhu Billahis-Sami Al-'Alim Min Ash-Shaitanir-Rajim")}</p></div>
+      <div class="rmtaw"><p class="ar">${RM_TAW.ar}</p><p class="pr">${RM_TAW.pr}</p>${S.lang==='en'?`<p class="pr pren">A'udhu Billahis-Sami Al-'Alim Min Ash-Shaitanir-Rajim</p>`:''}</div>
       <p class="rmstep"><span>${bn(2)}</span>${L('তারপর সূরা হাশরের ২২–২৪ নং আয়াত:','Then Surah al-Hashr, ayahs 22–24:')}</p>
       ${ay.map(x=>`<div class="rmay"><p class="ar">${esc(x.ar)} <span class="hqan">${ad(x.a)}</span></p>${x.t?`<p class="tr">${esc(x.t)}</p>`:''}</div>`).join('')}
       <small class="rmsrc">${L('অনুবাদ: মাওলানা মুহিউদ্দীন খান (Tanzil)','Translation: Kanzul Iman (Tanzil, en.ahmedraza)')}</small>
