@@ -2456,7 +2456,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=88;
+const APPVER=89;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -3221,7 +3221,7 @@ $('qPlayer').addEventListener('click',e=>{if(e.target.closest('button'))return;i
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepAyah(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepAyah(-1));navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause())}catch(e){}
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['qpron','count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm','theme','hbm','abm','hifz'];
+const BK_KEYS=['plans','plPromo','qpron','count','log','total','custom','goal','nm','loc','snd','vib','qpos','qfs','qtr','qtf','qrec','qbm','az','fast','hadj','tstyle','bcol','zk','consent','lang','qaza','kh','az','jm','rm','theme','hbm','abm','hifz'];
 function makeCode(){const o={app:'digital-tasbeeh',v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>o.data[k]=S[k]);const b=new TextEncoder().encode(JSON.stringify(o));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'DTB1.'+btoa(bin)}
 function readCode(t){t=(t||'').trim();if(!t.startsWith('DTB1.'))throw 0;const bin=atob(t.slice(5));const b=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(b));if(o.app!=='digital-tasbeeh'||!o.data)throw 0;return o}
 async function copyCode(){const code=makeCode();try{await navigator.clipboard.writeText(code);toast('ব্যাকআপ কোড কপি হয়েছে — নতুন জায়গায় "রিস্টোর"-এ পেস্ট করুন')}catch(e){sheet(`<h3>ব্যাকআপ কোড</h3><p class="sub" style="margin:0">কপি করা যায়নি — নিচের পুরো লেখাটি নিজে সিলেক্ট করে কপি করুন।</p><textarea readonly id="bkOut">${esc(code)}</textarea><div class="row" style="margin:0"><button class="ib" data-no>বন্ধ</button></div>`,()=>{});const t=$('bkOut');t.focus();t.select()}}
@@ -5027,7 +5027,7 @@ function homePlans(){const B=$('hmPlan');if(!B)return;const now=today(),act=(S.p
     B.querySelectorAll('[data-hpo]').forEach(b=>b.onclick=()=>{backTo='home';show('plans')});return}
   const hideTill=S.plPromo||'';if((S.plans||[]).length||hideTill>now){B.hidden=true;return}
   B.className='hplan promo';B.hidden=false;
-  B.innerHTML=`<button class="hpx" id="hpX" aria-label="${L('বন্ধ করুন','Close')}">×</button><div class="hpp"><span class="hppi">🎯</span><div><em class="hpnew">${L('নতুন','NEW')}</em>${proBadge()}<b>${L('নিজের আমলের পরিকল্পনা করুন','Make your own ibadah plan')}</b><small>${L('৪০ রাত তাহাজ্জুদ, ৪১ দিনের মানত, সোম-বৃহস্পতি রোজা, ৩০ দিনে খতম — রোজ রিমাইন্ডার ও টিক','40 nights of Tahajjud, a 41-day vow, Monday–Thursday fasts, the Quran in 30 days — with daily reminders and ticks')}</small></div></div>
+  B.innerHTML=`<button class="hpx" id="hpX" aria-label="${L('বন্ধ করুন','Close')}">×</button><div class="hpp"><span class="hppi">🎯</span><div><em class="hpnew">${L('নতুন','NEW')}</em>${isPro()?'':proBadge()}<b>${L('নিজের আমলের পরিকল্পনা করুন','Make your own ibadah plan')}</b><small>${L('৪০ রাত তাহাজ্জুদ, ৪১ দিনের মানত, সোম-বৃহস্পতি রোজা, ৩০ দিনে খতম — রোজ রিমাইন্ডার ও টিক','40 nights of Tahajjud, a 41-day vow, Monday–Thursday fasts, the Quran in 30 days — with daily reminders and ticks')}</small></div></div>
     <button class="onbb hpgo" id="hpGo">${L('একটি পরিকল্পনা শুরু করুন','Start a plan')}</button>`;
   $('hpGo').onclick=()=>{backTo='home';show('plans')};
   $('hpX').onclick=()=>{S.plPromo=plAdd(now,14);save();B.hidden=true}}
@@ -5183,7 +5183,7 @@ async function syncPull(){if(!FB||!FBUSER)return;
     const r=snap.data();if(!r||!r.data||!(r.at>(S.acct.syncAt||0))){await syncPush(1);return}
     // keep a copy of this phone's records before replacing them with the account's copy
     if(!S.acct.syncAt){try{localStorage.setItem('noor-presync',makeCode())}catch(e){}}
-    const d=JSON.parse(r.data);SYNC_KEYS.forEach(k=>{if(d[k]!==undefined&&k!=='consent')S[k]=d[k]});S.acct.syncAt=r.at;
+    const d=JSON.parse(r.data);SYNC_KEYS.forEach(k=>{if(d[k]===undefined||k==='consent')return;if(k==='plans'&&Array.isArray(S.plans)&&Array.isArray(d.plans)){const ids=new Set(d.plans.map(x=>x.id));S.plans=[...d.plans,...S.plans.filter(x=>!ids.has(x.id))];return}S[k]=d[k]});S.acct.syncAt=r.at;try{homePlans();plFloat()}catch(e){}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     render();try{renderNamaz()}catch(e){}try{renderSettings()}catch(e){}
     toast(L('অ্যাকাউন্ট থেকে আপনার হিসাব আনা হয়েছে','Your records were restored from your account'));
