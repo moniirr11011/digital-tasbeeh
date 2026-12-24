@@ -81,6 +81,7 @@ public class MainActivity extends Activity {
         if (failed) return;
         loaded = true;
         if (pendingOpen != null) { openView(pendingOpen); pendingOpen = null; }
+        if (pendingToken != null) { final String tk = pendingToken; pendingToken = null; v.postDelayed(() -> sendToken(tk), 1500); }
       }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (!r.isForMainFrame()) return;
@@ -113,6 +114,7 @@ public class MainActivity extends Activity {
 
     String open = getIntent() == null ? null : getIntent().getStringExtra("open");
     if (b != null) web.restoreState(b);
+    pendingToken = authToken(getIntent());
     if (b == null || web.getUrl() == null) web.loadUrl(HOME + "index.html" + (clean(open) != null ? "?open=" + clean(open) : ""));
     try { Scheduler.schedule(this); } catch (Exception e) { /* nothing stored yet */ }    selfTest(getIntent());
   }
@@ -126,6 +128,20 @@ public class MainActivity extends Activity {
     try { AlarmReceiver.handle(this, ev, true); } catch (Exception e) { android.util.Log.e("Ibadah360", "selftest", e); }
   }
 
+  private String pendingToken;
+  /** ibadah360://auth?gt=<Google ID token> sent back by the Chrome sign-in page */
+  private static String authToken(Intent i) {
+    if (i == null || i.getData() == null) return null;
+    Uri d = i.getData();
+    if (!"ibadah360".equals(d.getScheme()) || !"auth".equals(d.getHost())) return null;
+    String t = d.getQueryParameter("gt");
+    if (t == null) t = i.getStringExtra("gt");
+    return t != null && t.matches("[A-Za-z0-9._\\-]{20,4096}") ? t : null;
+  }
+  private void sendToken(String t) {
+    web.evaluateJavascript("window.nativeGoogleLink&&window.nativeGoogleLink('" + t + "')", null);
+  }
+
   private static String clean(String v) { return v != null && v.matches("[a-z]{1,20}") ? v : null; }
 
   private void openView(String v) {
@@ -137,6 +153,8 @@ public class MainActivity extends Activity {
     super.onNewIntent(i);
     setIntent(i);
     selfTest(i);
+    String tok = authToken(i);
+    if (tok != null) { if (loaded) sendToken(tok); else pendingToken = tok; return; }
     String open = i.getStringExtra("open");
     if (open == null) return;
     if (loaded) openView(open); else pendingOpen = open;

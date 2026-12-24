@@ -9,8 +9,8 @@ android {
     applicationId 'com.monirul.noor'
     minSdk 26
     targetSdk 36
-    versionCode 26
-    versionName '2.1.2'
+    versionCode 27
+    versionName '2.1.3'
   }
   signingConfigs {
     debug { storeFile file('../test.keystore'); storePassword 'android'; keyAlias 'test'; keyPassword 'android' }

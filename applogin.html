@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ibadah 360 — Sign in with Google</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef7f6;color:#123;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#fff;border-radius:22px;padding:28px 22px;max-width:360px;width:88%;text-align:center;box-shadow:0 8px 30px rgba(0,60,60,.12)}
+img{width:72px;height:72px;border-radius:18px}
+h1{font-size:20px;margin:14px 0 6px}
+p{font-size:14.5px;color:#456;line-height:1.55;margin:6px 0 18px}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:#0f8a7e;color:#fff;font-size:16px;font-weight:700}
+#m{min-height:22px;font-size:14px;color:#a33;margin-top:12px}
+a{color:#0f8a7e;font-weight:600}
+</style></head><body><div class="c">
+<img src="icon-192.png" alt="">
+<h1>Ibadah 360</h1>
+<p>Sign in with your Google account, then you'll go straight back to the app.<br>গুগল দিয়ে সাইন ইন করুন — তারপর অ্যাপে ফিরে যাবেন।</p>
+<button id="g">Continue with Google</button>
+<div id="m"></div>
+<p id="back" hidden><a id="bl" href="#">Back to the app / অ্যাপে ফিরে যান</a></p>
+</div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+const app=initializeApp({apiKey:"AIzaSyAS4PVuSNlFeH5GRdUo5KrP8Q1KfgfdyQc",authDomain:"noor-7707a.firebaseapp.com",projectId:"noor-7707a",appId:"1:735250472929:web:8c398cfdbbc2e2eccfbca0"});
+const auth=getAuth(app),m=document.getElementById('m');
+document.getElementById('g').onclick=async()=>{m.style.color='#456';m.textContent='Please wait… / অপেক্ষা করুন…';
+  try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    const r=await signInWithPopup(auth,p),c=GoogleAuthProvider.credentialFromResult(r);
+    if(!c||!c.idToken)throw new Error('no token');
+    const url='intent://auth?gt='+encodeURIComponent(c.idToken)+'#Intent;scheme=ibadah360;package=com.monirul.noor;end';
+    m.style.color='#0a7';m.textContent='Signed in ✓ Opening the app… / অ্যাপ খুলছে…';
+    document.getElementById('bl').href=url;document.getElementById('back').hidden=false;location.href=url;
+    try{await auth.signOut()}catch(e){}
+  }catch(e){m.style.color='#a33';m.textContent=(e&&e.code==='auth/popup-closed-by-user')?'Cancelled. Tap the button to try again.':'Could not sign in ('+((e&&e.code)||e.message||e)+'). Try again.'}};
+</script></body></html>

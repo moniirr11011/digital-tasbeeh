@@ -2456,7 +2456,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=89;
+const APPVER=90;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4983,6 +4983,7 @@ setTimeout(rateMaybe,6000);
 const PAYWALL_LIVE=true,PRO_TRIAL_DAYS=7,PRO_PRICE='';/* PRO_PRICE e.g. '৳১৫০' once decided; payment needs Google Play Billing in the native app */
 function proTrialLeft(){const e=S.pro&&S.pro.trialEnd;return e&&e>=today()?plDiff(today(),e)+1:0}
 const PRO_OWNERS=['moniirr@gmail.com'];
+window.nativeGoogleLink=async tok=>{try{const f=await fb();await f.Au.signInWithCredential(f.auth,f.Au.GoogleAuthProvider.credential(tok));toast(L('Google দিয়ে সাইন ইন হয়েছে ✓','Signed in with Google ✓'));try{closeSheet()}catch(e){}}catch(e){toast(L('সাইন ইন হয়নি: ','Sign-in failed: ')+((e&&e.code)||e))}};
 function proOwnerEmail(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&PRO_OWNERS.includes((u.email||'').toLowerCase()))}
 function proOwner(){let u=null;try{u=FBUSER}catch(e){}return !!(u&&proOwnerEmail()&&(u.emailVerified||(u.providerData||[]).some(x=>x.providerId==='google.com')))}
 async function proOwnerRefresh(){let u=null;try{u=FBUSER}catch(e){}if(!u||u.emailVerified||!proOwnerEmail())return;try{await u.reload();FBUSER=FB.auth.currentUser;if(proOwner()){toast(L('প্রিমিয়াম চালু হয়েছে','Premium is on'));try{plFloat()}catch(e){}try{homePlans()}catch(e){}}}catch(e){}}
@@ -5246,7 +5247,9 @@ function authCard(box,done){
       box.querySelector('[data-ap="google"]').onclick=async()=>{const m=$('auMsg');if(NATIVE){if(!window.IbadahNative.googleSignIn){m.classList.remove('ok');m.textContent=L('Google দিয়ে সাইন ইনের জন্য Play Store থেকে অ্যাপটি আপডেট করুন। এখন ইমেইল দিয়ে সাইন ইন করতে পারেন।','To sign in with Google, update the app from the Play Store. You can sign in with email meanwhile.');return}
           m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');
           try{const f=await fb();const r=await new Promise(res=>{window.nativeGoogle=o=>{window.nativeGoogle=null;res(o||{})};window.IbadahNative.googleSignIn()});
-            if(!r.token){m.classList.remove('ok');m.textContent=r.err==='cancel'?'':L('Google সাইন ইন হয়নি। আবার চেষ্টা করুন বা ইমেইল ব্যবহার করুন।','Google sign-in did not finish. Try again, or use email.')+(r.err&&r.err!=='cancel'?' ('+r.err.slice(0,80)+')':'');return}
+            if(!r.token){m.classList.remove('ok');if(r.err==='cancel'){m.textContent='';return}
+              if(window.IbadahNative.googleSignInChrome){m.innerHTML=esc(L('এই ফোনে সরাসরি Google সাইন ইন হলো না। Chrome দিয়ে করুন:','Google sign-in did not work directly on this phone. Use Chrome instead:'))+'<button class="btn" id="auChrome" style="width:100%;margin-top:8px">'+esc(L('Chrome-এ Google দিয়ে সাইন ইন','Sign in with Google in Chrome'))+'</button><small style="display:block;opacity:.6;margin-top:6px">'+esc((r.err||'').slice(0,90))+'</small>';$('auChrome').onclick=()=>{window.IbadahNative.googleSignInChrome()};return}
+              m.textContent=L('Google সাইন ইন হয়নি। আবার চেষ্টা করুন বা ইমেইল ব্যবহার করুন।','Google sign-in did not finish. Try again, or use email.')+(r.err?' ('+r.err.slice(0,80)+')':'');return}
             await f.Au.signInWithCredential(f.auth,f.Au.GoogleAuthProvider.credential(r.token));toast(L('সাইন ইন হয়েছে','Signed in'));done&&done(true)}
           catch(e){m.classList.remove('ok');m.textContent=authErr(e)}return}
         m.classList.add('ok');m.textContent=L('অপেক্ষা করুন…','Please wait…');

@@ -45,6 +45,10 @@ final class Bridge {
   }
 
   @JavascriptInterface public void googleSignIn() { GSignIn.start(a); }
+  /** opens the app's own Google sign-in page in Chrome (fallback when Android's sign-in fails) */
+  @JavascriptInterface public void googleSignInChrome() {
+    try { a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(MainActivity.HOME + "applogin.html"))); } catch (Exception ignored) {}
+  }
   @JavascriptInterface public void setPrayed(String day, String csv) { Store.setPrayed(a, day, csv); }
 
   @JavascriptInterface public void askNotif() {

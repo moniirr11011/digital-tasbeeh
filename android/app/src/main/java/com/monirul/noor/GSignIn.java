@@ -9,6 +9,7 @@ import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import org.json.JSONObject;
@@ -20,11 +21,15 @@ final class GSignIn {
   // Web client ID of the Firebase project noor-7707a (public, not a secret)
   static final String WEB_CLIENT_ID = "735250472929-f7sdop1m39cmcfqmv4m71012iu34a7e9.apps.googleusercontent.com";
 
-  static void start(MainActivity a) {
+  static void start(MainActivity a) { run(a, false); }
+
+  /** first try the "Sign in with Google" screen; if that fails, try the account bottom sheet once */
+  private static void run(MainActivity a, boolean second) {
     a.runOnUiThread(() -> {
       try {
-        GetSignInWithGoogleOption opt = new GetSignInWithGoogleOption.Builder(WEB_CLIENT_ID).build();
-        GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(opt).build();
+        GetCredentialRequest req = second
+          ? new GetCredentialRequest.Builder().addCredentialOption(new GetGoogleIdOption.Builder().setServerClientId(WEB_CLIENT_ID).setFilterByAuthorizedAccounts(false).setAutoSelectEnabled(false).build()).build()
+          : new GetCredentialRequest.Builder().addCredentialOption(new GetSignInWithGoogleOption.Builder(WEB_CLIENT_ID).build()).build();
         CredentialManager.create(a).getCredentialAsync(a, req, new CancellationSignal(), Executors.newSingleThreadExecutor(),
           new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
             @Override public void onResult(GetCredentialResponse r) {
@@ -35,7 +40,9 @@ final class GSignIn {
               } else send(a, "err", "type");
             }
             @Override public void onError(GetCredentialException e) {
-              send(a, "err", e instanceof GetCredentialCancellationException ? "cancel" : String.valueOf(e.getType()) + ": " + e.getMessage());
+              if (e instanceof GetCredentialCancellationException) { send(a, "err", "cancel"); return; }
+              if (!second) { run(a, true); return; }
+              send(a, "err", String.valueOf(e.getType()) + ": " + e.getMessage());
             }
           });
       } catch (Exception e) { send(a, "err", "start: " + e.getMessage()); }
