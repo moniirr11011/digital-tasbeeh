@@ -61,6 +61,8 @@ html body .krbn{font-size:15px;line-height:1.7;margin:8px 0}
 html body .krbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}html body .krbtns .btn{flex:1 1 100%}
 html body .krv{border-top:1px solid rgba(0,0,0,.08);padding:10px 0}html body .krv:first-of-type{border-top:0}
 html body .krv p{margin:4px 0;font-size:14.5px;line-height:1.65}html body .krv small{opacity:.7;font-size:12.5px}
+html body .adpr{font-family:"Hind Siliguri",sans-serif;font-size:15px;line-height:1.7;color:#8a5a00;font-weight:600;margin:6px 0}
+html[data-theme=dark] body .adpr{color:#f2c46a}
 </style>
 <style>
 /* VOICE: devotional and calm, but alive — a night-time mosque courtyard, lamplight on beads
@@ -2470,7 +2472,7 @@ function openLang(){openSheet(L('🌐 ভাষা / Language','🌐 Language'),
   $('qShB').onclick=async e=>{const b=e.target.closest('[data-lng]');if(!b)return;const c=b.dataset.lng;if(c===(S.lang||'en')){closeSheet();return}
     if(c!=='en'&&c!=='bn'){b.querySelector('i').textContent='…';try{const d=await (await fetch('lang/'+c+'.json?v='+LANGV)).json();localStorage.setItem('i18n-'+c+'-'+LANGV,JSON.stringify(d))}catch(x){toast('Could not download this language — check your internet and try again.');b.querySelector('i').textContent='';return}}
     S.lang=c;save();location.reload()}}
-const APPVER=91;
+const APPVER=92;
 const CATEN={all:'All',tasbih:'Tasbih',istighfar:'Istighfar',durud:'Durood',dua:'Du‘a',quran:'Quran',mine:'My own'};
 const CATS=[['all','সব'],['tasbih','তাসবিহ'],['istighfar','ইস্তিগফার'],['durud','দরুদ'],['dua','দোয়া'],['quran','কুরআন'],['mine','নিজের']];
 const D=[
@@ -4019,16 +4021,16 @@ function rmPre(p,at,test){const jm=p==='dhuhr'&&isFri(),h=RMH[jm?'jumua':p],nm=n
 /* --- Surah al-Hashr 59:22-24 --- */
 async function rmHashr(manual,when){
   try{await loadQuran()}catch(e){toast(L('কুরআন লোড হয়নি — ইন্টারনেট দেখুন','Could not load the Quran — check the connection'));return}
-  let tb=[],te=[];try{[tb,te]=await Promise.all([getJSON('tr/mkhan/59.json'),getJSON('tr/kanz/59.json')])}catch(e){}
-  const ay=[22,23,24].map(a=>({a,ar:QURAN[58][4][a-1],t:S.lang==='bn'?(tb[a-1]||''):(te[a-1]||'')})),h=RMH.hashr;
+  let tb=[],te=[],tp=[];try{[tb,te,tp]=await Promise.all([getJSON('tr/mkhan/59.json'),getJSON('tr/kanz/59.json'),getJSON('tr/bnuc/59.json').catch(()=>[])])}catch(e){}
+  const ay=[22,23,24].map(a=>({a,ar:QURAN[58][4][a-1],p:tp[a-1]||'',t:S.lang==='bn'?(tb[a-1]||''):(te[a-1]||'')})),h=RMH.hashr;
   const ttl=when==='m'?L('সকালের আমল','Morning recitation'):when==='e'?L('সন্ধ্যার আমল','Evening recitation'):L('সকাল-সন্ধ্যার আমল','Morning & evening recitation');
   rmOpen(`<div class="rmhead hs"><span class="rmic">${when==='e'?'🌙':'🌅'}</span><div><small>${ttl}</small><b>${L('সূরা হাশর — শেষ তিন আয়াত','Surah al-Hashr — last three ayahs')}</b></div><button class="rmx" data-rmx aria-label="close">✕</button></div>
     <div class="rmbody">
       <p class="rmstep"><span>${bn(1)}</span>${L('প্রথমে ৩ বার পড়ুন:','First say 3 times:')}</p>
       <div class="rmtaw"><p class="ar">${RM_TAW.ar}</p><p class="pr">${RM_TAW.pr}</p>${S.lang==='en'?`<p class="pr pren">A'udhu Billahis-Sami Al-'Alim Min Ash-Shaitanir-Rajim</p>`:''}</div>
       <p class="rmstep"><span>${bn(2)}</span>${L('তারপর সূরা হাশরের ২২–২৪ নং আয়াত:','Then Surah al-Hashr, ayahs 22–24:')}</p>
-      ${ay.map(x=>`<div class="rmay"><p class="ar">${esc(x.ar)} <span class="hqan">${ad(x.a)}</span></p>${x.t?`<p class="tr">${esc(x.t)}</p>`:''}</div>`).join('')}
-      <small class="rmsrc">${L('অনুবাদ: মাওলানা মুহিউদ্দীন খান (Tanzil)','Translation: Kanzul Iman (Tanzil, en.ahmedraza)')}</small>
+      ${ay.map(x=>`<div class="rmay"><p class="ar">${esc(x.ar)} <span class="hqan">${ad(x.a)}</span></p>${x.p?`<p class="pr">${esc(x.p)}</p>`:''}${x.t?`<p class="tr">${esc(x.t)}</p>`:''}</div>`).join('')}
+      <small class="rmsrc">${L('বাংলা উচ্চারণ: al_quran (খালিদ হাসান, MIT) · অনুবাদ: মাওলানা মুহিউদ্দীন খান (Tanzil)','Bangla pronunciation: al_quran (Khalid Hassan, MIT) · Translation: Kanzul Iman (Tanzil, en.ahmedraza)')}</small>
       <button class="rmb rmplay">▶ ${L('তিলাওয়াত শুনুন','Listen')}</button>
       <details class="rmwhy" ${manual?'open':''}><summary>📜 ${L('কখন ও কেন পড়বেন — হাদিস','When and why — the hadith')}</summary>
         <blockquote>${esc(L(h.b,h.e))}</blockquote>
@@ -4451,13 +4453,14 @@ async function renderAdhkar(){const B=$('adBody');adTab=adTab||adAuto();
   const done=H.items.filter((x,i)=>(Lg[azKey(D.c,D.h,i)]||0)>=x.c).length,tot=H.items.length,rk=adTab==='m'?'m':adTab==='e'?'e':null,adk=Object.assign({m:false,e:false},S.adk||{});
   const cards=[];for(let i=0;i<H.items.length;i++){const x=H.items[i],[tb,te,Q]=D.t[i]||['',''],n=Lg[azKey(D.c,D.h,i)]||0,ok=n>=x.c;
     let ar=esc(x.ar),mean=x.en?`<p class="adm">${esc(x.en)}</p>`:'';
+    let prn='';if(Q&&QURAN&&pronOn()){const ps=[];for(const [s,a1,a2] of Q){try{const P=await getJSON(`tr/bnuc/${s}.json`);ps.push(P.slice(a1-1,a2).join(' '))}catch(e){}}if(ps.length)prn=`<p class="adpr" data-notr>${esc(ps.join(' '))}</p>`}
     if(Q&&QURAN){const parts=[],trs=[];for(const [s,a1,a2] of Q){const A=[];for(let a=a1;a<=a2;a++)A.push(qar(QURAN[s-1][4][a-1])+` <span class="an">\u06dd${ad(a)}</span>`);parts.push((Q.length>1||a1===1&&s!==2?`<span class="adbis">${esc(QURAN[0][4][0])}</span><br>`:'')+A.join(' '));
       if(S.lang==='bn'){try{const T=await getJSON(`tr/${tr}/${s}.json`);trs.push(T.slice(a1-1,a2).join(' '))}catch(e){}}}
       ar=parts.join('<br>');if(trs.length)mean=`<p class="adm">${esc(trs.join(' '))}</p>`+(i===0&&adTab==='s'?`<p class="adm adsm">${esc(x.en)}</p>`:'')}
     const grd=/Da'?if|Silsilah Al-Da/i.test(x.ref||'');
     cards.push(`<article class="adc${ok?' ok':''}" data-i="${i}"><div class="adh"><b>${L(tb,te)}</b><span class="adtools"><button class="adt" data-cp="${i}">${L('কপি','Copy')}</button><button class="adt" data-sh="${i}" aria-label="${L('শেয়ার','Share')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></span></div>
       ${grd?`<span class="adg">${L('সনদ নিয়ে আলেমদের মতভেদ আছে','Graded differently by scholars')}</span>`:''}
-      <div class="adar${Q?' adq':''}">${ar}</div>${mean}${x.f?`<p class="adv">✦ ${esc(x.f)}</p>`:''}
+      <div class="adar${Q?' adq':''}">${ar}</div>${prn}${mean}${x.f?`<p class="adv">✦ ${esc(x.f)}</p>`:''}
       <p class="ads">${L('সূত্র','Source')}: ${Q?Q.map(([s,a1,a2])=>L('সূরা ','Surah ')+esc(QURAN?QURAN[s-1][1]:'')+' '+bn(s)+':'+bn(a1)+(a2>a1?'–'+bn(a2):'')).join(', ')+(adSrc(x.ref||'')?' · ':''):''}${esc(adSrc(x.ref||'')||'')}<button class="adref" data-rf="${i}">${L('বিস্তারিত','Details')}</button></p><p class="adrf" hidden>${esc(x.ref||'')}</p>
       <div class="adf"><button class="adn" data-n="${i}">${ok?'✓ '+L('সম্পূর্ণ','Done'):bn(n)+' / '+bn(x.c)+' · '+L('গুনতে চাপুন','Tap to count')}</button>${x.c>=33?`<button class="adtb" data-tb="${x.c}">${L('তাসবিহে গুনুন','Count with tasbih')}</button>`:''}</div></article>`)}
   B.innerHTML=`<div class="adtabs" role="tablist">${['m','e','p','s'].map(k=>`<button data-at="${k}" aria-selected="${k===adTab}">${L(ADK[k].bn,ADK[k].en)}</button>`).join('')}</div>
